@@ -4,7 +4,7 @@
 //Wed Oct 11 22:34:31 2023
 
 //Source file index table:
-//file0 "\D:/Gowin/Gowin_V1.9.9Beta-5/IDE/ipcore/DDR/data/ddr_138k.v"
+//file0 "C:/Gowin/Gowin_V1.9.9Beta-5/IDE/ipcore/DDR/data/ddr_138k.v"
 `timescale 100 ps/100 ps
 module GMII2RGMII (
   din,

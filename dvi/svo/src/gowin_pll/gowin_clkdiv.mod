@@ -7,7 +7,7 @@
 
 -mod_name gowin_clkdiv
 -file_name gowin_clkdiv
--path F:/TangMega-138K-example/Pro_board/hdmi/src/gowin_pll/
+-path src/gowin_pll/
 -type PLL_ADV
 -file_type vlg
 -ssc false

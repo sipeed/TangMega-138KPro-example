@@ -7,7 +7,7 @@
 
 -mod_name sys_pll
 -file_name sys_pll
--path F:/TangMega-138K-example/Pro_board/dvp_rgb/ov5640_480_272/src/gowin_pll/
+-path src/gowin_pll/
 -type PLL_ADV
 -file_type vlg
 -ssc false

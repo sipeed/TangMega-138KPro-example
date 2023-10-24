@@ -7,7 +7,7 @@
 
 -mod_name Gowin_PLL
 -file_name gowin_pll
--path F:/TangMega-138K-example/Pro_board/rgb_screen/480_272_screen/src/gowin_pll/
+-path src/gowin_pll/
 -type PLL_ADV
 -file_type vlg
 -ssc false

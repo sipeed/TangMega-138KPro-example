@@ -7,7 +7,7 @@
 
 -mod_name Gowin_PLL
 -file_name gowin_pll
--path C:/Users/lee/Desktop/gw_138k/DDR3_MC_PHY_1vs4_5a138k_ori/DDR3_MC_PHY_1vs4_5a138k_400m_20230820/project/src/gowin_pll/
+-path src/gowin_pll/
 -type PLL_ADV
 -file_type vlg
 -ssc false

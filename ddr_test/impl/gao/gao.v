@@ -4,11 +4,11 @@
 //Mon Sep 25 01:04:52 2023
 
 //Source file index table:
-//file0 "\D:/application/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_AO_0/gw_ao_mem_ctrl.v"
-//file1 "\D:/application/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_AO_0/gw_ao_top.v"
-//file2 "\D:/application/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_CON/gw_con_top_138.v"
-//file3 "\D:/application/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/gw_jtag.v"
-//file4 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/impl/gao/gw_gao_top.v"
+//file0 "C:/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_AO_0/gw_ao_mem_ctrl.v"
+//file1 "C:/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_AO_0/gw_ao_top.v"
+//file2 "C:/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/GAO_LITE/GW_CON/gw_con_top_138.v"
+//file3 "C:/Gowin/Gowin_V1.9.9Beta-4/IDE/data/ipcores/gw_jtag.v"
+//file4 "impl/gao/gw_gao_top.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

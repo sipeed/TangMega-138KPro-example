@@ -7,7 +7,7 @@
 
 -mod_name GMII_pll
 -file_name GMII_pll
--path E:/FPGA_work/Gowin/TangMega_138k_pro/udp_rgmii_send/src/gowin_pll/
+-path src/gowin_pll/
 -type PLL_ADV
 -file_type vlg
 -ssc false

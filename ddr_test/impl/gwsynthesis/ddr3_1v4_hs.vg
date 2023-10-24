@@ -4,11 +4,11 @@
 //Mon Sep 25 01:04:50 2023
 
 //Source file index table:
-//file0 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/src/button.v"
-//file1 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/src/ddr3_memory_interface/ddr3_memory_interface.v"
-//file2 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/src/ddrtest.v"
-//file3 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/src/gowin_pll/gowin_pll.v"
-//file4 "\C:/Users/lee/Desktop/138k_test/project/138k_core/5_ddr/src/top.v"
+//file0 "src/button.v"
+//file1 "src/ddr3_memory_interface/ddr3_memory_interface.v"
+//file2 "src/ddrtest.v"
+//file3 "src/gowin_pll/gowin_pll.v"
+//file4 "src/top.v"
 `timescale 100 ps/100 ps
 module Gowin_PLL (
   clk_d,
