@@ -1,7 +1,7 @@
-Reading netlist file: "C:\Users\liukai\Desktop\ae350_customized_demo\impl\gwsynthesis\ae350_customized_demo.vg"
-Parsing netlist file "C:\Users\liukai\Desktop\ae350_customized_demo\impl\gwsynthesis\ae350_customized_demo.vg" completed
+Reading netlist file: "impl/gwsynthesis/ae350_customized_demo.vg"
+Parsing netlist file "impl/gwsynthesis/ae350_customized_demo.vg" completed
 Processing netlist completed
-Reading constraint file: "C:\Users\liukai\Desktop\ae350_customized_demo\src\ae350_customized_demo.cst"
+Reading constraint file: "src/ae350_customized_demo.cst"
 Physical Constraint parsed completed
 Running placement......
 [10%] Placement Phase 0 completed
@@ -21,9 +21,9 @@ Running timing analysis......
 Placement and routing completed
 Bitstream generation in progress......
 Bitstream generation completed
-Generate file "C:\Users\liukai\Desktop\ae350_customized_demo\impl\pnr\ae350_customized_demo.pin.html" completed
-Generate file "C:\Users\liukai\Desktop\ae350_customized_demo\impl\pnr\ae350_customized_demo.rpt.html" completed
-Generate file "C:\Users\liukai\Desktop\ae350_customized_demo\impl\pnr\ae350_customized_demo.rpt.txt" completed
-Generate file "C:\Users\liukai\Desktop\ae350_customized_demo\impl\pnr\ae350_customized_demo.tr.html" completed
+Generate file "impl/pnr/ae350_customized_demo.pin.html" completed
+Generate file "impl/pnr/ae350_customized_demo.rpt.html" completed
+Generate file "impl/pnr/ae350_customized_demo.rpt.txt" completed
+Generate file "impl/pnr/ae350_customized_demo.tr.html" completed
 Mon Nov 27 09:13:17 2023
 

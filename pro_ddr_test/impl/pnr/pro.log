@@ -1,7 +1,7 @@
-Reading netlist file: "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\gwsynthesis\pro.vg"
-Parsing netlist file "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\gwsynthesis\pro.vg" completed
+Reading netlist file: "impl/gwsynthesis/pro.vg"
+Parsing netlist file "impl/gwsynthesis/pro.vg" completed
 Processing netlist completed
-Reading constraint file: "C:\Users\zeroh\Desktop\todo\gw138\pro\src\pro.cst"
+Reading constraint file: "src/pro.cst"
 Physical Constraint parsed completed
 Running placement......
 [10%] Placement Phase 0 completed
@@ -19,9 +19,9 @@ Running timing analysis......
 Placement and routing completed
 Bitstream generation in progress......
 Bitstream generation completed
-Generate file "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\pnr\pro.pin.html" completed
-Generate file "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\pnr\pro.rpt.html" completed
-Generate file "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\pnr\pro.rpt.txt" completed
-Generate file "C:\Users\zeroh\Desktop\todo\gw138\pro\impl\pnr\pro.tr.html" completed
+Generate file "impl/pnr/pro.pin.html" completed
+Generate file "impl/pnr/pro.rpt.html" completed
+Generate file "impl/pnr/pro.rpt.txt" completed
+Generate file "impl/pnr/pro.tr.html" completed
 Thu Dec 21 01:54:43 2023
 

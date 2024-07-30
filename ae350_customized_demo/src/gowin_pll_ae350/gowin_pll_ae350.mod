@@ -7,7 +7,7 @@
 
 -mod_name Gowin_PLL_AE350
 -file_name gowin_pll_ae350
--path C:/Users/liukai/Desktop/ae350_customized_demo/src/gowin_pll_ae350/
+-path src/gowin_pll_ae350/
 -type PLL_ADV
 -file_type vlg
 -ssc false

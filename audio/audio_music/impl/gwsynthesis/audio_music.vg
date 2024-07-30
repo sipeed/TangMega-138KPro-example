@@ -4,16 +4,16 @@
 //Tue Sep 12 17:31:12 2023
 
 //Source file index table:
-//file0 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/audio_driver.v"
-//file1 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/fifo_top/sd_ctrl_dcfifo.v"
-//file2 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_ctrl_read.v"
-//file3 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_ctrl_read_top.v"
-//file4 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_ctrl_top.v"
-//file5 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_init.v"
-//file6 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_read.v"
-//file7 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sd_card/sd_write.v"
-//file8 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/sine_wave.v"
-//file9 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/top.v"
+//file0 "src/audio_driver.v"
+//file1 "src/fifo_top/sd_ctrl_dcfifo.v"
+//file2 "src/sd_card/sd_ctrl_read.v"
+//file3 "src/sd_card/sd_ctrl_read_top.v"
+//file4 "src/sd_card/sd_ctrl_top.v"
+//file5 "src/sd_card/sd_init.v"
+//file6 "src/sd_card/sd_read.v"
+//file7 "src/sd_card/sd_write.v"
+//file8 "src/sine_wave.v"
+//file9 "src/top.v"
 `timescale 100 ps/100 ps
 module audio_drive (
   HP_BCK_d,

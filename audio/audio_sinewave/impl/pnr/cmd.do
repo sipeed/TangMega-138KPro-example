@@ -1,8 +1,8 @@
--d F:\TangMega-138K-example\Pro_board\audio\audio\impl\gwsynthesis\audio.vg
+-d impl/gwsynthesis/audio.vg
 -p GW5AST-138B-FCPBGA676A-1
 -pn GW5AST-LV138FPG676AES
--cst F:\TangMega-138K-example\Pro_board\audio\audio\src\audio.cst
--cfg F:\TangMega-138K-example\Pro_board\audio\audio\impl\pnr\device.cfg
+-cst src/audio.cst
+-cfg impl/pnr/device.cfg
 -bit
 -tr
 -ph

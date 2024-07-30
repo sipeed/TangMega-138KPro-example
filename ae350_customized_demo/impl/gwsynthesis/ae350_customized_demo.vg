@@ -4,15 +4,15 @@
 //Mon Nov 27 09:12:07 2023
 
 //Source file index table:
-//file0 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ae350_customized_demo.v"
-//file1 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/ddr3_memory_interface/ddr3_memory_interface.v"
-//file2 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/ddr3_memory_rdfifo/ddr3_memory_rdfifo.v"
-//file3 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/ddr3_memory_wrfifo/ddr3_memory_wrfifo.v"
-//file4 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/gw_ahb_ddr3.v"
-//file5 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/gowin_pll_ae350/gowin_pll_ae350.v"
-//file6 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/gowin_pll_ddr3/gowin_pll_ddr3.v"
-//file7 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/key_debounce.v"
-//file8 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/riscv_ae350_soc/riscv_ae350_soc.v"
+//file0 "src/ae350_customized_demo.v"
+//file1 "src/ddr3_memory/ddr3_memory_interface/ddr3_memory_interface.v"
+//file2 "src/ddr3_memory/ddr3_memory_rdfifo/ddr3_memory_rdfifo.v"
+//file3 "src/ddr3_memory/ddr3_memory_wrfifo/ddr3_memory_wrfifo.v"
+//file4 "src/ddr3_memory/gw_ahb_ddr3.v"
+//file5 "src/gowin_pll_ae350/gowin_pll_ae350.v"
+//file6 "src/gowin_pll_ddr3/gowin_pll_ddr3.v"
+//file7 "src/key_debounce.v"
+//file8 "src/riscv_ae350_soc/riscv_ae350_soc.v"
 `timescale 100 ps/100 ps
 module Gowin_PLL_AE350 (
   CLK_d,

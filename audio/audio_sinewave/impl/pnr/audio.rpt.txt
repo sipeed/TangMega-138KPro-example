@@ -5,8 +5,8 @@
 1. PnR Messages
 
   <Report Title>: PnR Report
-  <Design File>: F:\TangMega-138K-example\Pro_board\audio\audio\impl\gwsynthesis\audio.vg
-  <Physical Constraints File>: F:\TangMega-138K-example\Pro_board\audio\audio\src\audio.cst
+  <Design File>: impl/gwsynthesis/audio.vg
+  <Physical Constraints File>: src/audio.cst
   <Timing Constraints File>: ---
   <PnR Version>: V1.9.9 Beta-3
   <Part Number>: GW5AST-LV138FPG676AES

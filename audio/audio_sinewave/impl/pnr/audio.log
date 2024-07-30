@@ -1,7 +1,7 @@
-Reading netlist file: "F:\TangMega-138K-example\Pro_board\audio\audio\impl\gwsynthesis\audio.vg"
-Parsing netlist file "F:\TangMega-138K-example\Pro_board\audio\audio\impl\gwsynthesis\audio.vg" completed
+Reading netlist file: "impl/gwsynthesis/audio.vg"
+Parsing netlist file "impl/gwsynthesis/audio.vg" completed
 Processing netlist completed
-Reading constraint file: "F:\TangMega-138K-example\Pro_board\audio\audio\src\audio.cst"
+Reading constraint file: "src/audio.cst"
 Physical Constraint parsed completed
 Running placement......
 [10%] Placement Phase 0 completed
@@ -19,9 +19,9 @@ Running timing analysis......
 Placement and routing completed
 Bitstream generation in progress......
 Bitstream generation completed
-Generate file "F:\TangMega-138K-example\Pro_board\audio\audio\impl\pnr\audio.pin.html" completed
-Generate file "F:\TangMega-138K-example\Pro_board\audio\audio\impl\pnr\audio.rpt.html" completed
-Generate file "F:\TangMega-138K-example\Pro_board\audio\audio\impl\pnr\audio.rpt.txt" completed
-Generate file "F:\TangMega-138K-example\Pro_board\audio\audio\impl\pnr\audio.tr.html" completed
+Generate file "impl/pnr/audio.pin.html" completed
+Generate file "impl/pnr/audio.rpt.html" completed
+Generate file "impl/pnr/audio.rpt.txt" completed
+Generate file "impl/pnr/audio.tr.html" completed
 Wed Aug 09 15:53:07 2023
 

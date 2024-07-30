@@ -1,9 +1,9 @@
--d C:\Users\zeroh\Desktop\todo\gw138\pro\impl\gwsynthesis\pro.vg
+-d impl/gwsynthesis/pro.vg
 -p GW5AST-138B-FCPBGA676A-1
 -pn GW5AST-LV138FPG676AES
--cst C:\Users\zeroh\Desktop\todo\gw138\pro\src\pro.cst
--cfg C:\Users\zeroh\Desktop\todo\gw138\pro\impl\pnr\device.cfg
--sdc C:\Users\zeroh\Desktop\todo\gw138\pro\src\pro.sdc
+-cst src/pro.cst
+-cfg impl/pnr/device.cfg
+-sdc src/pro.sdc
 -bit
 -tr
 -ph

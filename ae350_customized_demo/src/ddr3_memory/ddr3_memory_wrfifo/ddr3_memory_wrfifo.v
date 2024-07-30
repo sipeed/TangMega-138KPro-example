@@ -4,11 +4,11 @@
 //Mon Nov 27 08:27:25 2023
 
 //Source file index table:
-//file0 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/ddr3_memory_wrfifo/temp/FIFO/fifo_define.v"
-//file1 "\C:/Users/liukai/Desktop/ae350_customized_demo/src/ddr3_memory/ddr3_memory_wrfifo/temp/FIFO/fifo_parameter.v"
-//file2 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/edc.v"
-//file3 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/fifo.v"
-//file4 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/fifo_top.v"
+//file0 "src/ddr3_memory/ddr3_memory_wrfifo/temp/FIFO/fifo_define.v"
+//file1 "src/ddr3_memory/ddr3_memory_wrfifo/temp/FIFO/fifo_parameter.v"
+//file2 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/edc.v"
+//file3 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/fifo.v"
+//file4 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/FIFO/data/fifo_top.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

@@ -239,7 +239,7 @@ Running technical mapping ...
 WARN  (NL0002) : The module "~OUT_FIFO.DDR3_Memory_Interface_Top" instantiated to "u_out_fifo" is swept in optimizing("C:\Gowin\Gowin_V1.9.9_x64\IDE\ipcore\DDR3\data\ddr3_1_4code_hs\ddr3_1_4code_hs.v":0)
 WARN  (NL0002) : The module "~OUT_FIFO.DDR3_Memory_Interface_Top" instantiated to "u_out_fifo" is swept in optimizing("C:\Gowin\Gowin_V1.9.9_x64\IDE\ipcore\DDR3\data\ddr3_1_4code_hs\ddr3_1_4code_hs.v":0)
 WARN  (NL0002) : The module "~OUT_FIFO.DDR3_Memory_Interface_Top" instantiated to "u_out_fifo" is swept in optimizing("C:\Gowin\Gowin_V1.9.9_x64\IDE\ipcore\DDR3\data\ddr3_1_4code_hs\ddr3_1_4code_hs.v":0)
-[95%] Generate netlist file "C:\Users\zeroh\Desktop\todo\gw138\pro\src\ddr3_memory_interface\temp\DDR3\ddr3_memory_interface.vg" completed
-Generate template file "C:\Users\zeroh\Desktop\todo\gw138\pro\src\ddr3_memory_interface\temp\DDR3\ddr3_memory_interface_tmp.v" completed
-[100%] Generate report file "C:\Users\zeroh\Desktop\todo\gw138\pro\src\ddr3_memory_interface\temp\DDR3\ddr3_memory_interface_syn.rpt.html" completed
+[95%] Generate netlist file "src/ddr3_memory_interface/temp/DDR3/ddr3_memory_interface.vg" completed
+Generate template file "src/ddr3_memory_interface/temp/DDR3/ddr3_memory_interface_tmp.v" completed
+[100%] Generate report file "src/ddr3_memory_interface/temp/DDR3/ddr3_memory_interface_syn.rpt.html" completed
 GowinSynthesis finish

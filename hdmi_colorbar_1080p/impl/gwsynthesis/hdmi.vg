@@ -4,14 +4,14 @@
 //Sun Jan 28 08:04:40 2024
 
 //Source file index table:
-//file0 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/gowin_pll/gowin_pll.v"
-//file1 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/top.v"
-//file2 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/dvi-tx/dvi_tx_clk_drv.v"
-//file3 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/dvi-tx/dvi_tx_tmds_enc.v"
-//file4 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/dvi-tx/dvi_tx_tmds_phy.v"
-//file5 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/dvi-tx/dvi_tx_top.v"
-//file6 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/video-misc/test_pattern_gen.v"
-//file7 "\G:/TangMega138K/TangMega-138KPro-example/dvi/hdmi/src/video-misc/video_timing_ctrl.v"
+//file0 "src/gowin_pll/gowin_pll.v"
+//file1 "src/top.v"
+//file2 "src/dvi-tx/dvi_tx_clk_drv.v"
+//file3 "src/dvi-tx/dvi_tx_tmds_enc.v"
+//file4 "src/dvi-tx/dvi_tx_tmds_phy.v"
+//file5 "src/dvi-tx/dvi_tx_top.v"
+//file6 "src/video-misc/test_pattern_gen.v"
+//file7 "src/video-misc/video_timing_ctrl.v"
 `timescale 100 ps/100 ps
 module Gowin_PLL (
   clk_d,

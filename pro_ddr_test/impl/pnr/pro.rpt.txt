@@ -5,9 +5,9 @@
 1. PnR Messages
 
   <Report Title>: PnR Report
-  <Design File>: C:\Users\zeroh\Desktop\todo\gw138\pro\impl\gwsynthesis\pro.vg
-  <Physical Constraints File>: C:\Users\zeroh\Desktop\todo\gw138\pro\src\pro.cst
-  <Timing Constraints File>: C:\Users\zeroh\Desktop\todo\gw138\pro\src\pro.sdc
+  <Design File>: impl/gwsynthesis/pro.vg
+  <Physical Constraints File>: src/pro.cst
+  <Timing Constraints File>: src/pro.sdc
   <Tool Version>: V1.9.9 (64-bit)
   <Part Number>: GW5AST-LV138FPG676AES
   <Device>: GW5AST-138B

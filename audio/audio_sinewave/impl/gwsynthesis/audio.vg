@@ -4,9 +4,9 @@
 //Wed Aug 09 11:21:56 2023
 
 //Source file index table:
-//file0 "\F:/TangMega-138K-example/Pro_board/audio/audio/src/audio_driver.v"
-//file1 "\F:/TangMega-138K-example/Pro_board/audio/audio/src/sine_wave.v"
-//file2 "\F:/TangMega-138K-example/Pro_board/audio/audio/src/top.v"
+//file0 "src/audio_driver.v"
+//file1 "src/sine_wave.v"
+//file2 "src/top.v"
 `timescale 100 ps/100 ps
 module rom_save_sin (
   clk_d,

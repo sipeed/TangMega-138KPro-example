@@ -4,11 +4,11 @@
 //Wed Aug 09 17:22:25 2023
 
 //Source file index table:
-//file0 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/fifo_top/temp/FIFO/fifo_define.v"
-//file1 "\F:/TangMega-138K-example/Pro_board/audio/audio_music/src/fifo_top/temp/FIFO/fifo_parameter.v"
-//file2 "\G:/Files/WeChat Files/wxid_gru6i45iluri22/FileStorage/File/2023-07/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/edc.v"
-//file3 "\G:/Files/WeChat Files/wxid_gru6i45iluri22/FileStorage/File/2023-07/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/fifo.v"
-//file4 "\G:/Files/WeChat Files/wxid_gru6i45iluri22/FileStorage/File/2023-07/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3_win_66349_20230724/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/fifo_top.v"
+//file0 "src/fifo_top/temp/FIFO/fifo_define.v"
+//file1 "src/fifo_top/temp/FIFO/fifo_parameter.v"
+//file2 "C:/Gowin/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/edc.v"
+//file3 "C:/Gowin/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/fifo.v"
+//file4 "C:/Gowin/Gowin_V1.9.9Beta-3/IDE/ipcore/FIFO/data/fifo_top.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.2"

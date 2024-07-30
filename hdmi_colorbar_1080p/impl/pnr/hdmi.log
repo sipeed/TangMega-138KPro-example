@@ -1,7 +1,7 @@
-Reading netlist file: "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\gwsynthesis\hdmi.vg"
-Parsing netlist file "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\gwsynthesis\hdmi.vg" completed
+Reading netlist file: "impl/gwsynthesis/hdmi.vg"
+Parsing netlist file "impl/gwsynthesis/hdmi.vg" completed
 Processing netlist completed
-Reading constraint file: "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\src\hdmi.cst"
+Reading constraint file: "src/hdmi.cst"
 Physical Constraint parsed completed
 Running placement......
 [10%] Placement Phase 0 completed
@@ -19,9 +19,9 @@ Running timing analysis......
 Placement and routing completed
 Bitstream generation in progress......
 Bitstream generation completed
-Generate file "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\pnr\hdmi.pin.html" completed
-Generate file "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\pnr\hdmi.rpt.html" completed
-Generate file "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\pnr\hdmi.rpt.txt" completed
-Generate file "G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\pnr\hdmi.tr.html" completed
+Generate file "impl/pnr/hdmi.pin.html" completed
+Generate file "impl/pnr/hdmi.rpt.html" completed
+Generate file "impl/pnr/hdmi.rpt.txt" completed
+Generate file "impl/pnr/hdmi.tr.html" completed
 Sun Jan 28 08:04:57 2024
 

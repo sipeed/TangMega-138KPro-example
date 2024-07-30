@@ -4,12 +4,12 @@
 //Thu Dec 21 01:54:01 2023
 
 //Source file index table:
-//file0 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/ddr3_memory_interface/ddr3_memory_interface.v"
-//file1 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/ddr3_test.v"
-//file2 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/fifo.v"
-//file3 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/gowin_pll/gowin_pll.v"
-//file4 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/top.v"
-//file5 "\C:/Users/zeroh/Desktop/todo/gw138/pro/src/uart_tx.v"
+//file0 "src/ddr3_memory_interface/ddr3_memory_interface.v"
+//file1 "src/ddr3_test.v"
+//file2 "src/fifo.v"
+//file3 "src/gowin_pll/gowin_pll.v"
+//file4 "src/top.v"
+//file5 "src/uart_tx.v"
 `timescale 100 ps/100 ps
 module FIFO (
   clk100M,

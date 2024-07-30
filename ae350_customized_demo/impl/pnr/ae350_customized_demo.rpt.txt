@@ -5,9 +5,9 @@
 1. PnR Messages
 
   <Report Title>: PnR Report
-  <Design File>: C:\Users\liukai\Desktop\ae350_customized_demo\impl\gwsynthesis\ae350_customized_demo.vg
-  <Physical Constraints File>: C:\Users\liukai\Desktop\ae350_customized_demo\src\ae350_customized_demo.cst
-  <Timing Constraints File>: C:\Users\liukai\Desktop\ae350_customized_demo\src\ae350_customized_demo.sdc
+  <Design File>: impl/gwsynthesis/ae350_customized_demo.vg
+  <Physical Constraints File>: src/ae350_customized_demo.cst
+  <Timing Constraints File>: src/ae350_customized_demo.sdc
   <Tool Version>: V1.9.9 (64-bit)
   <Part Number>: GW5AST-LV138FPG676AES
   <Device>: GW5AST-138B

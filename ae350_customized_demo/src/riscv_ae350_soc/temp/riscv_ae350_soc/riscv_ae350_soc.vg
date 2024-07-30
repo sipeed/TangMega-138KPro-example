@@ -4,13 +4,13 @@
 //Mon Nov 27 08:28:19 2023
 
 //Source file index table:
-//file0 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_top.v"
-//file1 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_soc.v"
-//file2 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_ddr3.v"
-//file3 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_flash.v"
-//file4 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_interface.v"
-//file5 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_rdfifo.v"
-//file6 "\D:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_wrfifo.v"
+//file0 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_top.v"
+//file1 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_soc.v"
+//file2 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_ddr3.v"
+//file3 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/riscv_ae350_flash.v"
+//file4 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_interface.v"
+//file5 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_rdfifo.v"
+//file6 "C:/Gowin/Gowin_V1.9.9_x64/IDE/ipcore/RiscV_AE350_SOC/data/ddr3_memory_wrfifo.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

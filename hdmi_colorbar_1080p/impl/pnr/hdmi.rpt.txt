@@ -5,9 +5,9 @@
 1. PnR Messages
 
   <Report Title>: PnR Report
-  <Design File>: G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\impl\gwsynthesis\hdmi.vg
-  <Physical Constraints File>: G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\src\hdmi.cst
-  <Timing Constraints File>: G:\TangMega138K\TangMega-138KPro-example\dvi\hdmi\src\hdmi.sdc
+  <Design File>: impl/gwsynthesis/hdmi.vg
+  <Physical Constraints File>: src/hdmi.cst
+  <Timing Constraints File>: src/hdmi.sdc
   <Tool Version>: V1.9.9 (64-bit)
   <Part Number>: GW5AST-LV138FPG676AES
   <Device>: GW5AST-138B

@@ -1,9 +1,9 @@
--d C:\Users\liukai\Desktop\ae350_customized_demo\impl\gwsynthesis\ae350_customized_demo.vg
+-d impl/gwsynthesis/ae350_customized_demo.vg
 -p GW5AST-138B-FCPBGA676A-1
 -pn GW5AST-LV138FPG676AES
--cst C:\Users\liukai\Desktop\ae350_customized_demo\src\ae350_customized_demo.cst
--cfg C:\Users\liukai\Desktop\ae350_customized_demo\impl\pnr\device.cfg
--sdc C:\Users\liukai\Desktop\ae350_customized_demo\src\ae350_customized_demo.sdc
+-cst src/ae350_customized_demo.cst
+-cfg impl/pnr/device.cfg
+-sdc src/ae350_customized_demo.sdc
 -bit
 -tr
 -ph
