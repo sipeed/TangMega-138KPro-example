@@ -44,22 +44,22 @@
     "InstLine" : 93,
     "InstName" : "u_ddr3",
     "ModuleFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
-    "ModuleLine" : 31486,
+    "ModuleLine" : 31987,
     "ModuleName" : "DDR3_Memory_Interface_Top",
     "SubInsts" : [
      {
       "InstFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
-      "InstLine" : 31571,
+      "InstLine" : 32072,
       "InstName" : "gw3_top",
       "ModuleFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
-      "ModuleLine" : 1,
+      "ModuleLine" : 10,
       "ModuleName" : "~GW_DDR3_PHY_MC.DDR3_Memory_Interface_Top"
      }
     ]
    },
    {
     "InstFile" : "src/top.v",
-    "InstLine" : 143,
+    "InstLine" : 181,
     "InstName" : "u_ddr_test",
     "ModuleFile" : "src/ddr3_test.v",
     "ModuleLine" : 1,
