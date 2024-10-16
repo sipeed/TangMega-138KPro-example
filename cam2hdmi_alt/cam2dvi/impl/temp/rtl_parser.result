@@ -1,0 +1,196 @@
+[
+ {
+  "InstFile" : "src/fifo_top/video_fifo.v",
+  "InstLine" : 825,
+  "InstName" : "video_fifo",
+  "ModuleFile" : "src/fifo_top/video_fifo.v",
+  "ModuleLine" : 825,
+  "ModuleName" : "video_fifo",
+  "SubInsts" : [
+   {
+    "InstFile" : "src/fifo_top/video_fifo.v",
+    "InstLine" : 850,
+    "InstName" : "fifo_inst",
+    "ModuleFile" : "src/fifo_top/video_fifo.v",
+    "ModuleLine" : 13,
+    "ModuleName" : "~fifo.video_fifo"
+   }
+  ]
+ },
+ {
+  "InstFile" : "src/syn_gen.v",
+  "InstLine" : 13,
+  "InstName" : "syn_gen",
+  "ModuleFile" : "src/syn_gen.v",
+  "ModuleLine" : 13,
+  "ModuleName" : "syn_gen"
+ },
+ {
+  "InstFile" : "src/top.v",
+  "InstLine" : 1,
+  "InstName" : "top",
+  "ModuleFile" : "src/top.v",
+  "ModuleLine" : 1,
+  "ModuleName" : "top",
+  "SubInsts" : [
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 148,
+    "InstName" : "timing_check_5640",
+    "ModuleFile" : "src/video_timing_check.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "timing_check"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 164,
+    "InstName" : "Gowin_PLL_m0",
+    "ModuleFile" : "src/gowin_pll/gowin_pll_400M.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_PLL"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 214,
+    "InstName" : "lut_ov5640_rgb565_m0",
+    "ModuleFile" : "src/lut_ov5640_rgb565_1280_720.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "lut_ov5640_rgb565"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 232,
+    "InstName" : "i2c_config_m0",
+    "ModuleFile" : "src/i2c_master/i2c_config.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "i2c_config",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/i2c_master/i2c_config.v",
+      "InstLine" : 101,
+      "InstName" : "i2c_master_top_m0",
+      "ModuleFile" : "src/i2c_master/i2c_master_top.v",
+      "ModuleLine" : 1,
+      "ModuleName" : "i2c_master_top",
+      "SubInsts" : [
+       {
+        "InstFile" : "src/i2c_master/i2c_master_top.v",
+        "InstLine" : 232,
+        "InstName" : "byte_controller",
+        "ModuleFile" : "src/i2c_master/i2c_master_byte_ctrl.v",
+        "ModuleLine" : 75,
+        "ModuleName" : "i2c_master_byte_ctrl",
+        "SubInsts" : [
+         {
+          "InstFile" : "src/i2c_master/i2c_master_byte_ctrl.v",
+          "InstLine" : 146,
+          "InstName" : "bit_controller",
+          "ModuleFile" : "src/i2c_master/i2c_master_bit_ctrl.v",
+          "ModuleLine" : 143,
+          "ModuleName" : "i2c_master_bit_ctrl"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 249,
+    "InstName" : "cmos_8_16bit_m0",
+    "ModuleFile" : "src/cmos_8_16bit.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "cmos_8_16bit"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 276,
+    "InstName" : "vga_timing_m0",
+    "ModuleFile" : "src/vga_timing.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "vga_timing"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 401,
+    "InstName" : "Video_Frame_Buffer_Top_inst",
+    "ModuleFile" : "src/video_frame_buffer/Video_Frame_Buffer_Top.v",
+    "ModuleLine" : 4966,
+    "ModuleName" : "Video_Frame_Buffer_Top",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/video_frame_buffer/Video_Frame_Buffer_Top.v",
+      "InstLine" : 5027,
+      "InstName" : "vfb_ddr3_wrapper_inst",
+      "ModuleFile" : "src/video_frame_buffer/Video_Frame_Buffer_Top.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~vfb_ddr3_wrapper.Video_Frame_Buffer_Top"
+     }
+    ]
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 441,
+    "InstName" : "u_ddr3",
+    "ModuleFile" : "src/ddr3_memory_interface/DDR3MI_400M.v",
+    "ModuleLine" : 31657,
+    "ModuleName" : "DDR3MI",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/ddr3_memory_interface/DDR3MI_400M.v",
+      "InstLine" : 31742,
+      "InstName" : "gw3_top",
+      "ModuleFile" : "src/ddr3_memory_interface/DDR3MI_400M.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~GW_DDR3_PHY_MC.DDR3MI"
+     }
+    ]
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 524,
+    "InstName" : "u_tmds_pll",
+    "ModuleFile" : "src/gowin_pll/TMDS_PLL_60HZ.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "TMDS_PLL"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 589,
+    "InstName" : "DVI_TX_Top_inst0",
+    "ModuleFile" : "src/dvi_tx/DVI_TX_Top.v",
+    "ModuleLine" : 1089,
+    "ModuleName" : "DVI_TX_Top",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/dvi_tx/DVI_TX_Top.v",
+      "InstLine" : 1120,
+      "InstName" : "rgb2dvi_inst",
+      "ModuleFile" : "src/dvi_tx/DVI_TX_Top.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~rgb2dvi.DVI_TX_Top"
+     }
+    ]
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 610,
+    "InstName" : "DVI_TX_Top_inst1",
+    "ModuleFile" : "src/dvi_tx/DVI_TX_Top.v",
+    "ModuleLine" : 1089,
+    "ModuleName" : "DVI_TX_Top",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/dvi_tx/DVI_TX_Top.v",
+      "InstLine" : 1120,
+      "InstName" : "rgb2dvi_inst",
+      "ModuleFile" : "src/dvi_tx/DVI_TX_Top.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~rgb2dvi.DVI_TX_Top"
+     }
+    ]
+   }
+  ]
+ }
+]
