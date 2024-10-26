@@ -68,7 +68,7 @@
           "InstLine" : 21714,
           "InstName" : "gw3_top",
           "ModuleFile" : "src/ddr3_memory/ddr3_memory_interface/ddr3_memory_interface.v",
-          "ModuleLine" : 1,
+          "ModuleLine" : 10,
           "ModuleName" : "~GW_DDR3_PHY_MC.DDR3_Memory_Interface_Top"
          }
         ]
@@ -94,7 +94,7 @@
             "InstLine" : 505,
             "InstName" : "fifo_inst",
             "ModuleFile" : "src/ddr3_memory/ddr3_memory_wrfifo/ddr3_memory_wrfifo.v",
-            "ModuleLine" : 1,
+            "ModuleLine" : 13,
             "ModuleName" : "~fifo.ddr3_memory_wrfifo"
            }
           ]
@@ -112,7 +112,7 @@
             "InstLine" : 505,
             "InstName" : "fifo_inst",
             "ModuleFile" : "src/ddr3_memory/ddr3_memory_wrfifo/ddr3_memory_wrfifo.v",
-            "ModuleLine" : 1,
+            "ModuleLine" : 13,
             "ModuleName" : "~fifo.ddr3_memory_wrfifo"
            }
           ]
@@ -130,7 +130,7 @@
             "InstLine" : 505,
             "InstName" : "fifo_inst",
             "ModuleFile" : "src/ddr3_memory/ddr3_memory_rdfifo/ddr3_memory_rdfifo.v",
-            "ModuleLine" : 1,
+            "ModuleLine" : 13,
             "ModuleName" : "~fifo.ddr3_memory_rdfifo"
            }
           ]
@@ -154,7 +154,7 @@
       "InstLine" : 5261,
       "InstName" : "u_RiscV_AE350_SOC",
       "ModuleFile" : "src/riscv_ae350_soc/riscv_ae350_soc.v",
-      "ModuleLine" : 1,
+      "ModuleLine" : 15,
       "ModuleName" : "RiscV_AE350_SOC"
      }
     ]
