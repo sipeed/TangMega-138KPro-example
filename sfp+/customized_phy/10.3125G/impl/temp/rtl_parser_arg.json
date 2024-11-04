@@ -1,5 +1,5 @@
 {
- "Device" : "GW5AST-138B",
+ "Device" : "",
  "Files" : [
   {
    "Path" : "src/prbs7_chk.v",
