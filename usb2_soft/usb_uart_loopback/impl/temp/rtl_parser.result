@@ -25,7 +25,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 172,
+    "InstLine" : 175,
     "InstName" : "u_UART",
     "ModuleFile" : "src/uart/uart.v",
     "ModuleLine" : 12,
@@ -69,7 +69,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 217,
+    "InstLine" : 220,
     "InstName" : "usb_fifo",
     "ModuleFile" : "src/sync_fifo/usb_fifo.v",
     "ModuleLine" : 89,
@@ -131,7 +131,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 285,
+    "InstLine" : 293,
     "InstName" : "u_usb_desc",
     "ModuleFile" : "src/usb_descriptor.v",
     "ModuleLine" : 3,
@@ -139,7 +139,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 313,
+    "InstLine" : 321,
     "InstName" : "u_usb_device_controller_top",
     "ModuleFile" : "src/usb_device_controller/usb_device_controller.v",
     "ModuleLine" : 6783,
@@ -157,7 +157,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 385,
+    "InstLine" : 393,
     "InstName" : "u_USB_SoftPHY_Top",
     "ModuleFile" : "src/usb2_0_softphy/usb2_0_softphy.v",
     "ModuleLine" : 4689,
@@ -175,7 +175,7 @@
    },
    {
     "InstFile" : "src/TOP.v",
-    "InstLine" : 437,
+    "InstLine" : 445,
     "InstName" : "u_usb_uart_config",
     "ModuleFile" : "src/uart/usb_uart_config.v",
     "ModuleLine" : 12,
