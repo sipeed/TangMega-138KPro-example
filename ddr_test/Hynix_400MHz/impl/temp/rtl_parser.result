@@ -1,0 +1,54 @@
+[
+ {
+  "InstFile" : "src/button.v",
+  "InstLine" : 1,
+  "InstName" : "button",
+  "ModuleFile" : "src/button.v",
+  "ModuleLine" : 1,
+  "ModuleName" : "button"
+ },
+ {
+  "InstFile" : "src/top.v",
+  "InstLine" : 1,
+  "InstName" : "top",
+  "ModuleFile" : "src/top.v",
+  "ModuleLine" : 1,
+  "ModuleName" : "top",
+  "SubInsts" : [
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 99,
+    "InstName" : "Gowin_PLL_inst",
+    "ModuleFile" : "src/gowin_pll/gowin_pll.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_PLL"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 117,
+    "InstName" : "u_rd",
+    "ModuleFile" : "src/ddrtest.v",
+    "ModuleLine" : 25,
+    "ModuleName" : "ddr3_test1"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 139,
+    "InstName" : "u_ddr3",
+    "ModuleFile" : "src/ddr3_memory_interface/DDR3_400.v",
+    "ModuleLine" : 31657,
+    "ModuleName" : "D3_400",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/ddr3_memory_interface/DDR3_400.v",
+      "InstLine" : 31742,
+      "InstName" : "gw3_top",
+      "ModuleFile" : "src/ddr3_memory_interface/DDR3_400.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~GW_DDR3_PHY_MC.D3_400"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "InstFile" : "src/top.v",
+  "InstLine" : 1,
+  "InstName" : "top",
+  "ModuleFile" : "src/top.v",
+  "ModuleLine" : 1,
+  "ModuleName" : "top",
+  "SubInsts" : [
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 34,
+    "InstName" : "uFIFO_TX",
+    "ModuleFile" : "src/fifo.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "FIFO"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 45,
+    "InstName" : "uBAUDGEN",
+    "ModuleFile" : "src/uart_tx.v",
+    "ModuleLine" : 125,
+    "ModuleName" : "BAUDGEN"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 51,
+    "InstName" : "uUART_TX",
+    "ModuleFile" : "src/uart_tx.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "UART_TX"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 65,
+    "InstName" : "upll",
+    "ModuleFile" : "src/gowin_pll/gowin_pll.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_PLL"
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 93,
+    "InstName" : "u_ddr3",
+    "ModuleFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
+    "ModuleLine" : 31987,
+    "ModuleName" : "DDR3_Memory_Interface_Top",
+    "SubInsts" : [
+     {
+      "InstFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
+      "InstLine" : 32072,
+      "InstName" : "gw3_top",
+      "ModuleFile" : "src/ddr3_memory_interface/ddr3_memory_interface.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~GW_DDR3_PHY_MC.DDR3_Memory_Interface_Top"
+     }
+    ]
+   },
+   {
+    "InstFile" : "src/top.v",
+    "InstLine" : 181,
+    "InstName" : "u_ddr_test",
+    "ModuleFile" : "src/ddr3_test.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "ddr3_test"
+   }
+  ]
+ }
+]
