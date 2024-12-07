@@ -1,5 +1,5 @@
 -series GW5AST
--device GW5AST-138B
+-device GW5AST-138
 -device_version B
 -package FCPBGA676A
 -part_number GW5AST-LV138FPG676AES
@@ -42,7 +42,7 @@
 -en_clkout2 true
 -clkout2_bypass false
 -dyn_odiv2_sel false
--odiv2_sel 4
+-odiv2_sel 2
 -dyn_dt2_sel false
 -clkout2_dt_dir 1
 -clkout2_dt_step 0
