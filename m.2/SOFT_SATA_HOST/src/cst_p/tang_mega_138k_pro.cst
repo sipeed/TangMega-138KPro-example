@@ -1,0 +1,64 @@
+IO_LOC "led_pll_lock" L20;
+IO_PORT "led_pll_lock" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_cdr_lock" M25;
+IO_PORT "led_cdr_lock" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_signal_detect" J14;
+IO_PORT "led_signal_detect" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_align_link" R26;
+IO_PORT "led_align_link" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_k_lock" N21;
+IO_PORT "led_k_lock" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_usr_clk" H15;
+IO_PORT "led_usr_clk" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_sys_twi_conflict" H14;
+IO_PORT "led_sys_twi_conflict" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_ready" N23;
+IO_PORT "led_ready" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// Ready/done LEDs: V11 (READY dual-purpose) / W10 (DONE dual-purpose),
+// active-low, same pad attributes as the LED rows.
+IO_LOC "ready_led" V11;
+IO_PORT "ready_led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "done_led" W10;
+IO_PORT "done_led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "key0" K16;
+IO_PORT "key0" PULL_MODE=NONE DRIVE=OFF BANK_VCCIO=3.3;
+
+IO_LOC "clk" P16;
+IO_PORT "clk" PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+IO_LOC "scl" K25;
+IO_PORT "scl" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "sda" K26;
+IO_PORT "sda" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "twi_channel_sel[2]" P26;
+IO_PORT "twi_channel_sel[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4 BANK_VCCIO=3.3;
+IO_LOC "twi_channel_sel[1]" P19;
+IO_PORT "twi_channel_sel[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4 BANK_VCCIO=3.3;
+IO_LOC "twi_channel_sel[0]" N19;
+IO_PORT "twi_channel_sel[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4 BANK_VCCIO=3.3;
+
+IO_LOC "usr_clk" N22;
+IO_PORT "usr_clk" PULL_MODE=NONE BANK_VCCIO=3.3;
+
+// Debug UART: TX = P15, RX = N16 (dock USB-serial bridge).
+// SFP+ cage LN1 TX_DISABLE: high disables the module transmitter.
+IO_LOC "sfp_tx_disable_ln1" M20;
+IO_PORT "sfp_tx_disable_ln1" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// SFP1 cage status: RX_LOS (W18, high = loss of signal) and MOD_ABS
+// (N24, low = module present).  Board pull-ups keep both high when empty.
+IO_LOC "sfp1_rx_los" W18;
+IO_PORT "sfp1_rx_los" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+IO_LOC "sfp1_mod_det" N24;
+IO_PORT "sfp1_mod_det" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+
+IO_LOC "uart_txd" P15;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "uart_rxd" N16;
+IO_PORT "uart_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+
+// Alternate console on the PS UART1 header: TX = U22, RX = V22.
+// Intended for an external 3.3 V USB-UART adapter at 115200 8N1; connect
+// only one adapter's TX at a time.
+IO_LOC "uart1_txd" U22;
+IO_PORT "uart1_txd" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "uart1_rxd" V22;
+IO_PORT "uart1_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;

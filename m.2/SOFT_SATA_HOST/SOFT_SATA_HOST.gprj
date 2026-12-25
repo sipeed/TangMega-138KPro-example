@@ -1,0 +1,85 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138B" pn="GW5AST-LV138FPG676AC1/I0">gw5ast138b-007</Device>
+    <FileList>
+        <File path="src/clk_init/clk_init.v" type="file.verilog" enable="1"/>
+        <File path="src/clk_init/gowin_pll/gowin_pll_125m.v" type="file.verilog" enable="1"/>
+        <File path="src/clk_init/gowin_pll/gowin_pll_125m_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/clk_init/ms5351/ms5351_ctrl.sv" type="file.verilog" enable="1"/>
+        <File path="src/clk_init/ms5351/simple_iic.sv" type="file.verilog" enable="1"/>
+        <File path="src/clk_init/ms5351/v5351_ssc.sv" type="file.verilog" enable="1"/>
+        <File path="src/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/sys_rstn_ctrl.v" type="file.verilog" enable="1"/>
+        <File path="src/sata_cdc.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_csr_tables.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_drp_arb.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_drp_ctrl.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_drp_eidle.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_drp_eidle_fast.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_hp11_drp_seq.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/drp/sata_drp_subsystem.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_oob_rx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_oob_tx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_hp11_settle_proxy.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_host_phy_init.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_host_phy_adapter.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_host_phy_auto_dbg.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_auto_3g_phase_trace.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_phy_top.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_sd_mon.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_rx_mon.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_phy/sata_rate_mon.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_tx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_rx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_engine.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_rx_fis_dw.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_capture.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_pio_rx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_fis_type.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_fis_rx.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_fis_action.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_fis_dma_path.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_h2d_fis.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_host_cmd.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_write_cmd.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_write_top.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_write_store.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_host_shadow.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_transport/sata_identify_probe.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_async_fifo.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_primitive.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_rx_align.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_scrambler.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_crc32.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_tx_pack.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_top.sv" type="file.verilog" enable="1"/>
+        <File path="src/sata_link/sata_link_event_mon.sv" type="file.verilog" enable="1"/>
+        <File path="src/serdes/customized_phy/customized_phy.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/customized_phy_1/customized_phy_1.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/serdes.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/upar_arbiter/upar_arbiter.v" type="file.verilog" enable="1"/>
+        <File path="src/sfp1/sfp1_drp_load.sv" type="file.verilog" enable="1"/>
+        <File path="src/sfp1/sfp1_drp_table.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/sata_console_text.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/sata_debug_console.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/sata_uart_fis.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/sata_uart_fis_async_fifo.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/uart.v" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/uart_tx.v" type="file.verilog" enable="1"/>
+        <File path="src/misc/uart/uart_rx.v" type="file.verilog" enable="1"/>
+        <File path="src/misc/led/led_ctrl.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/led/led_hold.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/led/sata_usr_led.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/led/sata_ready_done.sv" type="file.verilog" enable="1"/>
+        <File path="src/misc/drp_freq_meter.sv" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
+        <File path="src/sfp1/sfp1_loopback.sv" type="file.verilog" enable="1"/>
+        <File path="src/sfp1/sata_t2a_poke.sv" type="file.verilog" enable="1"/>
+        <File path="src/sfp1/sata_drp_peek4.sv" type="file.verilog" enable="1"/>
+        <File path="src/cst_p/tang_mega_138k_pro.cst" type="file.cst" enable="1"/>
+        <File path="src/top.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>

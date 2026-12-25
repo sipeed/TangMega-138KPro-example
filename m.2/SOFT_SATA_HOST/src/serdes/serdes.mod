@@ -1,0 +1,30 @@
+-type SERDES
+-path src/serdes/
+-file_type vlg
+-file_name serdes
+-mod_name SerDes_Top
+-series GW5AST
+-device GW5AST-138
+-device_version B
+-package FCPBGA676A
+-part_number GW5AST-LV138FPG676AC1/I0
+
+
+-global_reset enable
+-protocol_module_name0 Customized_PHY_Top
+-Customized_PHY_Topprotocol_module_type customized
+-Customized_PHY_TopQ1Lane2 true
+-Customized_PHY_TopQ1Lane3 true
+-Customized_PHY_TopClock_Correction TwoWords
+-Customized_PHY_TopWord_Alignment true
+-Customized_PHY_TopRX_Channel_Bonding None
+-Customized_PHY_TopEnableDRP true
+-Customized_PHY_TopDRPPorts true
+-protocol_module_name1 Customized_PHY_Q1L1
+-Customized_PHY_Q1L1protocol_module_type customized
+-Customized_PHY_Q1L1Q1Lane1 true
+-Customized_PHY_Q1L1Clock_Correction TwoWords
+-Customized_PHY_Q1L1Word_Alignment true
+-Customized_PHY_Q1L1RX_Channel_Bonding None
+-Customized_PHY_Q1L1EnableDRP true
+-Customized_PHY_Q1L1DRPPorts true

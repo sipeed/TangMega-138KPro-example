@@ -8,6 +8,13 @@
 *.so
 *.fs
 
+# GOWIN IDE generated m.2 outputs #
+####################################
+m.2/*/impl/gwsynthesis/
+m.2/*/impl/pnr/
+m.2/*/impl/temp/
+m.2/*/*.gprj.user
+
 
 # Logs and databases #
 ######################

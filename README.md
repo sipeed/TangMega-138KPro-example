@@ -130,6 +130,18 @@ TODOs:
 
 ***
 
+### m.2
+
+SATA host demo using the onboard M.2 B-key interface (Q1 LN2/LN3), with a USB-UART debug console and raw UART-FIS passthrough mode.
+
+TODOs:
+- [ ] AHB port for AE350 SoC integration(in progress).
+- [ ] Add SATA device demo.
+
+<br>
+
+***
+
 ### SFP+ ✅
 
 **customized_phy**: Read [Gowin Customized PHY IP](sfp+/docs/manual/IPUG1024-1.5E_Gowin_Customized_PHY_IP%20User_Guide.pdf) For more information.
