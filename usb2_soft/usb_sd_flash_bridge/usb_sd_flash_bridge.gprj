@@ -1,0 +1,28 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138B" pn="GW5AST-LV138FPG676AC1/I0">gw5ast138b-007</Device>
+    <FileList>
+        <File path="src/usb_sd_flash_bridge_top.v" type="file.verilog" enable="1"/>
+        <File path="src/spi_master.v" type="file.verilog" enable="1"/>
+        <File path="src/flash_spi_ctrl.v" type="file.verilog" enable="1"/>
+        <File path="src/litesdcard_adapter.v" type="file.verilog" enable="1"/>
+        <File path="src/litesdcard/litesdcard_standalone.v" type="file.verilog" enable="1"/>
+        <File path="src/usb_descriptor.v" type="file.verilog" enable="1"/>
+        <File path="src/usb_wcid.v" type="file.verilog" enable="1"/>
+        <File path="src/sync_fifo/sync_tx_pkt_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/sync_fifo/sync_rx_pkt_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/sync_fifo/usb_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/gowin_pll_f.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/gowin_pll_b.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/gowin_pll_f_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/gowin_pll_b_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/usb2_0_softphy/usb2_0_softphy.v" type="file.verilog" enable="1"/>
+        <File path="src/usb_device_controller/usb_device_controller.v" type="file.verilog" enable="1"/>
+        <File path="src/usb_sd_flash_bridge.cst" type="file.cst" enable="1"/>
+        <File path="src/usb_sd_flash_bridge.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>

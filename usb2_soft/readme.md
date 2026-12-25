@@ -40,6 +40,14 @@ This directory is a series demo to test the **USB2** `soft_PHY` & `device_contro
 |    |`-- usb_uart_loopback.fs.7z     --> prbuild bitstream(zipped)                       
 |    |`-- usb_uart_loopback.gprj      --> demo project
 | -- usb_cy_streamer                  --> project for speedtest(need Cypress FX3 driver)
+| -- usb_sd_flash_bridge              --> USB2.0 vendor-specific bulk bridge (WinUSB/WCID20): SD raw-LBA (EP1), Flash B (EP2), Flash A (EP15)
+|    |-- docs                          --> quickstart, endpoint protocol, third-party notices
+|    |-- host                          --> reference PyUSB host utility
+|    |-- src                           --> project sources and constraints
+|    |-- impl                          --> project configuration
+|    |
+|    |`-- usb_sd_flash_bridge.fs.7z   --> prebuilt bitstream (zipped)
+|    |`-- usb_sd_flash_bridge.gprj    --> demo project
 ...
 ...(The following is omitted)
 
@@ -52,6 +60,7 @@ See the corresponding project's readme for details
 - [usb_uart_loopback](./usb_uart_loopback/readme.md)
 - [usb_cy_streamer](./usb_cy_streamer/readme.md)
 - [cy_usb_bulkloop](./usb_cy_bulkloop/readme.md)
+- [usb_sd_flash_bridge](./usb_sd_flash_bridge/readme.md)
 
 ***
 
@@ -87,3 +96,13 @@ See the corresponding project's readme for details
 ***
 
 If you have any other problems, please submit an issue to this repository.
+
+***
+
+## 特別鳴謝
+
+- [Sipeed](https://www.sipeed.com/) for the Tang MEGA 138K Pro board, documentation and example repository.
+- GOWIN Semiconductor for the USB 2.0 SoftPHY IP, USB 2.0 Device Controller IP, reference designs and IP user guides.
+- [enjoy-digital/litesdcard](https://github.com/enjoy-digital/litesdcard) for the LiteSDCard core used by `usb_sd_flash_bridge` (BSD-2-Clause).
+- [Infineon](https://www.infineon.com/) (Cypress) for the FX3 Streamer/Bulkloop tools referenced by the throughput demos.
+- Everyone who tested these demos and provided feedback and bug reports.
