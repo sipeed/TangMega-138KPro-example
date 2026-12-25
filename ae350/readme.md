@@ -97,6 +97,21 @@ indications are summarized in [docs/hardware.md](docs/hardware.md).
 - The onboard USB-C port marked **JTAG|UART** is not the Linux CPU console;
   CPU UART2 is on the 2x20 header pins given above.
 
+## Status and roadmap
+
+This design is currently a **demo**, not a complete production platform.
+
+- Future work may add DMA for peripherals such as Ethernet and WiFi, a SATA
+  HBA, a USB host controller, HDMI output, and other peripherals.
+- The memory bandwidth of the GOWIN official reference example was very
+  limited. Getting memory bandwidth from single-digit MB/s to the current
+  demo level took a large amount of optimization effort. In the future we
+  may consider a major redesign of the bus-matrix architecture.
+- As the design becomes larger, unless GOWIN is willing to deeply optimize
+  the official toolchain, we may consider using
+  [NextGowin](https://github.com/ZiyangYE/NextGowin) with its local Linux
+  port.
+
 ## Companion software
 
 Linux kernel, bootloader, OpenSBI, root filesystem and SD-card images for
