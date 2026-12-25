@@ -1,8 +1,5 @@
 // TX-only PL diagnostic UART.
-//
-// This is intentionally independent of the CPU UART2 path. It has no RX,
-// command, CSR, memory-bus, or reset-control interface. Observation inputs are
-// sampled in the 50 MHz top-level clock domain.
+
 module pl_debug_uart #(
     parameter integer BAUD_DIV = 434,
     parameter integer FRAME_GAP_CYCLES = 5_000_000
@@ -37,8 +34,6 @@ module pl_debug_uart #(
     reg [15:0] frame_sequence;
     reg trace_hold_meta;
     reg trace_hold_sync;
-    // 2-FF synchronizers for the bridge taps (clk50m observes the async
-    // ae350_ddr_clk / ddr3_memory_clk domains).
     reg dbg_rec_meta,  dbg_rec_sync;
     reg dbg_rdy_meta,  dbg_rdy_sync;
     reg dbg_blk_meta,  dbg_blk_sync;
@@ -46,9 +41,8 @@ module pl_debug_uart #(
     reg dbg_hrd2_meta, dbg_hrd2_sync;
     // Sticky "ddr_recover_event since reset" snapshot.
     reg brg_rec_sticky;
-    // Encoded live readiness/quarantine state:
-    //   0 READY (rdy=1,blk=0,feq=0), 1 REARM (rdy=0,blk=0,feq=0),
-    //   2 BLOCKED (rdy=0,blk=1,feq=0), 3 QUAR (rdy=0,blk=1,feq=1).
+    // Status byte [7]=recover_sticky, [6]=hreset_d2, [5:4]=brg_state
+    // (0 READY, 1 REARM, 2 BLOCKED, 3 QUAR), [3:0]=existing status.
     reg [1:0] brg_state;
 
     always @(*) begin
@@ -58,8 +52,6 @@ module pl_debug_uart #(
         else                   brg_state = 2'd1;
     end
 
-    // Status byte shared by frame_mem[5] and the CRC so they cannot disagree.
-    // [7]=recover_sticky [6]=hreset_d2 [5:4]=brg_state [3:0]=existing status.
     wire [7:0] status_byte = {brg_rec_sticky, dbg_hrd2_sync, brg_state,
                               calib_sync, ddr_pll_sync, ae350_pll_sync, ae350_rstn};
     reg [31:0] baud_count;

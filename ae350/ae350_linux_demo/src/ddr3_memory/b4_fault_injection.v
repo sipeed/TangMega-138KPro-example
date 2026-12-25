@@ -1,28 +1,4 @@
-// Fault injection for timeout and calibration-loss characterization
-// (injection-only, behavior-neutral when disabled).
-//
-// The module is a passive tap of the same SoC-to-bridge AHB signals as
-// ahb_trace_monitor: a beat is accepted when hready is high and htrans[1] is
-// set. The module never drives a bus signal and never stalls the bus.
-//
-// A store to INJ_CTRL_ADDR opens a bounded decode window (CTRL_WINDOW_CYCLES)
-// and uses the first HWDATA word in that window whose upper 24 bits equal
-// INJ_MAGIC, so the control word is captured in whichever cycle this master
-// presents the write data phase. The low nibble selects one command:
-//
-//   0x42345000  disable: clear every armed and active injection
-//   0x42345001  block the next directed read's native command fire
-//   0x42345002  drop the next directed read's response event
-//   0x42345003  hold DDR3_RSTN low for HOLD_LIMIT cycles, then release
-//
-// Any other command nibble is ignored. The block and drop one-shots become
-// active when the first read at INJ_DIRECTED_ADDR is accepted after arming,
-// and clear when the bridge reports consumption through a toggle
-// acknowledgement. Any DDR-side reset epoch clears them as well. The reset
-// hold runs its bounded counter and clears; the hold counter is exempt from
-// that clear because it drives the reset. Every output is neutral while
-// disabled, and every register resets disabled. INJ_CTRL_ADDR must be word
-// aligned, because the control word is taken from the low 32 HWDATA bits.
+// Passive fault-injection helper (behavior-neutral when disabled).
 
 module b4_fault_injection #(
     parameter [31:0] INJ_CTRL_ADDR     = 32'h0400ffc0,
@@ -96,9 +72,6 @@ module b4_fault_injection #(
             drop_tgl2      <= 1'b0;
             drop_tgl_seen  <= 1'b0;
         end else begin
-            // A DDR-side reset (including the injected hold itself) clears the
-            // block/drop state so no stale gate can outlive the bridge epoch.
-            // The hold counter is exempt because it drives that reset.
             if (!ddr_rst_n) begin
                 block_armed  <= 1'b0;
                 drop_armed   <= 1'b0;
@@ -121,8 +94,6 @@ module b4_fault_injection #(
                 drop_active   <= 1'b0;
             end
 
-            // The first read of the directed address turns the armed one-shot
-            // into the active injection.
             if (directed_hit) begin
                 if (block_armed) begin
                     block_active <= 1'b1;
@@ -142,9 +113,6 @@ module b4_fault_injection #(
                     hold_count  <= hold_count + 21'd1;
             end
 
-            // Control store decode window. The first magic word inside the
-            // window is one command; it takes priority over a hold that
-            // completes in the same cycle.
             if ((ctrl_hit || (ctrl_window != 4'd0)) && ctrl_word) begin
                 ctrl_window <= 4'd0;
                 case (hwdata[3:0])

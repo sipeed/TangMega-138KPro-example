@@ -6,9 +6,9 @@
 //Source file index table:
 //file0 "src/fifo_top/temp/FIFO/fifo_define.v"
 //file1 "src/fifo_top/temp/FIFO/fifo_parameter.v"
-//file2 "C:/Gowin/Gowin_V1.9.9.02_x64/IDE/ipcore/FIFO/data/edc.v"
-//file3 "C:/Gowin/Gowin_V1.9.9.02_x64/IDE/ipcore/FIFO/data/fifo.v"
-//file4 "C:/Gowin/Gowin_V1.9.9.02_x64/IDE/ipcore/FIFO/data/fifo_top.v"
+//file2 "C:\Gowin\Gowin_V1.9.9.02_x64\IDE\ipcore\FIFO\data\edc.v"
+//file3 "C:\Gowin\Gowin_V1.9.9.02_x64\IDE\ipcore\FIFO\data\fifo.v"
+//file4 "C:\Gowin\Gowin_V1.9.9.02_x64\IDE\ipcore\FIFO\data\fifo_top.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

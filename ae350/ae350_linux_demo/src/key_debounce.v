@@ -1,5 +1,5 @@
-
 // Debounce by key
+
 module key_debounce(out, in, clk, rstn);
 
 input  in;

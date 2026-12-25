@@ -1,5 +1,4 @@
 // sd_dmac_top_nodma — hard-DMAC wrapper, no LiteSD built-in DMA.
-// It instantiates the generated noDMA glue, the AHB FIFO and the ext-AHB mux.
 
 `default_nettype none
 
@@ -93,8 +92,6 @@ module sd_dmac_top_nodma (
     wire        ctrl_csr_err;
 
     wire        csr_hit = (csr_wb_adr[15:0] == 16'h040C);
-    // The generated glue expects a window-relative 32-bit byte address
-    // ([31:16] == 0).  Normalize so an absolute 0xF800xxxx input also works.
     wire [31:0] glue_csr_adr = {16'd0, csr_wb_adr[15:0]};
     wire        glue_csr_cyc = csr_wb_cyc & ~csr_hit;
     wire        glue_csr_stb = csr_wb_stb & ~csr_hit;
@@ -138,8 +135,6 @@ module sd_dmac_top_nodma (
         .err(err), .state(fifo_state)
     );
 
-    // SD_DMA_CTRL: 0xF800040C -> window offset 0x040C.  Only this word is
-    // intercepted; every other CSR address goes to the generated glue.
     sd_dma_ctrl u_sd_dma_ctrl (
         .clk(hclk), .rst_n(hresetn),
         .csr_adr(csr_wb_adr), .csr_dat_w(csr_wb_dat_w), .csr_sel(csr_wb_sel),

@@ -1,20 +1,6 @@
 // Copyright 2026 AE350 project contributors
 // SPDX-License-Identifier: Apache-2.0
-//
 // Self-contained APB4 slave window for the RXV SDHCI AXI4-Lite control port.
-//
-//   APB4 window : 0xF8002000..0xF8002FFF (4 KiB)
-//   AXI address : {4'b0000, paddr[11:0]} (RXV's 256-byte register window is
-//                 aliased across its 64 KiB AXI4-Lite region)
-//
-// The outer APB request is captured in the setup phase. A registered retimer
-// generates a real local APB setup+access sequence for apb_to_axil; the outer
-// PREADY stays low until the bridge has captured the AXI response and is then
-// asserted for exactly one cycle. Accesses outside the window are terminated
-// locally with PRDATA=0, PREADY=1 and PSLVERR=0 and never reach the bridge.
-//
-// PPROT is accepted for APB4 compliance but is not forwarded: apb_to_axil has
-// no PPROT port and AXI4-Lite has no protection sideband on this path.
 
 module apb_rxv_glue (
     input  wire        pclk,
@@ -73,9 +59,6 @@ module apb_rxv_glue (
     wire [31:0] bridge_prdata;
     wire        bridge_pready;
     wire        bridge_pslverr;
-    // The bridge holds PREADY while local PSEL is high, so the local
-    // select/penable stay asserted through the response cycle.  This is the
-    // APB4-compliant internal handshake; the wrapper holds the outer response.
     wire        bridge_psel    = (state == ST_SETUP) || (state == ST_ACCESS) ||
                                  (state == ST_DONE);
     wire        bridge_penable = (state == ST_ACCESS) || (state == ST_DONE);
@@ -127,9 +110,6 @@ module apb_rxv_glue (
         end else begin
             case (state)
                 ST_IDLE: begin
-                    // Capture only a real APB setup phase. Holding PSEL and
-                    // PENABLE high after ST_DONE must not re-trigger the same
-                    // AXI write/read; a new transfer requires PENABLE low.
                     if (psel && !penable) begin
                         req_offset <= paddr[11:0];
                         req_write  <= pwrite;

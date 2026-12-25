@@ -23,6 +23,11 @@ ae350/*/impl/temp/
 ae350/*/*.gprj.user
 
 
+# Python cache files #
+######################
+__pycache__/
+*.pyc
+
 # Logs and databases #
 ######################
 *.log

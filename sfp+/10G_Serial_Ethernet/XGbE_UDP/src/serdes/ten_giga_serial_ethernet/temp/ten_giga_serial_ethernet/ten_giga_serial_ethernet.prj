@@ -4,14 +4,14 @@
     <Version>beta</Version>
     <Device id="GW5AST-138B" package="FCPBGA676A" speed="1" partNumber="GW5AST-LV138FPG676AES"/>
     <FileList>
-        <File path="C:/Gowin/Gowin_V1.9.10.01_x64/IDE/ipcore/SERDES_IP/IPlib/10GSERETH/data/xg_baser_wrapper.v" type="verilog"/>
-        <File path="C:/Gowin/Gowin_V1.9.10.01_x64/IDE/ipcore/SERDES_IP/IPlib/10GSERETH/data/xg_baser.v" type="verilog"/>
+        <File path="C:\Gowin\Gowin_V1.9.10.01_x64\IDE\ipcore\SERDES_IP\IPlib\10GSERETH\data\xg_baser_wrapper.v" type="verilog"/>
+        <File path="C:\Gowin\Gowin_V1.9.10.01_x64\IDE\ipcore\SERDES_IP\IPlib\10GSERETH\data\xg_baser.v" type="verilog"/>
     </FileList>
     <OptionList>
         <Option type="disable_insert_pad" value="1"/>
         <Option type="enable_dsrm" value="0"/>
-        <Option type="include_path" value="C:/Gowin/Gowin_V1.9.10.01_x64/IDE/ipcore/SERDES_IP/IPlib/10GSERETH/data"/>
-        <Option type="include_path" value="src/serdes/ten_giga_serial_ethernet/temp/ten_giga_serial_ethernet"/>
+        <Option type="include_path" value="C:\Gowin\Gowin_V1.9.10.01_x64\IDE\ipcore\SERDES_IP\IPlib\10GSERETH\data"/>
+        <Option type="include_path" value="."/>
         <Option type="output_file" value="ten_giga_serial_ethernet.vg"/>
         <Option type="output_template" value="ten_giga_serial_ethernet_tmp.v"/>
         <Option type="ram_balance" value="1"/>

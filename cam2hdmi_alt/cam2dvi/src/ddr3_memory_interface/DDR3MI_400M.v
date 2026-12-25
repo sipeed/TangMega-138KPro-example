@@ -4,8 +4,8 @@
 //Fri May 17 19:32:40 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.9.03_x64/IDE/ipcore/DDR3/data/ddr3_1_4code_hs/ddr3_1_4code_hs.v"
-//file1 "C:/Gowin/Gowin_V1.9.9.03_x64/IDE/ipcore/DDR3/data/ddr3_1_4code_hs/DDR3_TOP.v"
+//file0 "C:\Gowin\Gowin_V1.9.9.03_x64\IDE\ipcore\DDR3\data\ddr3_1_4code_hs\ddr3_1_4code_hs.v"
+//file1 "C:\Gowin\Gowin_V1.9.9.03_x64\IDE\ipcore\DDR3\data\ddr3_1_4code_hs\DDR3_TOP.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

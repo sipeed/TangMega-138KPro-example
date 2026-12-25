@@ -1,14 +1,9 @@
-
 // RiscV_AE350_SOC customized demo
-// DDR3 Memory Interface IP customized and configured
+
 module ae350_linux_demo
 (
     input CLK,
-    // U4 board reset button: pressed=1/idle=0, U4 bank is 1.5 V;
-    // inverted below into the internal active-low RSTN.
     input USR_RST,
-    // GPIO: one 32-bit AE350 atcgpio100 port; generated SoC GPIO uses IOBUFs.
-    // Pad allocation table at the .GPIO connection of the SoC instance below.
     inout  [5:0] LED,     // GPIO[5:0];  board LEDs active-low.
     inout  [3:0] KEY,     // GPIO[9:6];  KEY[3] is the former RSTN pad G16.
     inout  [2:0] I2C_SEL, // GPIO[12:10].
@@ -28,18 +23,12 @@ module ae350_linux_demo
     // UART1 (demo): hardware UART1 at 0xF0200000, PLIC source 8.
     output UART1_TXD,   // U22
     input  UART1_RXD,   // V22
-    // U17 true nSRST: tied in parallel to the U4 board reset net.
-    // Active low, internal pull-up.
     input  NSRST,       // U17
     // I2C (ATCIIC100) on the board CMOS/camera connector bus pair.
     inout  I2C_SCL,     // K25 (board cmos_scl)
     inout  I2C_SDA,     // K26 (board cmos_sda)
-    // PWM (ATCPIT100 channels 1/2). Only the PWM waveform is exported;
-    // CH1/CH2_PWMOE stay unconnected (rationale at the SoC instance below).
     output CH1_PWM,     // F25 (board LCD_BL backlight)
     output CH2_PWM,     // T17 (board FAN.PWM, driven by the PL ADT7475)
-    // SPI (atcspi200) MOSI, wired to the on-board WS2812 data line (H16).
-    // SCLK/CS are not exported; MISO is tied to the idle level (no return).
     inout  SPI_MOSI,    // H16 (board WS2812 data in)
     // SPI Flash Memory
     inout FLASH_SPI_CSN,
@@ -48,9 +37,6 @@ module ae350_linux_demo
     inout FLASH_SPI_CLK,
     inout FLASH_SPI_HOLDN,
     inout FLASH_SPI_WPN,
-    // SD card, native 4-bit, driven by the open LiteX LiteSDCard glue.
-    // Pin map: A25=DAT2, B25=DAT3, D24=CMD, D23=CLK, H23=DAT0, J23=DAT1,
-    // J15=nDET.
     output SD_CLK,      // D23
     inout  SD_CMD,      // D24
     inout  SD_DAT0,     // H23
@@ -58,9 +44,6 @@ module ae350_linux_demo
     inout  SD_DAT2,     // A25
     inout  SD_DAT3,     // B25
     inout  SD_CD_N,     // J15 (nDET); board pull-up; SoC GPIO[31] + observer tap
-    // Ethernet RTL8211F (RGMII) pads; LiteEth is on AE350 Extended AHB
-    // window 0 (0xE8000000), shared with the SD hard-DMA FIFO endpoints.
-    // Pin truth: the 16 Ethernet RGMII pads, all LVCMOS33.
     inout  ETH_MDIO,
     output ETH_MDC,
     output ETH_PHY_CLK,
@@ -71,29 +54,18 @@ module ae350_linux_demo
     input  ETH_RGMII_RXC,
     input  ETH_RGMII_RX_CTL,
     input  [3:0] ETH_RGMII_RXD,
-    // SPI Flash B (second on-board SPI NOR) on the shared atcspi200 master.
-    // The fabric SPI target MUX selects WS2812/CS0 or Flash B/CS1; these pins
-    // are distinct from the boot Flash A FLASH_SPI_* group and carry no boot
-    // or XIP function. Pin map: L25/T22/R21/P20/R20/R22.
     output FLASH_B_SPI_CSN,   // L25
     input  FLASH_B_SPI_MISO,  // T22
     output FLASH_B_SPI_MOSI,  // R21
     output FLASH_B_SPI_CLK,   // P20
     output FLASH_B_SPI_HOLDN, // R20
     output FLASH_B_SPI_WPN,   // R22
-    // USB preventive guard. This design implements NO USB function. The pins
-    // are only physically constrained and held in a safe state, so connecting
-    // the board's USB cable to a host that has no driver cannot make the host
-    // controller see a half-driven device. Pin names and locations follow the
-    // board USB pinout.
     inout  usb_dxp_io,       // M21,M22 (differential TX pair; one port)
     inout  usb_term_dp_io,   // T19
     inout  usb_term_dn_io,   // U19
     input  usb_rxdp_i,       // U21,V21 (diff RX pair)
     input  usb_rxdn_i,       // T20,U20 (diff RX pair)
     output usb_pullup_en_o,  // M19, PHY pull-up switch enable
-    // DDR3 Memory
-    //output DDR3_INIT,
     output [2:0] DDR3_BANK,
     output DDR3_CS_N,
     output DDR3_RAS_N,
@@ -118,26 +90,9 @@ module ae350_linux_demo
 );
 
 
-// Board reset is USR_RST (U4: pressed=1, idle=0, bank 1.5 V). U17/NSRST is
-// the true nSRST input (active low, CST pull-up, tied to the same board reset
-// net). Combine both before the existing RSTN fan-out:
-//   button pressed (USR_RST=1) or adapter nSRST (NSRST=0) -> RSTN=0.
-// No debounce is added here; the existing DDR3 branch keeps its 20 ms
-// key_debounce and the 100 ms nSRST pulse is far longer than that.
 wire RSTN;
 assign RSTN = ~USR_RST & NSRST;
 
-// ---------------------------------------------------------------------------
-// PMOD0 -> RXV SDHCI (path 1).
-//
-// Physical map (the CST owns the pin truth):
-//   pmod_0[7]=N18 DAT3, [6]=M26 DAT1, [5]=N26 CMD, [4]=N17 DAT2,
-//   pmod_0[3]=R16 DAT0, [2]=L24 CD,     [1]=R17 CLK, [0]=T24 spare.
-// RXV drives CLK as an output, CMD/DAT as tri-state pads, and reads CD
-// through one input-only IOBUF. Bit 0 is left parked high-Z.
-// The PMOD adapter pinout must still be checked against this map before
-// any hardware claim; this is source-level wiring only.
-// ---------------------------------------------------------------------------
 wire rxv_sd_cd_n;
 
 IOBUF pmod0_cd_iobuf (
@@ -158,8 +113,6 @@ wire CORE_CLK;
 wire DDR_CLK;
 wire AHB_CLK;
 wire APB_CLK;
-// Single 10 MHz peripheral clock from PLL CLKOUT4 (800 MHz VCO / 80).
-// It feeds both the AE350 SMU RTC input and the PL PCA9548 I2C target.
 wire PERIPH_CLK;
 
 wire DDR3_MEMORY_CLK;
@@ -167,14 +120,6 @@ wire DDR3_CLK_IN;
 wire DDR3_LOCK;
 wire DDR3_STOP;
 
-// Raw SD_CD_N pad level as read by the SoC's own GPIO[31] pad buffer. The
-// patched SoC wrapper exports the GPIO_31_iobuf `.O` net as GPIO31_IN; the
-// top-level SD_CD_N port therefore drives only that pad buffer, and the PL SD
-// observers (the PL SD glue) take the card-detect level from this net instead
-// of the raw port
-// net. Gowin EX0339 forbids one port net driving both a pad load and a non-pad
-// load; the exported input preserves both required functions (PL SD glue
-// observer + SoC GPIO[31] firmware/kernel cd-gpios) with a single pad buffer.
 wire sd_cd_n_pad_i;
 
 
@@ -231,8 +176,6 @@ Gowin_PLL_DDR3 u_Gowin_PLL_DDR3
     reg        jtag_activity_seen;
     reg [26:0] jtag_activity_age;
 
-    // Keep the JTAG activity marker in the TCK domain, then observe it from
-    // the 50 MHz system clock without changing the JTAG data path.
     always @(posedge TCK_IN or negedge RSTN) begin
         if (!RSTN)
             jtag_activity_toggle <= 1'b0;
@@ -292,20 +235,9 @@ Gowin_PLL_DDR3 u_Gowin_PLL_DDR3
         end
     end
 
-    // Status LEDs (board-local, active-low). ready_led follows the flash-CS
-    // activity latch. done_led is a live 3-state indicator, no latch:
-    //   ae350_rstn asserted           -> off (1'b1)
-    //   released, DDR not initialized -> on  (1'b0)
-    //   released, DDR initialized     -> breathing PWM (breath_n)
     assign ready_led = ~flash_activity_seen;
     assign done_led  = ae350_rstn ? (ddr3_init_completed ? breath_n : 1'b0) : 1'b1;
 
-    // Breathing PWM generator for done_led, free-running on the assumed
-    // 50 MHz onboard CLK (same assumption as the key_debounce instances and
-    // the CLK comments above). PWM period 1024 CLK = 20.48 us (~48.8 kHz).
-    // Triangle duty sweep 0..1023, one step per 100_000 CLK = 2 ms: one ramp
-    // (0->1023) = 2.048 s; full up/down triangle = 4.1 s. breath_n is the
-    // active-low PWM output; lit fraction = duty/1024.
     reg [9:0]  breath_duty;
     reg        breath_dir;
     reg [9:0]  pwm_cnt;
@@ -372,8 +304,6 @@ Gowin_PLL_DDR3 u_Gowin_PLL_DDR3
     assign DDR3_ADDR[15] = 1'b0;
 
 
-// key_debounce instantiation
-// DDR3 memory reset in key debounce
 key_debounce u_key_debounce_ddr3
 (
     .out(ddr3_rstn),
@@ -383,8 +313,6 @@ key_debounce u_key_debounce_ddr3
 );
 
 
-// key_debounce instantiation
-// AE350 power on and hardware reset in key debounce
 key_debounce u_key_debounce_ae350
 (
     .out(ae350_rstn),
@@ -394,8 +322,6 @@ key_debounce u_key_debounce_ae350
 );
 
 
-// DDR AHB signals (bridge-side): driven directly by the AE350 A25
-// data-memory master; this fabric has no LiteSD built-in DMA master.
 wire [63:0] DDR_HRDATA;
 wire DDR_HREADY;
 wire DDR_HRESP;
@@ -411,18 +337,8 @@ wire DDR_HRSTN;
 wire ddr_line_en;
 wire ddr_line_hit_tgl;
 
-// SoC-side data-memory AHB master: connected directly to DDR_*.
-// DDR_HCLK/DDR_HRSTN remain the data-memory clock/reset exports.
 
 
-// gw_ahb_ddr3_top instantiation.
-// The bridge exports readiness/quarantine telemetry: ddr_recover_event (sticky
-// HCLK-domain DRAIN/QUAR escape) plus dbg_ddr_ready_h2, dbg_ddr_blocked_h2 and
-// dbg_fe_quarantine (HCLK domain) and dbg_hreset_d2 (ddr_clk domain). They are
-// 2-FF synchronized in pl_debug_uart and packed into the existing 16-byte
-// telemetry frame (status byte bit7 recover-sticky, bit6 hreset_d2, bits5:4
-// encoded readiness/quarantine). HRESETN also resets the DDR-domain engine;
-// the bounded-purge option is present but disabled (PURGE_TIMEOUT_LIMIT=0).
 gw_ahb_ddr3_top u_gw_ahb_ddr3_top
 (
     // DDR3 I/F
@@ -508,8 +424,6 @@ wire        dbg_ev_tgl;
 wire        dbg_ev_drop_tgl;
 wire        dbg_ev_ack_tgl;
 
-// Passive AHB trace monitor: read-only tap of the CPU-to-DDR-bridge port.
-// It drives PL_UART_TXD only while it owns the pin.
 ahb_trace_monitor #(
     .TRACE_DEPTH(1024),
     .BAUD_DIV(434),
@@ -562,20 +476,9 @@ ahb_trace_monitor #(
 assign PL_UART_TXD = pl_monitor_owner ? pl_monitor_txd : pl_diag_txd;
 
 
-// ---------------------------------------------------------------------------
-// SD card pads, driven by the hard-DMAC noDMA LiteSDCard glue
-// behind the AE350 Extended APB -> Wishbone bridge (apb_to_wb_bridge) as a
-// native 4-bit SD/MMC bus. Pin map: D23=CLK, D24=CMD, H23=DAT0, J23=DAT1,
-// A25=DAT2, B25=DAT3, J15=nDET. The built-in atcspi200 pad driver is not
-// routed to the pins in this fabric (the core remains instantiated by the IPC
-// but unused).
-// ---------------------------------------------------------------------------
 wire sd_litesdcard_irq;   // glue ext_irq (masked IRQ status), PLIC EXT_INT[8]
 wire sd_dmac_err;        // hard-path FIFO error, debug only
 
-// Extended AHB Slave signals: driven by the SoC AHB master, answered by the
-// LiteSDCard glue. EXTS_HCLK/EXTS_HRSTN are the AHB clock/reset the SoC exports
-// for the extended slave (riscv_ae350_soc.v:36312, 36404).
 wire [31:0] SD_EXTS_HRDATA;
 wire        SD_EXTS_HREADYIN;
 wire        SD_EXTS_HRESP;
@@ -610,22 +513,10 @@ assign SOC_DMA_REQ[3:0] = 4'b0000;
 assign SOC_DMA_REQ[7:6] = 2'b00;
 
 
-// ---------------------------------------------------------------------------
-// LiteSDCard CSRs: AE350 Extended APB slave (0xF8000000) -> apb_to_wb_bridge
-// -> WB-native noDMA glue CSR port. Exactly ONE protocol conversion
-// (APB4 slave -> Wishbone master); no AHB in the SD control path.
-// The bridge and the noDMA glue share APB_PCLK/APB_PRSTN. APB regions:
-// phy +0x000, core +0x100, irq +0x400.
-// The APB window mux is the single fabric slave; the LiteSDCard bridge
-// and the RXV engine are addressed consumers. Each APB_* net is declared
-// once.
-// ---------------------------------------------------------------------------
 wire [31:0] APB_PRDATA;
 wire        APB_PREADY;
 wire        APB_PSLVERR;
 
-// APB fabric register slice: delayed descriptor/control to the fabric and
-// gated completion back to the AE350 APB master.
 wire [31:0] APB_PRDATA_F;
 wire        APB_PREADY_F;
 wire        APB_PSLVERR_F;
@@ -697,11 +588,6 @@ wire [31:0] sd_csr_wb_dat_r;
 wire        sd_csr_wb_ack;
 wire        sd_csr_wb_err;
 
-// ---------------------------------------------------------------------------
-// Extended AHB slave window 0 (0xE8000000): sd_dmac_top_nodma's ext-AHB mux
-// shares the window between LiteEth (mac +0x000, mdio +0x800, buffer +0x1000)
-// and the SD hard-DMA FIFO endpoints (TX 0xE8007000, RX 0xE8007004).
-// ---------------------------------------------------------------------------
 wire        eth_irq;
 
 sd_dmac_top_nodma u_sd_dmac_top
@@ -754,16 +640,9 @@ sd_dmac_top_nodma u_sd_dmac_top
     .err           (sd_dmac_err)
 );
 
-// SPI MUX nets referenced by the bridge sideband below: declared before the
-// instance (no implicit nets / EX3638).
 wire spi_csn_out;
 wire spi_sel_fb;
 
-// APB4 -> Wishbone single-beat bridge for the LiteSDCard CSRs at
-// 0xF8000000. Only paddr[31:16]==0xF800 hits; the Wishbone address is
-// {16'h0, paddr[15:0]}; a non-hit access completes with pready=1,
-// prdata=0, pslverr=1 and no Wishbone transaction. This is the SD
-// control path's only protocol conversion.
 apb_to_wb_bridge u_apb_to_wb_bridge
 (
     .pclk          (APB_PCLK),
@@ -779,16 +658,10 @@ apb_to_wb_bridge u_apb_to_wb_bridge
     .prdata        (bridge_apb_prdata),
     .pready        (bridge_apb_pready),
     .pslverr       (bridge_apb_pslverr),
-    // Fabric SPI target select: 0 = WS2812/CS0, 1 = Flash B/CS1.
-    // Writes are accepted only while the atcspi200 CS is deasserted.
     .spi_cs_n      (spi_csn_out),
     .spi_sel_fb    (spi_sel_fb),
     .ddr_line_hit_tgl (ddr_line_hit_tgl),
     .ddr_line_en   (ddr_line_en),
-    // PL SPI local register window at 0xF8002000. In this top RXV occupies
-    // 0xF8002000..0xF8002FFF first, so this bridge-side local window is not
-    // reachable; the PL SPI ports share the atcspi200 WS2812/Flash B pads
-    // through the owner MUX inside spi_mux.
     .spi_miso_i        (spi_pl_miso),
     .spi_sclk_o        (spi_pl_sclk),
     .spi_mosi_o        (spi_pl_mosi),
@@ -841,9 +714,9 @@ rxv_apb_window u_rxv_apb_window (
     .rxv_hit        ()
 );
 
-// RXV SDHCI at APB 0xF8002000..0xF8002FFF. PIO only: the RXV SDMA
-// manager is terminated in a deterministic null responder; Linux must
-// clear the SDMA capability (sdhci-caps-mask bit 22) and use PIO.
+// RXV SDHCI at APB 0xF8002000..0xF8002FFF. PIO only: the SDMA manager is
+// terminated in a deterministic null responder; Linux must clear the SDMA
+// capability (sdhci-caps-mask bit 22) and use PIO.
 rxv_sdio_engine #(
     .TMCLK_DIV     (50),
     .DEBOUNCE_BITS (18)
@@ -869,9 +742,6 @@ rxv_sdio_engine #(
     .sd_cd_n       (rxv_sd_cd_n)
 );
 
-// LiteEth glue: non-SD owner of Extended-AHB window 0 (0xE8000000). Its sys
-// domain is SD_EXTS_HCLK/HRSTN, the same AHB clock/reset the SoC exports for
-// the extended slave; RGMII RX/TX timing is handled inside the glue.
 eth_liteeth_glue u_eth_liteeth_glue
 (
     .exts_haddr    (ETH_EXT_HADDR),
@@ -902,39 +772,12 @@ eth_liteeth_glue u_eth_liteeth_glue
 
 // SD_CLK is driven directly by the glue's output pad port (D23).
 
-// CMD (D24) and DAT[3:0] (H23/J23/A25/B25) are bidirectional. The glue drives
-// its own internal tri-state on its inout SD ports, which pass straight through
-// to these pads; Gowin infers the pad IOBUFs. No explicit IOBUF is instantiated
-// here: wrapping the glue's already-inout port in a second IOBUF would put two
-// tri-state drivers on one pad net.
-
-// There is no read-only spi_pad_observer or APB host in this design. The
-// extended-APB slave window hosts the apb_to_wb_bridge at 0xF8000000
-// (LiteSDCard CSRs) and the RXV SDHCI subwindow at 0xF8002000..0xF8002FFF.
-// The LiteSDCard phy/core CSRs expose card detect and status.
 
 
-// ---------------------------------------------------------------------------
-// USB preventive guard (NOT a USB function).
-// Purpose: with the USB cable connected and no USB driver in the fabric, an
-// undriven/half-driven USB front end makes the host controller report errors or
-// crash. The guard therefore never presents a device:
-//   * every USB output pad (the differential TX pair and the termination pads)
-//     is driven to 1'bz, so the guard never drives the connector;
-//   * every USB input (the differential receivers and the pad-input side of the
-//     inout pads) is sunk into a logic trap with no functional consumer, so no
-//     pad input is left dangling;
-//   * usb_pullup_en_o is held at 1'b0, so the PHY pull-up switch stays off and
-//     the host never sees a device attach.
-// The single-ended inout pads use the disabled-IOBUF pattern that the vendor
-// soft-PHY wrapper uses: output disabled (OEN held high = high-Z), pad input
-// tapped.
+
 wire usb_term_dp_pad_i;
 wire usb_term_dn_pad_i;
 
-// Differential USB TX pair (M21/M22): never driven, only observed. The
-// constant 1'bz driver is the safe tri-state; Gowin infers the differential
-// pad buffer for the LVPECL33E constraint.
 assign usb_dxp_io = 1'bz;
 wire usb_dxp_pad_i = usb_dxp_io;
 
@@ -954,10 +797,6 @@ IOBUF usb_term_dn_iobuf (
 // Pull-up switch enable (active high) held low: no device attach.
 assign usb_pullup_en_o = 1'b0;
 
-// Logic trap: capture every USB input with no consumer. Gowin prunes dangling
-// registers, so the trap carries the synthesis preserve/keep hints; without a
-// consumer the tool otherwise reports CV0016 "input is unused" and drops the
-// pad input buffer.
 (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg [4:0] usb_pad_trap;
 always @(posedge CLK or negedge RSTN) begin
     if (!RSTN)
@@ -969,32 +808,6 @@ always @(posedge CLK or negedge RSTN) begin
 end
 
 
-// SPI target MUX.
-//
-// atcspi200 is the single shared SPI master:
-//   cs0 = on-board WS2812 data input (H16, MOSI only)
-//   cs1 = Flash B raw SPI NOR (L25/T22/R21/P20/R20/R22)
-//
-// The controller exposes one native CSN. The fabric target-select bit
-// `spi_sel_fb` (0 = WS2812/CS0, 1 = Flash B/CS1) is the routing source. The
-// MUX registers it on APB_CLK while SCLK is low, so a target switch cannot
-// create a runt clock or drive the unselected pins.
-//
-// The WS2812 data path is register-select only. `ws_din` follows `spi_mosi`
-// whenever `sel_fb=0`; Flash B remains gated by `sel_fb=1` and its CS follows
-// the raw controller CSN. The decoded CS pair below is retained only for the
-// defensive both-CS fail-safe (complementary in this top).
-//
-// The select bit is written only while the controller CS is deasserted:
-//   * with the APB->WB bridge present: apb_to_wb_bridge local register at
-//     0xF8000500, driven by the atcspi200 driver set_cs hook;
-//   * without the bridge: tied 0 (WS2812 only).
-//
-// H16 park: the pad is driven only while the controller has MOSI OE asserted
-// AND the controller CS is asserted. With CS deasserted (idle) the pad is
-// actively driven low, covering the encrypted core's idle state (MOSI OE=1,
-// MOSI_OUT=1) that the CST pull-down cannot override. `ws_din` still follows
-// `sel_fb ? 0 : spi_mosi`, so transfer-time frames are unchanged.
 wire spi_mosi_out;
 wire spi_mosi_oe;
 wire spi_sclk;
@@ -1008,10 +821,6 @@ wire spi_cs1_n;
 assign spi_cs0_n = spi_csn_out |  spi_sel_fb;
 assign spi_cs1_n = spi_csn_out | ~spi_sel_fb;
 
-// PL SPI sideband (local register window inside the APB->WB bridge). In this
-// top the RXV SDHCI window at 0xF8002000..0xF8002FFF is decoded first, so the
-// bridge's 0xF8002000 register window is not reachable; the PL SPI ports
-// remain connected to the shared-pad owner MUX inside spi_mux.
 wire        spi_pl_sclk;
 wire        spi_pl_mosi;
 wire        spi_pl_cs0_n;
@@ -1033,10 +842,6 @@ spi_mux u_spi_mux
     .spi_sel_fb   (spi_sel_fb),
     .spi_cs0_n    (spi_cs0_n),
     .spi_cs1_n    (spi_cs1_n),
-    // PL SPI side: the PL master lives in the APB->WB bridge local register
-    // file at 0xF8002000 (not reachable in this top while RXV owns the
-    // 0xF8002xxx window). Ownership is registered inside spi_mux and only
-    // changes while both masters are idle.
     .pl_sclk      (spi_pl_sclk),
     .pl_mosi      (spi_pl_mosi),
     .pl_cs0_n     (spi_pl_cs0_n),
@@ -1054,35 +859,9 @@ spi_mux u_spi_mux
     .spi_miso_out (spi_miso_out)
 );
 
-// H16 park: the mux applies the SoC-side gate
-// (spi_mosi_oe & ~spi_csn_out) before the owner selects the pad, so the
-// atcspi200 idle state cannot drive H16 high and the PL owner still drives
-// its own WS2812 data untouched.
 assign SPI_MOSI = ws_din;
 
 
-// ---------------------------------------------------------------------------
-// PL I2C integration.
-//
-// Wrapper mode: AE350_I2C_IOPORT_EN / AE350_GPIO_IOPORT_EN are undefined, so
-// the SoC exposes I2C_*_IN/OUT and GPIO_IN/GPIO_OE/GPIO_OUT with no internal
-// pad IOBUFs. The top owns exactly one IOBUF per pad.
-//
-// I2C pads: the SoC OUT is an active-low low request; the PL PCA9548 target
-// (0x70 external mux control, 0x71 logical port switch) also only requests
-// low. pl_i2c_top_tap ORs the two low requests before the single IOBUF:
-//   pad_low = ~soc_out | pl_low ; OEN = ~pad_low (UG304 3.6.4 active-low OEN)
-// Neither side ever drives high; the board pull-ups provide the high level.
-//
-// GPIO bits [12:10] are the external 74HC4051 select lines. The PL target
-// owns them (registered, park=channel 6); the SoC still reads the pad through
-// GPIO_IN but its GPIO_OUT/GPIO_OE for those three bits are ignored. All other
-// GPIO bits keep SoC ownership (OEN = ~GPIO_OE; IO_7_n = ~GPIO_OE[n]).
-//
-// Reset/config: the target's async reset holds pl_scl_low=pl_sda_low=0 and
-// pl_sel=PARK_CH; the select IOBUFs are permanently enabled, so the board mux
-// is driven to channel 6 from configuration onward instead of floating.
-// ---------------------------------------------------------------------------
 
 wire [31:0] gpio_pad_in;
 wire [31:0] gpio_pad_out;
@@ -1105,15 +884,6 @@ wire pl_scl_low;
 wire pl_sda_low;
 wire [2:0] pl_sel;
 
-// ---------------------------------------------------------------------------
-// Single ADC temperature owner -> PL virtual ADT7475.
-//
-// The Gowin ADCULC internal-temperature sampler is instantiated exactly once
-// here.  Its signed 14-bit 0.25 degC/LSB output is clamped to the ADT7475
-// signed 10-bit 0.25 degC/LSB range and held valid after the first filtered
-// conversion.  A sticky ADC timeout invalidates the reading, which drives
-// the fan controller's temperature failsafe to 100%.
-// ---------------------------------------------------------------------------
 wire signed [13:0] adc_temp_q;
 wire               adc_temp_valid;
 wire               adc_temp_error;
@@ -1155,8 +925,6 @@ pl_gowin_adc_temp #(
     .adc_error_o  (adc_temp_error)
 );
 
-// PL observer / SD card-detect consumers read the GPIO[31] pad through the
-// single top-level IOBUF input (no second pad load; EX0339-safe).
 assign sd_cd_n_pad_i = gpio_pad_in[31];
 
 pl_i2c_top_tap u_pl_i2c_top_tap (
@@ -1182,10 +950,6 @@ pl_i2c_top_tap u_pl_i2c_top_tap (
 );
 
 pl_i2c_fan_top u_pl_i2c_fan_top (
-    // Merged 10 MHz PERIPH_CLK from PLL CLKOUT4; target default is
-    // 250,000 cycles (25 ms). The APB/RTC clock domains are unchanged.
-    // The 0x70/0x71 targets and the 0x2e ADT7475 target are inside this
-    // wrapper; 0x2e is gated by the committed 0x71 port-0 mask.
     .clk            (PERIPH_CLK),
     .rst_n          (ae350_rstn),
     .scl_i          (pad_scl_in),
@@ -1197,8 +961,6 @@ pl_i2c_fan_top u_pl_i2c_fan_top (
     .pl_port_mask_o (pl_port_mask_obs),
     .temp_q_i       (adt_temp_q),
     .temp_valid_i   (adt_temp_valid),
-    // T18 is the board FAN.TAC net, entering on the GPIO28 pad after the
-    // C21->T18 constraint trade.  The SoC GPIO28 function is not used.
     .tach_i         (gpio_pad_in[28]),
     .fan_pwm_o      (fan_pwm),
     .fan_status_o   (fan_status),
@@ -1207,13 +969,8 @@ pl_i2c_fan_top u_pl_i2c_fan_top (
     .irq_o          ()
 );
 
-// T17 (board FAN.PWM) is owned by the PL virtual ADT7475 PWM output.
-// The ATCPIT100 CH2 waveform is not routed to the pad.  The CST IO_LOC for
-// T17 is unchanged.
 assign CH2_PWM = fan_pwm;
 
-// One physical IOBUF per I2C pad. I is constant 0 (open-drain low side only);
-// OEN is the merged active-low enable from the tap.
 IOBUF I2C_SCL_iobuf (
     .O   (pad_scl_in),
     .IO  (I2C_SCL),
@@ -1430,16 +1187,6 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .FLASH_SPI_CLK(FLASH_SPI_CLK),
     .FLASH_SPI_HOLDN(FLASH_SPI_HOLDN),
     .FLASH_SPI_WPN(FLASH_SPI_WPN),
-    // atcspi200: routed through the target MUX (u_spi_mux above).
-    //   SCLK_OUT  -> MUX spi_sclk (gated to Flash B only)
-    //   MOSI_OUT  -> MUX spi_mosi (gated to WS2812/Flash B by target)
-    //   MISO_IN   <- MUX spi_miso_out (Flash B data when selected, else 1)
-    //   CSN_OUT   -> CS decoder (spi_cs0_n/spi_cs1_n); no pad of its own
-    // The MUX drives H16 (WS2812), Flash B CLK/MOSI/CSN/HOLDN/WPN, and feeds
-    // the Flash B MISO pad back to MISO_IN. SPI_MISO_OUT/MISO_OE/CLK_OE are
-    // slave/quad-mode outputs and stay open; HOLDN/WPN inputs keep their
-    // inactive-high HEAD ties because the MUX drives the Flash B HOLD#/WP#
-    // pins itself. The SD pads (D23/B25/D24/H23) are owned by the SD host.
     .SPI_CSN_IN(1'b0),
     .SPI_CSN_OUT(spi_csn_out),
     .SPI_CSN_OE(),
@@ -1452,40 +1199,20 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .SPI_CLK_IN(spi_sclk),
     .SPI_CLK_OUT(spi_sclk),
     .SPI_CLK_OE(),
-    // HOLD#/WP# are atcspi200 quad-mode pins; SD SPI mode has no such board pin.
-    // Inputs tied to the inactive level (1 = deasserted for active-low HOLD#/WP#);
-    // OUT/OE left open with no pad.
     .SPI_HOLDN_IN(1'b1),
     .SPI_HOLDN_OUT(),
     .SPI_HOLDN_OE(),
     .SPI_WPN_IN(1'b1),
     .SPI_WPN_OUT(),
     .SPI_WPN_OE(),
-    // I2C (ATCIIC100, IOPORT mode): the wrapper exposes separate
-    // IN/OUT ports with no internal pad buffer. The top owns one IOBUF per
-    // pad and merges the SoC and PL low requests digitally through
-    // pl_i2c_top_tap (pad_low = ~SoC_OUT | PL_low, OEN active-low per UG304
-    // 3.6.4). SoC *OUT remains an active-low low request.
     .I2C_SCL_IN(soc_scl_in),
     .I2C_SDA_IN(soc_sda_in),
     .I2C_SCL_OUT(soc_scl_out),
     .I2C_SDA_OUT(soc_sda_out),
-    // PWM (ATCPIT100 CH1/CH2): CH1 drives F25 (LCD backlight); CH2 is no
-    // longer routed to T17 (the PL ADT7475 PWM owns T17). CH1_PWMOE/CH2_PWMOE
-    // are the core's "PWM
-    // channel output enable" status outputs (MUG1031-1.3.1 section 5 system
-    // port table): they are not inputs to the PWM pads, the
-    // pads work without them, and only the two PWM pins are allocated, so
-    // both are intentionally left open. The
-    // channel-enable and park behavior live in the PIT registers and are
-    // reflected on CHn_PWM itself (MUG1029-1.3 section 12.2, Tables 12-7 and
-    // 12-8), so no pad function is lost.
     .CH1_PWM(CH1_PWM),
     .CH1_PWMOE(),
     .CH2_PWM(),
     .CH2_PWMOE(),
-    // AE350 A25 data-memory AHB master drives the DDR bridge directly.
-    // There is no LiteSD built-in DMA master in this fabric.
     .DDR_HRDATA(DDR_HRDATA),
     .DDR_HREADY(DDR_HREADY),
     .DDR_HRESP(DDR_HRESP),
@@ -1504,17 +1231,6 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .TDI_IN(TDI_IN),
     .TDO_OUT(TDO_OUT),
     .TDO_OE(),
-    // Extended APB slave: hosts the apb_to_wb_bridge at 0xF8000000, which
-    // drives the WB-native LiteSDCard glue (phy +0x000, core +0x100,
-    // irq +0x400). APB_PCLK/APB_PRSTN clock the bridge and the noDMA glue.
-    // The bridge is the
-    // addressed consumer on this window.
-    // LiteSDCard level-high IRQ on EXT_INT[8] = IRQ_GP8_SOURCE = PLIC source 18
-    // (level-high). The bit8<->GP8 identity is INFERRED (only EXT_INT[0]->GP0 is
-    // vendor-evidenced); untested. LiteEth IRQ on EXT_INT[0] = IRQ_GP0_SOURCE =
-    // PLIC source 4 (vendor-evidenced mapping).
-    // RXV SDHCI IRQ on EXT_INT[9]; MUG1029-1.3 source 19 = IRQ_GP9.
-    // LiteSDCard remains EXT_INT[8] = source 18; LiteEth EXT_INT[0].
     .EXT_INT({6'b0, rxv_irq, sd_litesdcard_irq, 7'b0, eth_irq}),
     .APB_PRDATA(APB_PRDATA),
     .APB_PREADY(APB_PREADY),
@@ -1528,10 +1244,6 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .APB_PSTRB(APB_PSTRB),
     .APB_PCLK(APB_PCLK),
     .APB_PRSTN(APB_PRSTN),
-    // Extended AHB slave (ENABLE_EXTENDED_AHB_SLAVE=true): window base
-    // 0xE8000000 = AHB_EXT_BASE, window 0; EXTS_HCLK = AHB_CLK. The SoC is
-    // the AHB master; the window is shared by LiteEth and the SD hard-DMA
-    // FIFO endpoints through sd_dmac_top_nodma's ext-AHB mux.
     .EXTS_HRDATA  (SD_EXTS_HRDATA),
     .EXTS_HREADYIN(SD_EXTS_HREADYIN),
     .EXTS_HRESP   (SD_EXTS_HRESP),
@@ -1545,8 +1257,6 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .EXTS_HWRITE  (SD_EXTS_HWRITE),
     .EXTS_HCLK    (SD_EXTS_HCLK),
     .EXTS_HRSTN   (SD_EXTS_HRSTN),
-    // Hard SD DMAC: TX on request/selector 4, RX on 5. Other request bits
-    // are tied inactive; the acknowledge vector is driven by the SoC.
     .DMA_REQ(SOC_DMA_REQ),
     .DMA_ACK(SOC_DMA_ACK),
     .UART2_TXD(UART2_TXD),
@@ -1559,9 +1269,6 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .UART2_DTRN(),
     .UART2_OUT1N(),
     .UART2_OUT2N(),
-    // UART1 (hardware UART1 at 0xF0200000, PLIC source 8). Only TX/RX are
-    // pinned (U22/V22); modem-control inputs are tied inactive-high and the
-    // unused modem outputs are left open. UART2 remains the console.
     .UART1_TXD(UART1_TXD),
     .UART1_RTSN(),
     .UART1_RXD(UART1_RXD),
@@ -1572,27 +1279,9 @@ RiscV_AE350_SOC_Top u_RiscV_AE350_SOC_Top
     .UART1_DTRN(),
     .UART1_OUT1N(),
     .UART1_OUT2N(),
-    // GPIO[31:0] pad allocation, MSB -> LSB:
-    //   [31]    SD_CD_N   J15  (SoC GPIO[31] pad input + PL observer tap)
-    //   [30]    EEPROM_WP V14  (UP = write-protected default)
-    //   [29]    I2S_PA_EN H17  (I2S amplifier enable, default disabled)
-    //   [28]    PMOD2[7] T18  (board FAN.TAC; C21->T18 trade, C21 freed)
-    //   [27:21] PMOD2[6:0] B21,B20,A20,B19,A19,A17,A18
-    //   [20:13] PMOD1[7:0] C24,B24,E25,D25,L17,L18,H14,H15
-    //   [12:10] I2C_SEL[2:0] P26,P19,N19  (PL-owned PCA9548 0x70 select)
-    //   [9:6]   KEY[3:0]  G16,G15,F15,K16
-    //   [5:0]   LED[5:0]  L20,J14,R26,N23,N21,M25
-    // IOPORT mode: the wrapper has no GPIO IOBUFs; the top instantiates
-    // exactly one IOBUF per pad (see the block above the SoC instance).
-    // GPIO_IN is the pad readback; GPIO_OUT/GPIO_OE keep SoC ownership for
-    // bits other than 12:10 (the tap ignores them for the PL select bits).
     .GPIO_IN(gpio_pad_in),
     .GPIO_OE(soc_gpio_oe),
     .GPIO_OUT(soc_gpio_out),
-    // SMU outputs (WFI / RTC wakeup). The SMU block is enabled in the IPC and
-    // its registers are reachable at 0xF0100000; these two status outputs are
-    // intentionally left unpinned (no CST entries for extra SMU pads).
-    // Software visibility is via the SMU register file.
     .CORE0_WFI_MODE(),
     .RTC_WAKEUP(),
     .CORE_CLK(CORE_CLK),

@@ -4,8 +4,8 @@
 //Thu Oct 17 12:51:51 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.10.01_x64/IDE/ipcore/SERDES_IP/IPlib/10GSERETH/data/xg_baser_wrapper.v"
-//file1 "C:/Gowin/Gowin_V1.9.10.01_x64/IDE/ipcore/SERDES_IP/IPlib/10GSERETH/data/xg_baser.v"
+//file0 "C:\Gowin\Gowin_V1.9.10.01_x64\IDE\ipcore\SERDES_IP\IPlib\10GSERETH\data\xg_baser_wrapper.v"
+//file1 "C:\Gowin\Gowin_V1.9.10.01_x64\IDE\ipcore\SERDES_IP\IPlib\10GSERETH\data\xg_baser.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

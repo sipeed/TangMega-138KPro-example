@@ -25,7 +25,16 @@ stty -F /dev/ttyUSB<your-port> 115200 cs8 -cstopb -parenb -crtscts raw -echo
 
 ## 1. Build or program the FPGA bitstream
 
-Using GOWIN IDE:
+Using the prebuilt bitstream:
+
+1. Extract `ae350_linux_demo/ae350_linux_demo.fs.7z` with 7-Zip
+   (`7z x ae350_linux_demo/ae350_linux_demo.fs.7z`) to get
+   `ae350_linux_demo.fs`.
+2. Open GOWIN Programmer and download/program `ae350_linux_demo.fs`. Select
+   external flash programming for persistent boot, or SRAM download for a
+   temporary test.
+
+Or build from source with GOWIN IDE:
 
 1. Open `ae350_linux_demo/ae350_linux_demo.gprj` in GOWIN IDE V1.9.12.04
    (64-bit).

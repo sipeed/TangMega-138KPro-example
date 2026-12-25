@@ -4,8 +4,8 @@
 //Fri Apr 26 17:51:53 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.9.01_x64/IDE/ipcore/VFB/data/vfb_top.v"
-//file1 "C:/Gowin/Gowin_V1.9.9.01_x64/IDE/ipcore/VFB/data/vfb_wrapper.v"
+//file0 "C:\Gowin\Gowin_V1.9.9.01_x64\IDE\ipcore\VFB\data\vfb_top.v"
+//file1 "C:\Gowin\Gowin_V1.9.9.01_x64\IDE\ipcore\VFB\data\vfb_wrapper.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

@@ -1,19 +1,5 @@
 // SPDX-License-Identifier: MIT
-//
 // Top-level tap equations for the single-IOBUF-per-pad design.
-// This module is deliberately primitive-free; the live top instantiates the
-// Gowin IOBUFs that consume the pad_low / pad_oen outputs:
-//
-//   IOBUF I2C_SCL_iobuf (.O(pad_scl_in), .IO(I2C_SCL),
-//                        .I(1'b0), .OEN(pad_scl_oen));
-//
-// and the GPIO IOBUFs are the same pattern.  OEN is active-low per
-// UG304 1.3.6 section 3.6.4 ("OEN high = input, OEN low = output").
-//
-// The SoC wrapper must be regenerated with AE350_I2C_IOPORT_EN and
-// AE350_GPIO_IOPORT_EN undefined.  In that mode I2C_SCL_OUT and
-// I2C_SDA_OUT are active-low low requests (the current wrapper uses
-// .I(I2C_SCL_OUT) .OEN(I2C_SCL_OUT), which drives low when OUT=0).
 
 `default_nettype none
 
@@ -33,8 +19,6 @@ module pl_i2c_top_tap (
     output wire        pad_sda_low,
     output wire        pad_scl_oen,     // IOBUF OEN, active-low
     output wire        pad_sda_oen,
-    // GPIO ownership: bits [12:10] are PL-owned select outputs; the rest
-    // remain SoC GPIO.
     input  wire [31:0] gpio_pad_in,
     input  wire [31:0] soc_gpio_out,
     input  wire [31:0] soc_gpio_oe,     // assumed active-high
@@ -57,8 +41,6 @@ module pl_i2c_top_tap (
     generate
         for (i = 0; i < 32; i = i + 1) begin : g_gpio
             if (i >= 10 && i <= 12) begin : g_sel
-                // PL owns the external mux select; the SoC GPIO output
-                // for these bits is ignored.  Input readback still works.
                 assign gpio_pad_out[i] = pl_sel[i - 10];
                 assign gpio_pad_oen[i] = 1'b0;      // always driven
             end else begin : g_soc

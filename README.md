@@ -22,9 +22,6 @@ RISC-V AE350 Linux hardware demo for the Tang Mega 138K Pro board: AE350 SoC, 1 
 
 Software (Linux kernel, bootloader, OpenSBI, rootfs and SD-card image): [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
 
-TODOs:
-- [ ] Add a prebuilt bitstream to the `ae350_linux_demo` package.
-
 <br>
 
 ***

@@ -44,7 +44,7 @@ Running technical mapping ...
 [80%] Tech-Mapping Phase 3 completed
 [90%] Tech-Mapping Phase 4 completed
 WARN  (NL0002) : The module "~customized_phy_top.Customized_PHY_Top" instantiated to "customized_phy_top" is swept in optimizing("C:\Gowin\Gowin_V1.9.10_x64\IDE\ipcore\SERDES_IP\IPlib\CUSTOMIZED\data\customized_phy_wrapper.v":1069)
-[95%] Generate netlist file "src/serdes/customized_phy/temp/CUSTOMIZED/customized_phy.vg" completed
-Generate template file "src/serdes/customized_phy/temp/CUSTOMIZED/customized_phy_tmp.v" completed
-[100%] Generate report file "src/serdes/customized_phy/temp/CUSTOMIZED/customized_phy_syn.rpt.html" completed
+[95%] Generate netlist file "src\serdes\customized_phy\temp\CUSTOMIZED\customized_phy.vg" completed
+Generate template file "src\serdes\customized_phy\temp\CUSTOMIZED\customized_phy_tmp.v" completed
+[100%] Generate report file "src\serdes\customized_phy\temp\CUSTOMIZED\customized_phy_syn.rpt.html" completed
 GowinSynthesis finish

@@ -1,17 +1,4 @@
 // sd_dmac_fifo — LiteSD hard-DMAC AHB FIFO endpoint.
-//
-// Data path:
-//   AHB 32-bit word (0xE8007000, write) -> async FIFO -> SD byte stream
-//   SD byte stream -> async FIFO -> AHB 32-bit word (0xE8007004, read)
-//
-// Clocks:
-//   sd_clk / sd_rst_n : SD core/APB domain (100 MHz)
-//   ahb_clk / ahb_rst_n : Extended AHB / DMAC domain (100 MHz)
-//
-// The two clocks are same-rate but distinct nets.  Each direction uses a
-// classic dual-clock Gray-pointer FIFO; no APB data/control is wired directly
-// into an AHB register.
-//
 
 `default_nettype none
 
@@ -94,7 +81,7 @@ module sd_dmac_fifo #(
     input  wire        clear,
     input  wire        err_clear,
     // block_bytes must be nonzero and a multiple of 4 (software contract;
-    // not enforced in this unit).
+    // not enforced here).
     input  wire [15:0] block_bytes,
 
     output wire        sd_tx_valid,
@@ -129,9 +116,6 @@ module sd_dmac_fifo #(
     output wire [3:0]  state
 );
 
-    // ------------------------------------------------------------------
-    // AHB state and FIFO nets (declared before use)
-    // ------------------------------------------------------------------
     localparam [2:0] AHB_IDLE = 3'd0;
     localparam [2:0] AHB_WAIT = 3'd1;
     localparam [2:0] AHB_DATA = 3'd2;
@@ -167,9 +151,6 @@ module sd_dmac_fifo #(
     wire tx_winc;
     wire rx_rinc;
 
-    // ------------------------------------------------------------------
-    // APB -> AHB control synchronizers (same rate, still separate nets)
-    // ------------------------------------------------------------------
     reg hard_dmac_s1, hard_dmac_s2;
     reg req_enable_s1, req_enable_s2;
     reg clear_s1, clear_s2;
@@ -202,9 +183,6 @@ module sd_dmac_fifo #(
 
     assign rx_empty = !rx_rvalid;
 
-    // ------------------------------------------------------------------
-    // FIFOs
-    // ------------------------------------------------------------------
     async_fifo_32 #(.AW(DEPTH_LOG2)) u_tx_fifo (
         .wclk   (ahb_clk),
         .wrst_n (ahb_rst_n & ~clear_s2),
@@ -231,10 +209,6 @@ module sd_dmac_fifo #(
         .rvalid (rx_rvalid)
     );
 
-    // ------------------------------------------------------------------
-    // AHB slave: registered address phase, single data phase, 2-cycle ERROR
-    // ------------------------------------------------------------------
-    // Current (address-phase captured) beat.
     wire cur_tx = (ahb_addr_q == AHB_TX_ADDR) || (ahb_addr_q == AHB_TX_ADDR_REL);
     wire cur_rx = (ahb_addr_q == AHB_RX_ADDR) || (ahb_addr_q == AHB_RX_ADDR_REL);
     wire cur_static_ok = (cur_tx || cur_rx) &&
@@ -268,10 +242,6 @@ module sd_dmac_fifo #(
             ahb_next_size_q <= 3'd0;
             ahb_next_burst_q <= 3'd0;
         end else begin
-            // CLEAR has priority if both CLEAR and ERR_CLEAR are asserted.
-            // ERR_CLEAR is a W1P pulse synchronized from the CSR clock.  It
-            // clears the sticky AHB error without flushing data; use CLEAR
-            // for a FIFO flush.
             if (clear_s2 || flush_ahb) begin
                 ahb_abort_q    <= 1'b1;
                 ahb_next_valid <= 1'b0;
@@ -300,18 +270,11 @@ module sd_dmac_fifo #(
                     end
                 end
                 AHB_WAIT: begin
-                    // The current beat is checked here, after the previous
-                    // beat's DATA commit.  A full/empty boundary therefore
-                    // cannot be admitted on stale pre-commit status.  Full or
-                    // empty is a two-cycle ERROR (no silent OKAY).
                     if (!cur_static_ok || !cur_fifo_ok) begin
                         ahb_err_sticky <= 1'b1;
                         ahb_next_valid <= 1'b0;
                         ahb_state <= AHB_ERR1;
                     end else begin
-                        // HREADY is low, so the master holds the next address
-                        // phase. Capture it here; it is accepted when DATA
-                        // drives HREADY high at the end of this wait state.
                         if (ahb_hsel && ahb_htrans[1]) begin
                             ahb_next_valid  <= 1'b1;
                             ahb_next_addr_q <= ahb_haddr;
@@ -339,10 +302,6 @@ module sd_dmac_fifo #(
                     end
                 end
                 AHB_ERR1: begin
-                    // The erroring beat's address phase completed at the
-                    // IDLE/WAIT transition.  While HREADY is low here the
-                    // master presents the next address; capture it so the
-                    // next beat is not silently lost after ERR2.
                     if (!ahb_abort_q && ahb_hsel && ahb_htrans[1]) begin
                         ahb_next_valid  <= 1'b1;
                         ahb_next_addr_q <= ahb_haddr;
@@ -371,9 +330,6 @@ module sd_dmac_fifo #(
                 end
                 default: ahb_state <= AHB_IDLE;
               endcase
-              // ERR_CLEAR must not freeze the FSM or gate the commit strobes:
-              // a beat in DATA still completes/commits exactly once.  Apply
-              // the clear last so a same-cycle error set is cleared.
               if (err_clear_s2)
                   ahb_err_sticky <= 1'b0;
             end
@@ -393,9 +349,6 @@ module sd_dmac_fifo #(
     assign rx_rinc = (ahb_state == AHB_DATA) && !ahb_write_q && cur_rx &&
                      !rx_empty && !flush_ahb && !clear_s2 && !ahb_abort_q;
 
-    // ------------------------------------------------------------------
-    // TX: AHB word FIFO -> SD byte stream
-    // ------------------------------------------------------------------
     reg        tx_loaded;
     reg [31:0] tx_word;
     reg [1:0]  tx_byte_idx;
@@ -415,9 +368,6 @@ module sd_dmac_fifo #(
             tx_byte_count <= 16'd0;
             flush_sd      <= 4'd0;
         end else if (clear) begin
-            // CLEAR is a synchronous flush request in this clock domain.
-            // Keep it out of the async-reset branch so the tool does not
-            // infer an async set on flush_sd.
             tx_loaded     <= 1'b0;
             tx_word       <= 32'd0;
             tx_byte_idx   <= 2'd0;
@@ -445,13 +395,8 @@ module sd_dmac_fifo #(
     assign sd_tx_data  = tx_shifted[7:0];
     assign sd_tx_last  = sd_tx_valid && tx_last_byte;
 
-    // ------------------------------------------------------------------
-    // RX: SD byte stream -> AHB word FIFO
-    //
-    // block_bytes is the authoritative packing boundary.  sd_rx_last is a
-    // status qualifier only; a short/aborted block must be followed by a
-    // software CLEAR before the next block is packed.
-    // ------------------------------------------------------------------
+    // RX packing boundary: block_bytes is authoritative; a short/aborted
+    // block must be followed by a software CLEAR before the next block.
     reg [31:0] rx_word;
     reg [1:0]  rx_byte_idx;
     reg [15:0] rx_byte_count;
@@ -485,9 +430,6 @@ module sd_dmac_fifo #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Request / acknowledge
-    // ------------------------------------------------------------------
     assign tx_req = hard_dmac_s2 && req_enable_s2 && !tx_wfull &&
                     !tx_ack_s2 && !tx_ack_hold && !clear_s2 && !flush_ahb &&
                     !ahb_err_sticky;

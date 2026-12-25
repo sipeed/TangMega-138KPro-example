@@ -1,51 +1,9 @@
 // SPDX-License-Identifier: MIT
-//
-// PL I2C target subsystem for the AE350 Tang Mega 138K Pro board, including
-// the virtual ADT7475 fan controller.
-//
-// This file contains the complete PL I2C subsystem:
-//   * i2c_target_pca9548  0x70 external-mux control + 0x71 logical ports
-//   * pl_gowin_adc_temp   the single Gowin ADCULC temperature owner
-//   * i2c_target_adt7475  0x2e ADT7475-compatible register target
-//   * adt7475_fan_ctrl    PWM, tach and failsafe controller
-//   * pl_i2c_fan_top      integration wrapper used by the top level
-//
-// The ADC sampler is instantiated once, in ae350_linux_demo.v, and
-// feeds the ADT7475 temp1/2/3 registers through the wrapper. The external
-// mux (0x70) semantics and the 0x71 commit-at-STOP rule are unchanged. The
-// TMP75 target at 0x48 is not instantiated: the ADC is the single temperature
-// source.
-//
-// One physical IOBUF per I2C pad is owned by the top level
-// (pl_i2c_top_tap).  This file contains no pad buffers.
+// PL I2C target subsystem for the AE350 board: PCA9548 mux and virtual
+// ADT7475 fan controller targets.
 
 `default_nettype none
 
-// ---------------------------------------------------------------------------
-// Gowin ADC internal-temperature sampler (UG299 ADCULC, temperature
-// mode).  This is the single temperature owner.
-//
-// The ADC hard macro has no CPU-visible register interface on GW5AST-138.
-// This sampler owns the whole acquisition path:
-//   * free-running request tick every TICK_CYCLES (1,250,000 cycles = 125 ms
-//     at the 10 MHz PERIPH_CLK, i.e. 8 Hz),
-//   * one adcreqi request, held for at least 16 PERIPH_CLK cycles so the
-//     2.5 MHz internal OSC domain cannot miss the edge (100 ns is shorter
-//     than one OSC period), then released,
-//   * adcrdy is synchronised (2 FF) and adcvalue is captured on the
-//     synchronised completion edge; a bounded 2 ms timeout keeps the last
-//     value and raises a sticky internal error instead of waiting forever,
-//   * a sliding 4-tap boxcar filter on the signed 14-bit adcvalue
-//     (0.25 degC/LSB), with rounding: (sum + 2) >>> 2.  The first valid
-//     output appears after four conversions; afterwards the filtered value
-//     updates every 125 ms.  Filter latency for a step is 3 x 125 ms =
-//     375 ms.
-//
-// ADCVALUE is signed two's-complement, data/4 = degC (UG299 2.3.1), i.e.
-// 0.25 degC/LSB.  The ADC runs in temperature mode, so VSENCTL is unused;
-// fscal/offset use the UG299 temperature defaults (730 / -1180).  Clock
-// select is the internal 2.5 MHz OSC; no package pin is used.
-// ---------------------------------------------------------------------------
 module pl_gowin_adc_temp #(
     parameter integer TICK_CYCLES    = 1_250_000,
     parameter integer TIMEOUT_CYCLES = 20_000
@@ -65,9 +23,6 @@ module pl_gowin_adc_temp #(
     wire        adcrdy_i;
     wire [13:0] adcvalue_i;
 
-    // Four-stage LUT1 identity delay on the ADC valid launch. The
-    // stages are combinational sub-cycle delays: every sampled PERIPH_CLK
-    // edge sees the same settled value.
     wire temp_valid_o_h1, temp_valid_o_h2, temp_valid_o_h3, temp_valid_o_h4;
     LUT1 #(.INIT(2'h2)) temp_valid_o_0 (.F(temp_valid_o_h1), .I0(temp_valid_o_r));
     LUT1 #(.INIT(2'h2)) temp_valid_o_1 (.F(temp_valid_o_h2), .I0(temp_valid_o_h1));
@@ -75,9 +30,6 @@ module pl_gowin_adc_temp #(
     LUT1 #(.INIT(2'h2)) temp_valid_o_3 (.F(temp_valid_o_h4), .I0(temp_valid_o_h3));
     assign temp_valid_o = temp_valid_o_h4;
 
-    // UG299 Table 4-8 temperature defaults: OSC 2.5 MHz, /1, Sample Rate
-    // 128 (encoded as 5 -> 128), Sample Count 1024 (encoded as 4), fscal
-    // 730, offset -1180.  ADC_MODE=0 selects temperature mode.
     ADCULC #(
         .DYN_BKEN          ("FALSE"),
         .BUF_VCC_EN        (1'b0),
@@ -111,13 +63,6 @@ module pl_gowin_adc_temp #(
         .ADCVALUE     (adcvalue_i)
     );
 
-    // ------------------------------------------------------------------
-    // Completion synchroniser.  adcvalue is captured only on the
-    // synchronised rising edge; it is stable for a full 125 ms period, so
-    // the capture is a safe quasi-static multi-bit transfer.
-    // ------------------------------------------------------------------
-    // Identity stage on adcrdy_ff[1]; every read site of the bit uses the
-    // staged net.
     wire adcrdy_ff1_h;
     reg [2:0] adcrdy_ff;
     always @(posedge clk or negedge rst_n) begin
@@ -129,9 +74,6 @@ module pl_gowin_adc_temp #(
     LUT1 #(.INIT(2'h2)) adc_adcrdy1_h (.F(adcrdy_ff1_h), .I0(adcrdy_ff[1]));
     wire adcrdy_rise = adc_adcrdy_ff_1_h2 & ~adc_adcrdy_ff_2_h2;
 
-    // ------------------------------------------------------------------
-    // Free-running 8 Hz request tick and bounded completion wait.
-    // ------------------------------------------------------------------
     localparam [1:0] S_IDLE = 2'd0,
                      S_REQ  = 2'd1,
                      S_DONE = 2'd2;
@@ -144,9 +86,6 @@ module pl_gowin_adc_temp #(
     reg [1:0]  fill_cnt;
 
     reg signed [13:0] s0, s1, s2;
-    // Identity stages on state[1], tick_cnt[5]/[10], wait_cnt[16]/[20],
-    // s0[0]/[1], fill_cnt[0]. One LUT1 per bit; every read site of the
-    // staged bit in this module uses the staged net.
     wire state_0_h;
     LUT1 #(.INIT(2'h2)) adc_state0_h (.F(state_0_h), .I0(state[0]));
     wire tick_cnt_20_h;
@@ -955,10 +894,6 @@ module pl_gowin_adc_temp #(
 
                 S_DONE: begin
                     adcreqi_o <= 1'b0;
-                    // Wait for adcrdy to return low before the next request;
-                    // the bounded counter prevents a stuck-high level from
-                    // blocking the sampler forever (the error is already
-                    // sticky if the completion never arrived).
                     if ({adc_done_cnt_3_h2,adc_done_cnt_2_h2,adc_done_cnt_1_h2,adc_done_cnt_0_h2} >= 4'd15 || !adc_adcrdy_ff_1_h2) begin
                         state <= S_IDLE;
                     end else begin
@@ -991,23 +926,6 @@ module i2c_target_pca9548 #(
     output wire        irq_o
 );
 
-    // ------------------------------------------------------------------
-    // Pad-boundary pipeline.
-    //
-    // Connecting the pad inputs and pad outputs combinationally into the FSM
-    // block would couple the I2C/select pads directly. Because the I2C pads
-    // (K25/K26) and the select pads
-    // (P26/P19/N19) sit in the same I/O-ring region as the vendor Flash-A
-    // controller (IOR94..IOR107), that direct pad coupling pulled the whole
-    // target next to the Flash-A logic.  These small pad-side registers give
-    // the placer a clean boundary: only registered signals cross into or out
-    // of the FSM, and the pad-facing flops can stay at the pad ring.
-    //
-    // One target-clock cycle (100 ns at the 10 MHz PERIPH_CLK) is added on
-    // each side. That is negligible against a 2.5 us 400 kHz I2C bit (25x
-    // oversampling) and for the static mux select; no protocol or register
-    // semantics change.
-    // ------------------------------------------------------------------
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg scl_pipe;
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg sda_pipe;
 
@@ -1021,10 +939,6 @@ module i2c_target_pca9548 #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Input synchronisation and 3-tap majority filter (10 MHz
-    // PERIPH_CLK from PLL CLKOUT4, 25x oversampling at 400 kHz).
-    // ------------------------------------------------------------------
     reg [1:0] scl_sync;
     reg [1:0] sda_sync;
     reg [2:0] scl_hist;
@@ -1072,9 +986,6 @@ module i2c_target_pca9548 #(
     wire start = scl_f & sda_fall;
     wire stop  = scl_f & sda_rise;
 
-    // ------------------------------------------------------------------
-    // Control registers and select.
-    // ------------------------------------------------------------------
     reg [7:0] ctrl70;
     reg [7:0] ctrl71;
     reg [7:0] pending;
@@ -1104,12 +1015,6 @@ module i2c_target_pca9548 #(
         (pending[5])       ? 3'd5 :
         (pending[6])       ? 3'd6 : 3'd7;
 
-    // Hold hardening: commit the control registers on the falling
-    // edge from a posedge commit pulse.  The former pending -> ctrl70
-    // path was hold-limited by ~0.6 ns of periph_clk insertion skew
-    // (+0.008 ns single-corner); a half-cycle capture removes that
-    // same-edge dependency while keeping the write committed only at
-    // STOP and visible to the next posedge transaction.
     reg       ctrl_commit_pend;
     reg [1:0] ctrl_commit_target;
 
@@ -1141,9 +1046,6 @@ module i2c_target_pca9548 #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Target FSM.
-    // ------------------------------------------------------------------
     localparam [2:0] S_IDLE     = 3'd0,
                      S_ADDR     = 3'd1,
                      S_ADDR_ACK = 3'd2,
@@ -1169,8 +1071,6 @@ module i2c_target_pca9548 #(
     LUT1 #(.INIT(2'h2)) pca_state0_h (.F(state_0_h), .I0(state[0]));
     wire state_1_h;
     LUT1 #(.INIT(2'h2)) pca_state1_h (.F(state_1_h), .I0(state[1]));
-    // Identity stages on state[2], rx_byte[4]/[6] and shift[1]; every read
-    // site of each staged bit in this module uses the staged net.
     wire state_2_h;
     LUT1 #(.INIT(2'h2)) pca_state2_h (.F(state_2_h), .I0(state[2]));
     wire [2:0] state_h = {pca_state_2_h2, pca_state_1_h2, pca_state_0_h2};
@@ -1190,14 +1090,6 @@ module i2c_target_pca9548 #(
     LUT1 #(.INIT(2'h2)) pca_shift1_h (.F(shift_1_h), .I0(shift[1]));
     wire [7:0] shift_next = {{pca_shift_6_h4,pca_shift_5_h3,pca_shift_4_h3,pca_shift_3_h3,pca_shift_2_h4}, pca_shift_1_h2, pca_shift_0_h2, sda_f};
 
-    // Hold hardening: stage the transmit-byte load/shift events on
-    // the rising edge and apply them to tx_shift on the falling edge.
-    // The old state -> tx_shift load path was hold-limited by ~0.57 ns of
-    // periph_clk insertion skew despite the short 2-level data path
-    // (+0.002 ns single-corner).  The half-cycle capture removes that
-    // same-edge dependency; tx_shift contents and the SDA bit sequence are
-    // unchanged (the shift/load event still occurs on the same SCL edge,
-    // half a periph_clk period later).
     reg [7:0] pca_tx_load_q;
     reg       pca_tx_load_en;
     reg       pca_tx_shift_en;
@@ -1232,8 +1124,6 @@ module i2c_target_pca9548 #(
             tx_shift <= {{pca_tx_shift_6_h2,pca_tx_shift_5_h2,pca_tx_shift_4_h2,pca_tx_shift_3_h2,pca_tx_shift_2_h2,pca_tx_shift_1_h2}, pca_tx_shift_0_h2, 1'b0};
     end
 
-    // Bus timeout: a target must never hold SDA through a stuck SCL.
-    // Default: 250,000 cycles / 10 MHz = 25 ms.
     reg [31:0] timeout_cnt;
     wire timeout_cnt_19_h;
     LUT1 #(.INIT(2'h2)) pca_timeout19_h (.F(timeout_cnt_19_h), .I0(timeout_cnt[19]));
@@ -1513,9 +1403,6 @@ module i2c_target_pca9548 #(
     LUT1 #(.INIT(2'h2)) sda_low_r_0_1_3 (.F(pca_sda_low_r_0_h1), .I0(pca_sda_low_r_0_h));
     wire pca_sda_low_r_0_h2;
     LUT1 #(.INIT(2'h2)) sda_low_r_0_2_3 (.F(pca_sda_low_r_0_h2), .I0(pca_sda_low_r_0_h1));
-    // PCA sda_low_r identity chain (sda_low_r -> sda_low_pipe); the final
-    // leg is regenerated. Combinational identity only; the pipe's 1-clk
-    // latency is unchanged.
     wire pca_sda_low_r_0_h3;
     LUT1 #(.INIT(2'h2)) sda_low_r_0_3_3 (.F(pca_sda_low_r_0_h3), .I0(pca_sda_low_r_0_h2));
     wire pca_sda_low_r_0_h4;
@@ -1892,9 +1779,6 @@ module i2c_target_pca9548 #(
             wr_got_data <= 1'b0;
             ack_hold    <= 1'b0;
         end else if (stop) begin
-            // Commit a control write only at STOP (glitch-free rule).
-            // The ctrl70/ctrl71/sel_r capture itself is performed on the
-            // falling edge by the ctrl_commit_pend block above.
             state       <= S_IDLE;
             sda_low_r   <= 1'b0;
             wr_target   <= 2'd0;
@@ -1922,8 +1806,6 @@ module i2c_target_pca9548 #(
                 S_ADDR_ACK: begin
                     if (scl_fall) begin
                         if (!pca_addr_match_0_h2) begin
-                            // NACK: release immediately and let STOP/START
-                            // resynchronise the engine.
                             sda_low_r <= 1'b0;
                             state     <= S_WAIT;
                         end else if (!pca_ack_hold_0_h2) begin
@@ -2010,11 +1892,6 @@ module i2c_target_pca9548 #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Pad-side output pipeline (see the note at the top of the sync
-    // block).  These flops are the only pad-facing output drivers, so the
-    // FSM block is not combinationally tied to the I/O ring.
-    // ------------------------------------------------------------------
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg sda_low_pipe;
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg [2:0] sel_pipe;
 
@@ -2028,12 +1905,6 @@ module i2c_target_pca9548 #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Outputs.  The pad-side pipeline registers are the only drivers of
-    // the pad-facing outputs.  sda_low_o is the only low-side request;
-    // the PL never drives SDA high.  scl_low_o stays 0 (no clock
-    // stretching).
-    // ------------------------------------------------------------------
     assign sda_low_o      = sda_low_pipe;
     assign scl_low_o      = 1'b0;
     assign ext_sel_o      = sel_pipe;
@@ -2043,12 +1914,6 @@ module i2c_target_pca9548 #(
 
 endmodule
 
-// ---------------------------------------------------------------------------
-// ADT7475-compatible target at 0x2e (128-byte register file, status, limits).
-// Port 0 of the 0x71 logical switch gates the address decode when
-// GATE_EN=1.  Temperature comes from the single ADC owner; temp2/temp3 are
-// aliases of temp1, not separate sensors.
-// ---------------------------------------------------------------------------
 module i2c_target_adt7475 #(
     parameter [6:0]  ADDR           = 7'h2e,
     parameter integer GATE_EN       = 1,
@@ -2080,9 +1945,6 @@ module i2c_target_adt7475 #(
     output wire [7:0]  status2_o
 );
 
-    // ------------------------------------------------------------------
-    // Pad-side pipeline, synchroniser and 3-tap majority filter.
-    // ------------------------------------------------------------------
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg scl_pipe;
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg sda_pipe;
 
@@ -2121,8 +1983,6 @@ module i2c_target_adt7475 #(
         end
     end
 
-    // ADT scl_hist filter-vector stage (3 bits, depth 3). The shift
-    // self-read and the filter read the staged finals.
     wire adt_scl_hist_2_h, adt_scl_hist_2_h1, adt_scl_hist_2_h2;
     LUT1 #(.INIT(2'h2)) adt_scl_hist_2_0 (.F(adt_scl_hist_2_h), .I0(scl_hist[2]));
     LUT1 #(.INIT(2'h2)) adt_scl_hist_2_1 (.F(adt_scl_hist_2_h1), .I0(adt_scl_hist_2_h));
@@ -2138,8 +1998,6 @@ module i2c_target_adt7475 #(
     wire scl_f = (adt_scl_hist_0_h2 & adt_scl_hist_1_h2) |
                  (adt_scl_hist_1_h2 & adt_scl_hist_2_h2) |
                  (adt_scl_hist_0_h2 & adt_scl_hist_2_h2);
-    // ADT sda_q/sda_hist capture stages (3-deep identity LUT1). The
-    // shift/filter and the start/stop decode read the staged finals.
     wire adt_sda_q_h, adt_sda_q_h1, adt_sda_q_h2;
     LUT1 #(.INIT(2'h2)) adt_sda_q_0 (.F(adt_sda_q_h), .I0(sda_q));
     LUT1 #(.INIT(2'h2)) adt_sda_q_1 (.F(adt_sda_q_h1), .I0(adt_sda_q_h));
@@ -2171,9 +2029,6 @@ module i2c_target_adt7475 #(
     wire start    = scl_f & ~sda_f & adt_sda_q_h2;
     wire stop     = scl_f & sda_f & ~adt_sda_q_h2;
 
-    // ------------------------------------------------------------------
-    // Staged write (single byte, committed only at STOP).
-    // ------------------------------------------------------------------
     reg        pend_we;
     reg [6:0]  pend_addr;
     reg [7:0]  pend_data;
@@ -2198,9 +2053,6 @@ module i2c_target_adt7475 #(
 
     wire commit = stop && pend_we && wr_allowed({adt_pend_addr_6_h2,adt_pend_addr_5_h2,adt_pend_addr_4_h2,adt_pend_addr_3_h2,adt_pend_addr_2_h2,adt_pend_addr_1_h2,adt_pend_addr_0_h2}) && init_done_h2;
 
-    // ------------------------------------------------------------------
-    // Neutral LUT1 delay on the ADT write data (pend_data -> regs[...]).
-    // Real cells, not an alias; the ADT write semantics are unchanged.
     wire [7:0] pend_data_b;
     LUT1 pd0 (.F(pend_data_b[0]), .I0(pend_data[0]));
     defparam pd0.INIT = 2'h2;
@@ -2220,11 +2072,6 @@ module i2c_target_adt7475 #(
     defparam pd7.INIT = 2'h2;
     wire pend_data_b3_h;
     LUT1 #(.INIT(2'h2)) adt_pend_data3_h (.F(pend_data_b3_h), .I0(pend_data_b[3]));
-    // BSRAM register file: 128 x 8, one write port, one synchronous read
-    // port.  The former asynchronous-reset defaults are written through the
-    // normal write port by init_done's 128-cycle boot sequence.  The
-    // init_idx[0] launch stage is applied at the call site.
-    // ------------------------------------------------------------------
     function [7:0] init_default(input [6:0] a);
         begin
             case (a)
@@ -2302,9 +2149,6 @@ module i2c_target_adt7475 #(
     LUT1 #(.INIT(2'h2)) init_done_1_3 (.F(init_done_h1), .I0(init_done_h));
     wire init_done_h2;
     LUT1 #(.INIT(2'h2)) init_done_2_3 (.F(init_done_h2), .I0(init_done_h1));
-    // Init-sequence launch stages. init_idx[0] and init_idx[7] are staged
-    // (depth 3); bit 7 feeds the terminal compare and increment through
-    // init_idx_s, while the regs/shadow address selects use init_idx_s[6:0].
     wire init_idx0_h1, init_idx0_h2, init_idx0_h3;
     LUT1 #(.INIT(2'h2)) u_init_idx0_1 (.F(init_idx0_h1), .I0(init_idx[0]));
     LUT1 #(.INIT(2'h2)) u_init_idx0_2 (.F(init_idx0_h2), .I0(init_idx0_h1));
@@ -2371,8 +2215,6 @@ module i2c_target_adt7475 #(
         bram_rdata <= regs[rd_addr_d];
     end
 
-    // Shadow set of the registers read continuously by fan/status/alarm and
-    // tach-min logic.  Init and commit update these in lockstep with BSRAM.
     reg [7:0] sh_pwm1, sh_pwm_max, sh_pwm_cfg, sh_pwm_min;
     reg [7:0] sh_tmin, sh_therm, sh_fan_ctrl;
     reg [7:0] sh_ovr_lo, sh_ovr_hi;
@@ -2444,11 +2286,6 @@ module i2c_target_adt7475 #(
         end
     end
 
-    // Temperature encoding.  temp_q_i is signed 0.25 degC.  The register
-    // format is 10-bit offset binary: code = temp_q + 256, i.e. 0x100 is
-    // 0 degC.  The upper 8 bits live in 0x25/0x26/0x27; the low two bits
-    // live in 0x77 bits 3:2, 5:4 and 7:6.
-    // ------------------------------------------------------------------
     function [9:0] temp_code(input signed [10:0] q);
         begin
             if (q < -11'sd256)
@@ -2461,9 +2298,6 @@ module i2c_target_adt7475 #(
     endfunction
 
     wire signed [10:0] t1q = {temp_q_i[9], temp_q_i};
-    // Only one physical sensor exists.  temp2/temp3 are read-only
-    // aliases of temp1 so the in-tree driver sees a consistent three-
-    // channel ADT7475 map; they are NOT independent measurements.
     wire signed [10:0] t2q = t1q;
     wire signed [10:0] t3q = t1q;
     wire [9:0] t1code = temp_code(t1q);
@@ -2472,23 +2306,10 @@ module i2c_target_adt7475 #(
 
     wire [7:0] ext2 = {t3code[1:0], t2code[1:0], t1code[1:0], 2'b00};
 
-    // ------------------------------------------------------------------
-    // Status bits.  Alarm bit positions are the ones used by
-    // drivers/hwmon/adt7475.c:
-    //   STATUS1: bit0 in0, bit1 in1, bit2 in2, bit3 in3,
-    //            bit4 temp1, bit5 temp2, bit6 temp3
-    //   STATUS2: bit0 in4, bit2 fan1, bit3 fan2, bit4 fan3, bit5 fan4,
-    //            bit6 remote1 fault, bit7 remote2 fault
-    // ------------------------------------------------------------------
     wire [7:0] t1_byte = t1code[9:2];
     wire [7:0] t2_byte = t2code[9:2];
     wire [7:0] t3_byte = t3code[9:2];
 
-    // Registered read-view of the temperature bytes: the I2C read mux
-    // selects these registers instead of the live arithmetic, breaking
-    // the temp->tx_shift combinational path.
-    // Capture on the falling edge so the ADC temp code is settled after
-    // the rising edge; the I2C read mux still sees stable previous bytes.
     reg [7:0] t1_byte_r, t2_byte_r, t3_byte_r;
     reg [7:0] ext2_r;
     always @(negedge clk or negedge rst_n) begin
@@ -2525,9 +2346,6 @@ module i2c_target_adt7475 #(
     assign status2_o = {~temp_valid_i, ~temp_valid_i,
                         1'b0, 1'b0, 1'b0, fan1_alarm, 1'b0, 1'b0};
 
-    // ------------------------------------------------------------------
-    // Register read mux.
-    // ------------------------------------------------------------------
     function [7:0] reg_rd(input [6:0] a, input [7:0] mem_data);
         begin
             case (a)
@@ -2561,8 +2379,6 @@ module i2c_target_adt7475 #(
     wire [7:0] rd_mux = reg_rd(rd_addr_q,
                                init_done_h2 ? bram_rdata : init_default(rd_addr_q));
 
-    // Target FSM.
-    // ------------------------------------------------------------------
     localparam [3:0] S_IDLE     = 4'd0,
                      S_ADDR     = 4'd1,
                      S_ADDR_ACK = 4'd2,
@@ -2605,8 +2421,6 @@ module i2c_target_adt7475 #(
     wire [7:0] rx_byte_d = {adt_rx_byte_7_h2, adt_rx_byte_6_h2, adt_rx_byte_5_h2, adt_rx_byte_4_h4,
                             adt_rx_byte_3_h2, adt_rx_byte_2_h2, adt_rx_byte_1_h2, adt_rx_byte_0_h5};
 
-    // Two-LUT1 identity delay on first_is_ptr for hold margin. The single
-    // read below is the S_RX_ACK branch select.
     wire first_is_ptr_h_mid;
     LUT1 first_is_ptr_h_a (.F(first_is_ptr_h_mid), .I0(first_is_ptr));
     defparam first_is_ptr_h_a.INIT = 2'h2;
@@ -2615,16 +2429,12 @@ module i2c_target_adt7475 #(
     defparam first_is_ptr_h_b.INIT = 2'h2;
 
 
-    // Two-LUT1 identity delay on shift[0] for hold margin (shift_next[1]);
-    // shift[0] has no other load than shift_next[1].
     wire shift0_h_mid;
     LUT1 shift0_h_a (.F(shift0_h_mid), .I0(shift[0]));
     defparam shift0_h_a.INIT = 2'h2;
     wire shift0_d;
     LUT1 shift0_h_b (.F(shift0_d), .I0(shift0_h_mid));
     defparam shift0_h_b.INIT = 2'h2;
-    // Identity stages on shift[1]/[2]/[3]/[4]/[6]; every read site of each
-    // staged bit in this module uses the staged net.
     wire shift_1_h;
     LUT1 #(.INIT(2'h2)) adt_shift1_h (.F(shift_1_h), .I0(shift[1]));
     wire shift_2_h;
@@ -2647,9 +2457,6 @@ module i2c_target_adt7475 #(
     wire timeout_cnt_29_h;
     LUT1 #(.INIT(2'h2)) adt_timeout29_h (.F(timeout_cnt_29_h), .I0(timeout_cnt[29]));
 
-    // Two-LUT1 identity delay on timeout_cnt[25] so the carry into bit 26
-    // gains hold margin. TIMEOUT_CYCLES is 18-bit, so the delayed bit does
-    // not reach the timeout compare through any fast path.
     wire timeout25_h_mid;
     LUT1 timeout25_h_a (.F(timeout25_h_mid), .I0(timeout_cnt[25]));
     defparam timeout25_h_a.INIT = 2'h2;
@@ -3393,8 +3200,6 @@ module i2c_target_adt7475 #(
             pend_we     <= 1'b0;
             rd_load_q   <= 1'b0;
         end else if (start) begin
-            // A repeated START re-synchronises the byte engine but keeps
-            // the register pointer.  The staged write is discarded.
             first_is_ptr <= (state_h == S_IDLE);
             state        <= S_ADDR;
             shift        <= 8'h00;
@@ -3534,9 +3339,6 @@ module i2c_target_adt7475 #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Pad-side outputs.
-    // ------------------------------------------------------------------
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg sda_low_pipe;
 
     always @(posedge clk or negedge rst_n) begin
@@ -3549,9 +3351,6 @@ module i2c_target_adt7475 #(
     assign sda_low_o = sda_low_pipe;
     assign scl_low_o = 1'b0;
 
-    // ------------------------------------------------------------------
-    // Register snapshots consumed by the fan controller.
-    // ------------------------------------------------------------------
     assign reg_pwm1_o        = sh_pwm1;
     assign reg_pwm_config1_o = sh_pwm_cfg;
     assign reg_pwm_min1_o    = sh_pwm_min;
@@ -3559,9 +3358,6 @@ module i2c_target_adt7475 #(
     assign reg_tmin_o        = {adt_sh_tmin_7_h2,adt_sh_tmin_6_h2,adt_sh_tmin_5_h2,adt_sh_tmin_4_h2,adt_sh_tmin_3_h2,adt_sh_tmin_2_h2,adt_sh_tmin_1_h2,adt_sh_tmin_0_h2};
     assign reg_therm_o       = {adt_sh_therm_7_h2,adt_sh_therm_6_h2,adt_sh_therm_5_h2,adt_sh_therm_4_h2,adt_sh_therm_3_h2,adt_sh_therm_2_h2,adt_sh_therm_1_h2,adt_sh_therm_0_h2};
     assign reg_trange_o      = sh_trange;
-    // 3-deep identity on the temp-override enable select for the cross-module
-    // ADT->fan_ctrl CE path (u_fan_ctrl auto_active CE). Combinational identity
-    // only; function unchanged.
     wire adt_temp_ovr_en_h;
     LUT1 #(.INIT(2'h2)) adt_temp_ovr_en_h_lut (.F(adt_temp_ovr_en_h), .I0(sh_fan_ctrl[3]));
     wire adt_temp_ovr_en_h1;
@@ -3574,10 +3370,6 @@ module i2c_target_adt7475 #(
 
 endmodule
 
-// ---------------------------------------------------------------------------
-// Fan controller: 8-bit PWM at 10 MHz / 512 = 19.53 kHz, 90.09 kHz tach
-// tick, TMIN..THERM automatic curve, temperature/tach failsafe.
-// ---------------------------------------------------------------------------
 module adt7475_fan_ctrl #(
     parameter integer TACH_TICK_DIV = 111,
     parameter integer PWM_PERIOD    = 512,
@@ -3601,10 +3393,6 @@ module adt7475_fan_ctrl #(
     output wire [7:0]  fan_status_o
 );
 
-    // ------------------------------------------------------------------
-    // Signed temperature conversion helpers.  Register temperature bytes
-    // are offset binary: degC = byte - 64.
-    // ------------------------------------------------------------------
     wire signed [15:0] tq_w    = {{6{temp_q_i[9]}}, temp_q_i};
     wire signed [15:0] tmin_q  = ($signed({8'b0, tmin_i})  - 16'sd64) * 4;
     wire signed [15:0] therm_q = ($signed({8'b0, therm_i}) - 16'sd64) * 4;
@@ -3613,8 +3401,6 @@ module adt7475_fan_ctrl #(
 
     wire temp_fault = !temp_valid_i || (tq_w < -16'sd220) || (tq_w > 16'sd600);
 
-    // Temperature hysteresis at the lower knee (auto_active) and at the
-    // 100% knee (full_latch).  Each is 1 degC wide.
     reg auto_active;
     reg full_latch;
     always @(posedge clk or negedge rst_n) begin
@@ -3634,13 +3420,6 @@ module adt7475_fan_ctrl #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Auto-curve linear interpolation via a sequential 24/12-bit divider.
-    // One result takes 24 periph_clk cycles (2.4 us at 10 MHz); the
-    // temperature updates at 8 Hz, so the latency is negligible.  Keeping
-    // the divider sequential removes a large combinational cloud from the
-    // I2C/peripheral placement region (timing-closure fix).
-    // ------------------------------------------------------------------
     reg [7:0]  auto_duty_r;
     reg [23:0] div_num;
     reg [11:0] div_den;
@@ -3654,8 +3433,6 @@ module adt7475_fan_ctrl #(
     reg [23:0] div_quo;
     reg [7:0]  div_cnt;
     reg        div_busy;
-    // Identity stages on div_num[11] and div_cnt[4]; every read site of each
-    // bit in this module uses the staged net.
     wire div_num_11_h;
     LUT1 #(.INIT(2'h2)) fan_divnum11_h (.F(div_num_11_h), .I0(div_num[11]));
     wire div_cnt_4_h;
@@ -3663,18 +3440,11 @@ module adt7475_fan_ctrl #(
     wire [23:0] div_num_h = {{fan_div_num_23_h2,fan_div_num_22_h2,fan_div_num_21_h2,fan_div_num_20_h2,fan_div_num_19_h2,fan_div_num_18_h2,fan_div_num_17_h2,fan_div_num_16_h2,fan_div_num_15_h2,fan_div_num_14_h2,fan_div_num_13_h2,fan_div_num_12_h2}, fan_div_num_11_h2, {fan_div_num_10_h2,fan_div_num_9_h2,fan_div_num_8_h2,fan_div_num_7_h2,fan_div_num_6_h2,fan_div_num_5_h2,fan_div_num_4_h2,fan_div_num_3_h2,fan_div_num_2_h2,fan_div_num_1_h2,fan_div_num_0_h2}};
     wire [7:0]  div_cnt_h = {{fan_div_cnt_7_h2,fan_div_cnt_6_h2,fan_div_cnt_5_h2}, fan_div_cnt_4_h2, {fan_div_cnt_3_h2,fan_div_cnt_2_h2,fan_div_cnt_1_h2,fan_div_cnt_0_h2}};
 
-    // Two-LUT1 identity delay on div_busy so
-    // every load of the busy qualifier (the div_quo/div_rem/div_num/
-    // auto_duty enables that synthesis converts into data muxes) gains
-    // hold margin.  Function unchanged; 0 FF.
     wire div_busy_h1;
     LUT1 div_busy_h1_lut (.F(div_busy_h1), .I0(div_busy));
     defparam div_busy_h1_lut.INIT = 2'h2;
     wire div_busy_d;
 
-    // div_quo[0] -> div_quo[1] is a pure shift segment with no logic to
-    // absorb skew. Only the shift connection is delayed; the final auto_duty
-    // adder keeps the direct div_quo[0] load.
     wire div_quo0_h_mid;
     LUT1 div_quo0_h_a (.F(div_quo0_h_mid), .I0(div_quo[0]));
     defparam div_quo0_h_a.INIT = 2'h2;
@@ -3738,9 +3508,6 @@ module adt7475_fan_ctrl #(
 
     wire [7:0] auto_duty = ({fan_auto_duty_r_7_h2,fan_auto_duty_r_6_h2,fan_auto_duty_r_5_h2,fan_auto_duty_r_4_h2,fan_auto_duty_r_3_h2,fan_auto_duty_r_2_h2,fan_auto_duty_r_1_h2,fan_auto_duty_r_0_h2} > pwm_max_i) ? pwm_max_i : {fan_auto_duty_r_7_h2,fan_auto_duty_r_6_h2,fan_auto_duty_r_5_h2,fan_auto_duty_r_4_h2,fan_auto_duty_r_3_h2,fan_auto_duty_r_2_h2,fan_auto_duty_r_1_h2,fan_auto_duty_r_0_h2};
 
-    // ------------------------------------------------------------------
-    // Control-mode selection and failsafe.
-    // ------------------------------------------------------------------
     reg [7:0] duty_pre;
     always @* begin
         case (pwm_config_i[7:5])
@@ -3764,9 +3531,6 @@ module adt7475_fan_ctrl #(
                            tach_stall,
                            temp_fault};
 
-    // ------------------------------------------------------------------
-    // PWM generator: 9-bit free-running counter, 19.53 kHz at 10 MHz.
-    // ------------------------------------------------------------------
     reg [8:0] pwm_cnt;
 
     wire pwm_cnt_0_hold;
@@ -3787,13 +3551,8 @@ module adt7475_fan_ctrl #(
                    ({1'b0, {fan_pwm_cnt_8_h2,fan_pwm_cnt_7_h2,fan_pwm_cnt_6_h2,fan_pwm_cnt_5_h2,fan_pwm_cnt_4_h2,fan_pwm_cnt_3_h2,fan_pwm_cnt_2_h2,fan_pwm_cnt_1_h2,fan_pwm_cnt_0_h2}} < {1'b0, pwm_duty_o, 1'b0});
     assign pwm_pin_o = pwm_config_i[4] ? ~pwm_raw : pwm_raw;
 
-    // ------------------------------------------------------------------
-    // Tach measurement.
-    // ------------------------------------------------------------------
     reg [3:0] tach_ff;
 
-    // Two-LUT1 identity delay on the tach_ff[1] -> tach_ff[2] shift segment.
-    // tach_ff[1] has no other load.
     wire tach_ff1_h_mid;
     LUT1 tach_ff1_h_a (.F(tach_ff1_h_mid), .I0(tach_ff[1]));
     defparam tach_ff1_h_a.INIT = 2'h2;
@@ -3839,8 +3598,6 @@ module adt7475_fan_ctrl #(
         end
     endfunction
 
-    // Identity stages on tach_cnt[3]/[8]/[13] and tach_cnt[14]; every read
-    // site of tach_cnt (increment + scale_tach) uses the staged vector.
     wire tach_cnt_3_h;
     LUT1 #(.INIT(2'h2)) fan_tach_cnt3_h (.F(tach_cnt_3_h), .I0(tach_cnt[3]));
     wire tach_cnt_8_h;
@@ -3855,8 +3612,6 @@ module adt7475_fan_ctrl #(
     wire [15:0] tach_scale_w;
     assign tach_scale_w = scale_tach(tach_cnt_h);
 
-    // Per-bit two-LUT1 identity delay on the captured tach value bits 1..11
-    // for hold margin. scale_tach stays the single definition of the scaling.
     wire [15:0] tach_scale_h;
     wire tach_h1_mid;
     LUT1 tach_h1_a (.F(tach_h1_mid), .I0(tach_scale_w[1]));
@@ -4897,12 +4652,6 @@ module adt7475_fan_ctrl #(
 
 endmodule
 
-// ---------------------------------------------------------------------------
-// Integration wrapper: existing 0x70/0x71 PCA9548 targets + the 0x2e
-// ADT7475 target gated by 0x71 port 0 + the fan controller.  Only the
-// low-side requests of the two I2C engines are ORed; neither drives high.
-// temp_q_i/temp_valid_i are fed by the single top-level ADC owner.
-// ---------------------------------------------------------------------------
 module pl_i2c_fan_top #(
     parameter integer GATE_BY_PORT0 = 1,
     parameter [31:0]  TIMEOUT_CYCLES = 32'd250_000,
@@ -4954,10 +4703,6 @@ module pl_i2c_fan_top #(
     wire [7:0]  reg_pwm_config1;
     wire [7:0]  reg_pwm_min1;
 
-    // Two-LUT1 identity delay per bit on
-    // the ADT shadow pwm_min feed into the fan controller (the
-    // sh_pwm_min -> auto_duty_r hold rows).  reg_pwm_min1 has this one
-    // consumer; the I2C readback path is untouched.
     wire [7:0] pwm_min_h1;
     LUT1 pmh0a (.F(pwm_min_h1[0]), .I0(reg_pwm_min1[0]));
     defparam pmh0a.INIT = 2'h2;
@@ -5007,10 +4752,6 @@ module pl_i2c_fan_top #(
     wire [9:0] eff_temp  = temp_override_en ? temp_override : temp_q_i;
     wire       eff_valid = temp_override_en ? 1'b1 : temp_valid_i;
 
-    // The ADT target's status byte needs the fan controller's stall/fault
-    // flags and the controller needs the committed control registers, so
-    // the two blocks are connected through registered/combinational
-    // snapshots only; there is no state feedback loop.
     wire [7:0] fan_status;
 
     i2c_target_adt7475 #(
@@ -5067,10 +4808,6 @@ module pl_i2c_fan_top #(
         .fan_status_o (fan_status)
     );
 
-    // Pad-boundary pipeline (same intent as the target pipeline above): the
-    // two targets' low requests are already registered;
-    // this stage decouples the OR from the I2C pads.  One 10 MHz cycle
-    // (100 ns) is negligible against a 2.5 us 400 kHz I2C bit.
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg sda_low_pipe;
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg scl_low_pipe;
     (* syn_preserve = 1, syn_keep = 1, keep = 1 *) reg fan_pwm_pipe;

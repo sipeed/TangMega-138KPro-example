@@ -1,49 +1,5 @@
 // Passive AHB trace monitor for the AE350 DDR port.
-//
-// Read-only tap of the SoC-to-bridge AHB signals (`DDR_*`). The monitor never
-// drives any bus signal and never stalls the bus. It captures one 192-bit
-// record per completed AHB beat into a block-RAM array, then streams the
-// capture as ASCII lines over its own 115200 baud UART.
-//
-// Sharing the PL_UART_TXD pin with pl_debug_uart is done with an owner
-// handshake: the monitor raises tx_owner, waits GUARD_CYCLES so the diagnostic
-// UART can freeze, streams BEGIN..END, and holds tx_owner until well after its
-// last stop bit. Both transmitters idle high when deselected, so the pin mux
-// never truncates an active byte.
-//
-// Capture rules follow the bridge's own acceptance semantics at the tap:
-//   accept   = hready & htrans[1]                 (address phase acceptance)
-//   complete = hready & pipe_valid                (data phase completion)
-// Write data is latched one cycle after acceptance, which is exactly the cycle
-// the bridge latches HWDATA in FE_WRITE_DATA. Read data is sampled at the
-// completion edge, which is exactly when the bridge presents resp_data_h.
-//
-// Runtime capture window: WIN_LO/WIN_HI/WIN_EN are programmed through the
-// CSR mailbox (cfg_* ports, single-toggle atomic program with consume-ack);
-// with WIN_EN=0 the monitor never arms (fail-closed). BAUD_DIV=434 gives
-// 115200 baud at 50 MHz.
-//
-// Record layout (192 bit, completion cycle added in the [191:140] pad):
-//   [63:0] data    [95:64] addr   [127:96] cycle(accept)
-//   [171:140] completion cycle   [191:172] zero pad
-//   [130:128] hsize   [133:131] hburst   [135:134] htrans
-//   [137:136] next_htrans   [138] hwrite   [139] err
-//
-// Event frame (native_cmd_fire cadence, drained after END, CRC-8 covered):
-//   EVBEG <ver2> <id8> <seq4> <count4> <flags2> <drops8>
-//   E <idx4> <cyc4> <cmd1> <addr6>
-//   EVEND <seq4> <count4> <flags2> <crc2>
-// The EV frame drains the bank frozen at the capture-stop edge; events
-// arriving during the record drain accumulate in the fresh active bank.
-// Event word layout: {24'b0, addr21[39:19], cmd3[18:16], cyc16[15:0]}.
-//
-// Record stream (one ASCII line per record, CRC-8 covered):
-//   BEGIN <ver2> <id8> <seq4> <count4> <flags2> <base8>
-//   B <idx4> <addr8> <cyc8> <sz1> <wr1> <brst1> <t1> <nt1> <err1> <data16> <ccyc8>
-//   OVERFLOW <seq4> <drops4>                    (only when beats were dropped)
-//   END <seq4> <count4> <flags2> <crc2>
-// (ccyc is the LAST B field; the BEGIN version field is 0x01.)
-// flags: bit0 truncated, bit1 overflow, bit2 stop address hit.
+
 module ahb_trace_monitor #(
     parameter integer TRACE_DEPTH = 1024,
     parameter integer BAUD_DIV = 434,
@@ -175,11 +131,6 @@ module ahb_trace_monitor #(
     // completion cycle at the record capture edge
     wire [31:0] comp_cycle = cycle_ctr;
 
-    // Record layout:
-    //   [63:0] data    [95:64] addr   [127:96] cycle(accept)
-    //   [171:140] completion cycle   [191:172] zero pad
-    //   [130:128] hsize   [133:131] hburst   [135:134] htrans
-    //   [137:136] next_htrans   [138] hwrite   [139] err
     wire [191:0] rec_in = {20'b0, comp_cycle, hresp, p_hwrite, htrans,
                            p_htrans, p_hburst, p_hsize, p_cycle, p_addr,
                            beat_data};
@@ -205,8 +156,6 @@ module ahb_trace_monitor #(
     reg [15:0] r_index;
     reg [31:0] r_ccycle;
 
-    // event-frame latched fields (word = {24'b0, addr21[39:19], cmd3[18:16],
-    // cyc16[15:0]})
     reg [15:0] r_ev_cyc;
     reg [2:0]  r_ev_cmd;
     reg [23:0] r_ev_addr;
@@ -440,12 +389,6 @@ module ahb_trace_monitor #(
                     5: v = {ev_drop_snap, 16'b0};
                 endcase
                 MK_EVENT: case (f)
-                    // field_value is printed TOP-DOWN with field_width nibbles,
-                    // so every value must be left-justified to its width. The
-                    // 8-bit event index (the bank holds up to 256 events) is
-                    // zero-extended into the 4-hex field like the B line's
-                    // 16-bit index; the fill goes to the RIGHT of the value
-                    // so idx=1 prints 0001 (not 0100).
                     0: v = {8'b0, drain_idx[7:0], 16'b0};
                     1: v = {r_ev_cyc, 16'b0};
                     2: v = {1'b0, r_ev_cmd, 28'b0};
@@ -643,8 +586,6 @@ module ahb_trace_monitor #(
             r_ev_addr   <= 24'd0;
         end else begin
             msg_launch <= 1'b0;
-            // State-qualified read mux: EV states read the frozen bank
-            // (bank_active points at the fresh bank after the swap)
             rd_data    <= (d_state == D_EV_WAIT) ?
                           {128'd0, bank_active ? ev_mem0[rd_addr] :
                                                 ev_mem1[rd_addr]} :
@@ -918,9 +859,6 @@ module ahb_trace_monitor #(
         end
     end
 
-    // ------------------------------------------------ window config CDC
-    // APB -> DDR_HCLK: 2-FF toggle sync + edge; 3-word payload held stable by
-    // the APB side across the handshake (atomic single-toggle program).
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             cfg_tgl_d1        <= 1'b0;
@@ -941,8 +879,6 @@ module ahb_trace_monitor #(
             cnt_clr_pulse_r <= 1'b0;
             if (cfg_tgl_d2 != cfg_tgl_d3) begin
                 cfg_tgl_d3 <= cfg_tgl_d2;
-                // three-way: EN=0 disable / EN=1 & LO>HI keep + sticky / else
-                // accept
                 if (!cfg_ctrl_i[0]) begin
                     win_en_r    <= 1'b0;
                     win_valid_r <= 1'b0;
@@ -965,10 +901,6 @@ module ahb_trace_monitor #(
         end
     end
 
-    // --------------------------------------------- counter block (16 x 32)
-    // FE counters are exact DDR_HCLK cycles (same domain). DDR/native taps are
-    // 2-FF pre-synchronized levels (HCLK-sampled); the exact
-    // per-command metric is the event RAM.
     wire        cnt_cmd_stall   = tap_native_cmd_en_i && !tap_native_cmd_ready_i;
     wire        cnt_write_stall = tap_native_write_en_i && !tap_native_write_ready_i;
     wire        collision_pulse = accept && hwrite && tap_fe_state_oh_i[0] &&
@@ -990,8 +922,6 @@ module ahb_trace_monitor #(
             if (tap_fe_state_oh_i[4] && (cnt_q[4]  != 32'hFFFFFFFF)) cnt_q[4]  <= cnt_q[4]  + 32'd1;
             if (tap_fe_state_oh_i[5] && (cnt_q[5]  != 32'hFFFFFFFF)) cnt_q[5]  <= cnt_q[5]  + 32'd1;
             if (tap_fe_state_oh_i[6] && (cnt_q[6]  != 32'hFFFFFFFF)) cnt_q[6]  <= cnt_q[6]  + 32'd1;
-            // DDR one-hot bits: WRITE_WAIT=2, READ_CMD=3, READ_WAIT=4,
-            // READ_DRAIN=5, WRITE_QUAR=6 (state encodings 3'd2..3'd6)
             if (tap_ddr_state_oh_i[2] && (cnt_q[7]  != 32'hFFFFFFFF)) cnt_q[7]  <= cnt_q[7]  + 32'd1;
             if (tap_ddr_state_oh_i[3] && (cnt_q[8]  != 32'hFFFFFFFF)) cnt_q[8]  <= cnt_q[8]  + 32'd1;
             if (tap_ddr_state_oh_i[4] && (cnt_q[9]  != 32'hFFFFFFFF)) cnt_q[9]  <= cnt_q[9]  + 32'd1;
@@ -1040,11 +970,6 @@ module ahb_trace_monitor #(
         end
     end
 
-    // ---------------------------------------------- event capture block
-    // Double-bank event RAM: the capture FSM's stop_edge freezes and
-    // swaps; this block owns ALL ev_* regs. Native events arriving during the
-    // record drain accumulate in the fresh active bank. The event word is
-    // re-packed to {pad25, addr21, cmd3, cyc16} = 64 bit.
     wire        ev_edge    = (ev_tgl_d2 != ev_tgl_seen);
     wire [20:0] ev_addr21  = tap_ev_word_i[39:19];
     wire        ev_in_win  = win_en_r &&
@@ -1076,8 +1001,6 @@ module ahb_trace_monitor #(
             ev_drop_d1 <= tap_ev_drop_tgl_i;
             ev_drop_d2 <= ev_drop_d1;
             if (ev_swap) begin
-                // freeze + snapshot + reset fresh bank; this block owns
-                // all ev_* regs
                 ev_count_snap    <= ev_count;
                 ev_drop_snap     <= ev_drop_cnt;
                 ev_overflow_snap <= ev_overflow;
@@ -1095,8 +1018,6 @@ module ahb_trace_monitor #(
                     ev_tgl_seen <= ev_tgl_d2;
                     ev_ack_r    <= ~ev_ack_r;
                     if (ev_store) begin
-                        // tap_ev_word_i is held stable by the bridge until
-                        // ack, so sampling it directly at the edge is safe
                         if (bank_active)
                             ev_mem1[ev_wp] <= tap_ev_word_i;
                         else

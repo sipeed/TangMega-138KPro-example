@@ -4,8 +4,8 @@
 //Tue Nov 12 02:23:59 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/Integer_Division/data/integer_division_wrap.v"
-//file1 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/Integer_Division/data/integer_division.v"
+//file0 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\Integer_Division\data\integer_division_wrap.v"
+//file1 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\Integer_Division\data\integer_division.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

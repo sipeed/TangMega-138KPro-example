@@ -1,29 +1,4 @@
 // apb_spi_master.v - minimal APB SPI master.
-//
-// Project-local implementation using the APB-domain conventions of spi_mux.v.
-//   * It is not a copy of OpenCores simple_spi, LiteX SPIMaster, PULP
-//     apb_spi_master, OpenTitan spi_host, or any vendor core.
-//   * It implements the subset needed for PL WS2812 CS0 (TX-only) and Flash B
-//     CS1 (full-duplex mode 0); it bypasses the atcspi200 RX low-lane
-//     limitation with an independent receive shift register.
-//
-// APB slave, 32-bit, 4 KiB window, no wait states (PREADY=1), PSLVERR=0.
-// Register map (byte offsets):
-//   0x00 ID        RO 0x41505350 ("APSP")
-//   0x04 CONTROL   RW [0] enable, [1] loopback
-//   0x08 CLKDIV    RW [15:0] half-period divider: SCLK = PCLK/(2*(div+1))
-//   0x0C TXDATA    WO [7:0] start one 8-bit MSB-first transfer
-//   0x10 RXDATA    RO [7:0] received byte; read clears rx_valid
-//   0x14 STATUS    RO [0] busy, [1] tx_ready, [2] rx_valid, [3] done,
-//                        [4] owner_actual, [5] cs0_n, [6] cs1_n, [7] irq
-//   0x18 CS        RW [0] cs0_n, [1] cs1_n, [2] owner_req (1 = PL)
-//   0x1C IRQ       RW [0] enable, [1] W1C pending
-//   0x20 SCRATCH   RW 32-bit scratch register (register-level tests)
-//
-// Mode 0 only (CPOL=0, CPHA=0), MSB-first. SCLK idles low; MOSI changes on
-// the falling edge and MISO is sampled on the rising edge. CS is fully
-// software-controlled so a caller can hold it across a multi-byte command.
-//
 
 `timescale 1ns/1ps
 
@@ -104,8 +79,6 @@ module apb_spi_master #(
     assign busy_o      = busy_q;
     assign owner_req_o = owner_req;
 
-    // Combinational read mux. The RXDATA read side effect (clear rx_valid)
-    // is applied on the APB access edge below.
     reg [31:0] prdata_mux;
     always @(*) begin
         case (reg_idx)
@@ -125,10 +98,6 @@ module apb_spi_master #(
     end
     assign prdata = addr_valid ? prdata_mux : 32'h0000_0000;
 
-    // Single sequential process: APB register writes, read side effects, and
-    // the mode-0 transfer engine. Keeping one process avoids multiple drivers
-    // on done/rx_valid/irq_pending. A transfer completion wins over a
-    // simultaneous software clear; the completion is never lost.
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
             state       <= S_IDLE;
@@ -150,9 +119,6 @@ module apb_spi_master #(
             irq_pending <= 1'b0;
             scratch     <= 32'h0000_0000;
         end else begin
-            // -----------------------------------------------------------------
-            // APB writes / read side effects
-            // -----------------------------------------------------------------
             if (apb_write) begin
                 case (reg_idx)
                     REG_CONTROL: control <= pwdata[1:0];
@@ -179,9 +145,6 @@ module apb_spi_master #(
             if (apb_read && (reg_idx == REG_RXDATA))
                 rx_valid <= 1'b0;
 
-            // -----------------------------------------------------------------
-            // Transfer engine, mode 0, MSB first
-            // -----------------------------------------------------------------
             case (state)
                 S_IDLE: begin
                     sclk_q <= 1'b0;

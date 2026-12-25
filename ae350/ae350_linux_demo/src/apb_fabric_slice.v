@@ -1,8 +1,4 @@
 // APB fabric register slice.
-// One registered stage on the AE350 Extended APB slave outputs and a
-// registered PREADY gate. The gated PREADY prevents the downstream bridge's
-// idle setup-phase PREADY from completing the master access before the
-// delayed descriptor reaches the fabric.
 
 `default_nettype wire
 

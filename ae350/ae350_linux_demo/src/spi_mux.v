@@ -1,41 +1,8 @@
 // spi_mux.v — atcspi200 shared-master target MUX.
-//
-// The WS2812 data path is register-select only: the Linux atcspi200 CS is not
-// asserted during the observed WS2812 transfers, so a CS-qualified WS2812
-// path would hold `ws_din` low and no frame reaches H16.
-//
-// Routing rule:
-//   * WS2812 is the reset/default target. `ws_din` follows `spi_mosi`
-//     whenever the registered target select is WS2812 (`sel_fb = 0`); it has
-//     no CS or SCLK dependency on the live path.
-//   * Flash B is selected only while the registered target select is 1
-//     (`sel_fb = 1`). Its clock/data are gated by that bit and its CS follows
-//     the raw controller CSN.
-//   * The decoded cs0/cs1 inputs are retained only for the defensive
-//     simultaneous-CS fail-safe. In the live top they are complementary
-//     (`spi_cs0_n = spi_csn_out | spi_sel_fb`,
-//      `spi_cs1_n = spi_csn_out | ~spi_sel_fb`), so both-active is impossible;
-//     the fail-safe parks both targets if an integration ever violates it.
-//
-// The target select source is the APB local register at 0xF8000500
-// (`spi_sel_fb`, 0 = WS2812, 1 = Flash B) implemented in apb_to_wb_bridge.
-// The bit is registered here on APB_CLK while SCLK is low, giving a
-// glitch-free one-cycle switch. Reset forces `sel_fb = 0`, so the boot-safe
-// idle target is WS2812 and all Flash B outputs are idle
-// (`fb_clk = 0`, `fb_mosi = 0`, `fb_cs_n = 1`, HOLD#/WP# high).
-//
-// Targets:
-//   cs0 = on-board WS2812 data input (H16, MOSI only; SCLK/MISO unused)
-//   cs1 = Flash B raw SPI (L25/T22/R21/P20/R20/R22)
-//
 
 `timescale 1ns/1ps
 
 module spi_mux #(
-    // 0 = CS is synchronous to clk (APB_CLK integration)
-    // 1 = CS is asynchronous; insert a 2-FF synchronizer first.
-    // This parameter only affects the defensive both-CS fail-safe decode;
-    // the target select itself is the registered APB select.
     parameter bit CS_ASYNC = 1'b0
 ) (
     input  wire clk,
@@ -44,9 +11,6 @@ module spi_mux #(
     // atcspi200 side
     input  wire spi_sclk,
     input  wire spi_mosi,
-    // The OE term is not part of the WS2812 gate; this port is retained only
-    // so the top-level port map stays unchanged.
-    // verilator lint_off UNUSEDSIGNAL
     input  wire spi_mosi_oe,   // atcspi200 MOSI output enable (unused)
     // verilator lint_on UNUSEDSIGNAL
     input  wire spi_miso_in,   // from Flash B MISO pad
@@ -55,11 +19,6 @@ module spi_mux #(
     input  wire spi_cs0_n,     // decoded WS2812 select (fail-safe only)
     input  wire spi_cs1_n,     // decoded Flash B select (fail-safe only)
 
-    // PL SPI owner side (local register file inside apb_to_wb_bridge at
-    // 0xF8002000; shadowed by the RXV SDHCI window in the current top). The
-    // PL master shares the WS2812/Flash B pads; the normal WS2812 route is
-    // the atcspi200 CS0 path. Ownership is registered and changes only while
-    // both masters are idle.
     input  wire pl_sclk,
     input  wire pl_mosi,
     input  wire pl_cs0_n,
@@ -83,9 +42,6 @@ module spi_mux #(
     output wire spi_miso_out
 );
 
-  // ------------------------------------------------------------------
-  // CS synchronization / fail-safe decode
-  // ------------------------------------------------------------------
   wire cs0_n_i;
   wire cs1_n_i;
 
@@ -120,14 +76,8 @@ module spi_mux #(
   wire cs0_act = ~cs0_n_i;
   wire cs1_act = ~cs1_n_i;
 
-  // Defensive simultaneous-CS condition. The live decoded selects are
-  // mutually exclusive; this term only exists to park both targets if an
-  // integration ever asserts both.
   wire both_cs = cs0_act & cs1_act;
 
-  // ------------------------------------------------------------------
-  // Registered target select (APB 0xF8000500 -> APB_CLK register)
-  // ------------------------------------------------------------------
   wire sclk_idle = ~spi_sclk;
 
   reg sel_fb_q;
@@ -142,28 +92,13 @@ module spi_mux #(
 
   wire sel_fb = sel_fb_q;
 
-  // ------------------------------------------------------------------
-  // SoC (atcspi200) target routing
-  // ------------------------------------------------------------------
-  // WS2812 (H16): drive the atcspi200 MOSI only while the registered target
-  // select is WS2812 (target 0 / CS0), CS0 is asserted, and the defensive
-  // simultaneous-CS fail-safe is clear. In every other state the SoC side of
-  // the pad is driven low, including the idle reset gap after CS0 deasserts.
-  // This gate is SoC-only; the PL owner below can drive its own WS2812 data
-  // without the atcspi200 CS/OE dependency.
   wire soc_ws_din = (!sel_fb && !spi_cs0_n && !both_cs)
                     ? spi_mosi : 1'b0;
 
-  // Flash B: selected only with sel_fb=1 and no simultaneous-CS condition.
-  // CS follows the raw controller CSN so the external flash sees the
-  // controller's frame; clock/data are gated by the registered select.
   wire soc_fb_clk  = (sel_fb && !both_cs) ? spi_sclk : 1'b0;
   wire soc_fb_mosi = (sel_fb && !both_cs) ? spi_mosi : 1'b0;
   wire soc_fb_cs_n = (sel_fb && !both_cs) ? spi_csn : 1'b1;
 
-  // ------------------------------------------------------------------
-  // Shared-pad ownership MUX (registered, glitch-free)
-  // ------------------------------------------------------------------
   spi_pad_owner u_spi_pad_owner (
       .clk            (clk),
       .rst_n          (rst_n),

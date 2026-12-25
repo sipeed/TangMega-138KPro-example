@@ -1,19 +1,4 @@
 // sd_dma_ctrl — SD_DMA_CTRL register for the hard-DMAC noDMA path.
-//
-// Address: 0xF800040C (irq bank +0x0C). The top level decodes the 16-bit
-// window offset 0x040C; the generated noDMA glue itself is unchanged.
-//
-// Read:  [0]=HARD_DMAC, [1]=REQ_ENABLE, [2]=0, [3]=ERR, [7:4]=STATE.
-// Write: [0]=HARD_DMAC, [1]=REQ_ENABLE, [2]=CLEAR (one-cycle pulse),
-//        [3]=ERR_CLEAR (two-cycle pulse); [7:4] ignored.
-//
-// `err_in` and `state_in` are from the Extended-AHB FIFO clock domain and are
-// synchronized here.  `state_in` is multi-bit and is a debug/status
-// observation only: transiently it can mix old/new bits.  CLEAR/ERR_CLEAR are
-// two-cycle pulses; the FIFO synchronizes them into its AHB domain.  ERR_CLEAR
-// does not flush data and does not freeze or gate the AHB FSM.  A full-word
-// write must re-state HARD_DMAC/REQ_ENABLE; writing only CLEAR/ERR_CLEAR clears
-// them.
 
 `default_nettype none
 
@@ -85,9 +70,6 @@ module sd_dma_ctrl #(
             if (csr_req && !ack_q) begin
                 ack_q <= 1'b1;
                 if (csr_we) begin
-                    // Full-word write only.  A partial byte select is
-                    // acknowledged but cannot change the control bits and
-                    // has no read side effect.
                     if (csr_sel == 4'hF) begin
                         hard_dmac  <= csr_dat_w[0];
                         req_enable <= csr_dat_w[1];

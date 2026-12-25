@@ -1,11 +1,8 @@
 // Copyright 2026 AE350 project contributors
 // SPDX-License-Identifier: Apache-2.0
-//
 // Single-outstanding APB bridge from the 100 MHz AE350 APB clock to the
-// 50/25 MHz RXV core.  The APB master sees legal wait states; the core sees a
-// normal APB setup/access transfer.  The request and response toggles are
-// synchronized in both directions; request payload is held stable while the
-// core-side transfer is active.
+// core/DDR clock domain.
+
 `default_nettype wire
 
 module apb_async_bridge (
@@ -74,8 +71,6 @@ module apb_async_bridge (
     assign c_psel    = core_active;
     assign c_penable = core_active & core_penable;
 
-    // APB / 100 MHz side: accept one transaction, hold the payload, wait for
-    // the synchronized core acknowledgement, then present the response.
     always @(posedge pclk or negedge presetn) begin
         if (!presetn) begin
             req_addr    <= 32'd0;
@@ -97,9 +92,6 @@ module apb_async_bridge (
             req_accept_q <= psel && penable && !busy && !pready_q &&
                             !timed_out && !req_accept_q;
 
-            // A late core completion drains the timed-out transaction.  Do
-            // not clear this flag on APB idle alone: a new request must not
-            // reuse the old toggle until the core has drained it.
             if (timed_out && (ack_sync[1] == req_toggle)) begin
                 timed_out <= 1'b0;
             end
@@ -109,9 +101,6 @@ module apb_async_bridge (
                 pslverr_q  <= 1'b0;
                 timeout_cnt <= 11'd0;
             end else if (timed_out) begin
-                // Fail closed without issuing a new core request.  This
-                // prevents a stale ACK from being mistaken for the new
-                // transaction's response.
                 pready_q   <= 1'b1;
                 pslverr_q  <= 1'b1;
                 timeout_cnt <= 11'd0;
@@ -145,8 +134,6 @@ module apb_async_bridge (
         end
     end
 
-    // Core / 50 or 25 MHz side: one APB setup cycle, then access until the
-    // downstream PREADY.  The ack toggle is held until the next request.
     always @(posedge core_clk) begin
         if (!core_resetn) begin
             req_sync    <= 2'b00;
@@ -166,9 +153,6 @@ module apb_async_bridge (
             end else if (!core_penable) begin
                 core_penable <= 1'b1;
             end else if (c_pready) begin
-                // The downstream glue drives PRDATA/PSLVERR only during its
-                // one-cycle ST_DONE state.  Capture them here, on the same
-                // core edge as the acknowledgement, and hold across the CDC.
                 core_rdata_q   <= c_prdata;
                 core_pslverr_q <= c_pslverr;
                 ack_toggle  <= req_sync[1];

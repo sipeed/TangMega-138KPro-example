@@ -1,37 +1,20 @@
 // Copyright 2026 AE350 project contributors
 // SPDX-License-Identifier: Apache-2.0
+// RXV SDHCI pad/interrupt wrapper for the AE350 SoC.
 //
-// RXV SDHCI pad/interrupt wrapper for the AE350 A-path (PIO first).
-//
-// This wrapper instantiates the vendored RXV SDHCI core directly (not the
-// vendor's SDHCIAXI Verilog block-design wrapper).  The AXI4-Lite control port
-// is brought out unchanged.  The SDHCI SDMA AXI4 manager is connected to a
-// fault-sink, always-OKAY null responder so that the wrapper can be
-// integrated without a DMA path while the PIO-first work proceeds. It is NOT
-// a memory or a safety guarantee; PIO must be enforced.
-//
-// SD pad tri-state contract (from the vendored SDHCI/SDCmdEngine/SDDataEngine):
-//   cmd_o / dat_o : value to drive when the pad is enabled.
-//   cmd_t / dat_t : ACTIVE-LOW tri-state control.  0 = drive, 1 = high-Z.
-// The pad wrapper below implements that contract.  GowinSynthesis pushes an
-// internal tri-state (`pad = t ? 1'bz : o`) to a top-level IOBUF.
-//
-// RXV.svh compatibility: this bundle ships the one-line portability copy
-// (`default_nettype wire`) used by Gowin synthesis. Vendor SDHCI sources are
-// otherwise unchanged; the patched SDHCIRegs.sv carries the DAT1 card-int
-// change.
+// The SDMA AXI4 manager is connected to a fault-sink, always-OKAY null
+// responder; it is NOT a memory or a safety guarantee, and PIO must be
+// enforced in software (clear SDMA capability / use PIO).
 
 `include "RXV.svh"
 `default_nettype wire
 
 module rxv_sdio_top #(
-    // Base clock / tmclk_div gives the ~1 MHz data timeout clock.
-    // This project uses 100 MHz / 100; the value is selectable for other clocks.
     parameter int TMCLK_DIV      = 100,
     // Card detect debounce in clock cycles (18 => ~2.62 ms at 100 MHz).
     parameter int DEBOUNCE_BITS  = 18,
-    // SDMA burst size.  Must match the DRAM controller line size when SDMA
-    // is eventually connected.  The null slave accepts any AXI4 length.
+    // SDMA burst size; must match the DRAM controller line size when SDMA is
+    // connected. The null slave accepts any AXI4 length.
     parameter int DMA_LINE_BYTES = 64
 ) (
     input  logic        clk,
@@ -74,10 +57,6 @@ module rxv_sdio_top #(
     logic [ 3:0] dat_t;
     logic [ 3:0] dat_i;
 
-    // SDHCI SDMA AXI4 manager.  Only the signals required by the null slave
-    // are declared; the manager's cache/prot outputs are constant (RXV drives
-    // awcache/arcache = 4'b0011 and awprot/arprot = 3'b000) and are left
-    // unconnected here, matching the vendor SDHCIAXI wrapper.
     logic [31:0] m_axi_awaddr;
     logic [ 7:0] m_axi_awlen;
     logic [ 2:0] m_axi_awsize;
@@ -182,11 +161,6 @@ module rxv_sdio_top #(
         .sd_dat(sd_dat)
     );
 
-    // PIO-only fault sink: the SDMA manager is terminated in a deterministic
-    // always-OKAY null responder.  It is not memory and not a safety
-    // guarantee: an SDMA card write can send the poison word to the card.
-    // Software must force PIO (or clear the SDMA capability) until a real DMA
-    // path exists.
     axil_null_slave u_dma_null (
         .clk           (clk),
         .resetn        (resetn),

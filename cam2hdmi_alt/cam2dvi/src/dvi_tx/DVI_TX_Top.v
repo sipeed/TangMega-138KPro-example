@@ -4,8 +4,8 @@
 //Fri Apr 19 19:48:57 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.9.02_x64/IDE/ipcore/DVI_TX/data/dvi_tx_top.v"
-//file1 "C:/Gowin/Gowin_V1.9.9.02_x64/IDE/ipcore/DVI_TX/data/rgb2dvi.v"
+//file0 "C:\Gowin\Gowin_V1.9.9.02_x64\IDE\ipcore\DVI_TX\data\dvi_tx_top.v"
+//file1 "C:\Gowin\Gowin_V1.9.9.02_x64\IDE\ipcore\DVI_TX\data\rgb2dvi.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

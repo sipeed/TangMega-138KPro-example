@@ -1,0 +1,5876 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title>synthesis Report</title>
+<style type="text/css">
+body { font-family: Verdana, Arial, sans-serif; font-size: 12px; }
+div#main_wrapper{ width: 100%; }
+div#content { margin-left: 350px; margin-right: 30px; }
+div#catalog_wrapper {position: fixed; top: 30px; width: 350px; float: left; }
+div#catalog ul { list-style-type: none; }
+div#catalog li { text-align: left; list-style-type:circle; color: #0084ff; margin-top: 3px; margin-bottom: 3px; }
+div#catalog a { display:inline-block; text-decoration: none; color: #0084ff; font-weight: bold; padding: 3px; }
+div#catalog a:visited { color: #0084ff; }
+div#catalog a:hover { color: #fff; background: #0084ff; }
+hr { margin-top: 30px; margin-bottom: 30px; }
+h1, h3 { text-align: center; }
+h1 {margin-top: 50px; }
+table, th, td { border: 1px solid #aaa; }
+table { border-collapse:collapse; margin-top: 10px; margin-bottom: 20px; width: 100%; }
+th, td { padding: 5px 5px 5px 5px; }
+th { color: #fff; font-weight: bold; background-color: #0084ff; }
+table.summary_table td.label { width: 24%; min-width: 200px; background-color: #dee8f4; }
+table.detail_table td.label { min-width: 100px; width: 8%;}
+</style>
+</head>
+<body>
+<div id="main_wrapper">
+<div id="catalog_wrapper">
+<div id="catalog">
+<ul>
+<li><a href="#about" style=" font-size: 16px;">Synthesis Messages</a></li>
+<li><a href="#summary" style=" font-size: 16px;">Synthesis Details</a></li>
+<li><a href="#resource" style=" font-size: 16px;">Resource</a>
+<ul>
+<li><a href="#usage" style=" font-size: 14px;">Resource Usage Summary</a></li>
+<li><a href="#utilization" style=" font-size: 14px;">Resource Utilization Summary</a></li>
+</ul>
+</li>
+<li><a href="#timing" style=" font-size: 16px;">Timing</a>
+<ul>
+<li><a href="#clock" style=" font-size: 14px;">Clock Summary</a></li>
+<li><a href="#performance" style=" font-size: 14px;">Max Frequency Summary</a></li>
+<li><a href="#detail timing" style=" font-size: 14px;">Detail Timing Paths Informations</a></li>
+</ul>
+</li>
+</ul>
+</div><!-- catalog -->
+</div><!-- catalog_wrapper -->
+<div id="content">
+<h1><a name="about">Synthesis Messages</a></h1>
+<table class="summary_table">
+<tr>
+<td class="label">Report Title</td>
+<td>GowinSynthesis Report</td>
+</tr>
+<tr>
+<td class="label">Design File</td>
+<td>C:\Gowin\Gowin_V1.9.12.04_x64\IDE\ipcore\FIFO\data\edc.v<br>
+C:\Gowin\Gowin_V1.9.12.04_x64\IDE\ipcore\FIFO\data\fifo.v<br>
+C:\Gowin\Gowin_V1.9.12.04_x64\IDE\ipcore\FIFO\data\fifo_top.v<br>
+</td>
+</tr>
+<tr>
+<td class="label">GowinSynthesis Constraints File</td>
+<td>---</td>
+</tr>
+<tr>
+<td class="label">Tool Version</td>
+<td>V1.9.12.04</td>
+</tr>
+<tr>
+<td class="label">Part Number</td>
+<td>GW5AST-LV138FPG676AC1/I0</td>
+</tr>
+<tr>
+<td class="label">Device</td>
+<td>GW5AST-138</td>
+</tr>
+<tr>
+<td class="label">Device Version</td>
+<td>B</td>
+</tr>
+<tr>
+<td class="label">Created Time</td>
+<td>Sat Dec 26 00:13:01 2026
+</td>
+</tr>
+<tr>
+<td class="label">Legal Announcement</td>
+<td>Copyright (C)2014-2026 Gowin Semiconductor Corporation. ALL rights reserved.</td>
+</tr>
+</table>
+<h1><a name="summary">Synthesis Details</a></h1>
+<table class="summary_table">
+<tr>
+<td class="label">Top Level Module</td>
+<td>ddr3_memory_rdfifo</td>
+</tr>
+<tr>
+<td class="label">Synthesis Process</td>
+<td>Running parser:<br/>&nbsp;&nbsp;&nbsp;&nbsp;CPU time = 0h 0m 0.437s, Elapsed time = 0h 0m 0.438s, Peak memory usage = 87.406MB<br/>Running netlist conversion:<br/>&nbsp;&nbsp;&nbsp;&nbsp;CPU time = 0h 0m 0.005s, Elapsed time = 0h 0m 0.005s, Peak memory usage = 87.594MB<br/>Running device independent optimization:<br/>&nbsp;&nbsp;&nbsp;&nbsp;Optimizing Phase 0: CPU time = 0h 0m 0.005s, Elapsed time = 0h 0m 0.005s, Peak memory usage = 88.156MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Optimizing Phase 1: CPU time = 0h 0m 0.002s, Elapsed time = 0h 0m 0.002s, Peak memory usage = 88.156MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Optimizing Phase 2: CPU time = 0h 0m 0.005s, Elapsed time = 0h 0m 0.005s, Peak memory usage = 88.344MB<br/>Running inference:<br/>&nbsp;&nbsp;&nbsp;&nbsp;Inferring Phase 0: CPU time = 0h 0m 0.004s, Elapsed time = 0h 0m 0.004s, Peak memory usage = 88.906MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Inferring Phase 1: CPU time = 0h 0m 0s, Elapsed time = 0h 0m 0s, Peak memory usage = 89.344MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Inferring Phase 2: CPU time = 0h 0m 0.001s, Elapsed time = 0h 0m 0.001s, Peak memory usage = 89.469MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Inferring Phase 3: CPU time = 0h 0m 0s, Elapsed time = 0h 0m 0s, Peak memory usage = 89.594MB<br/>Running technical mapping:<br/>&nbsp;&nbsp;&nbsp;&nbsp;Tech-Mapping Phase 0: CPU time = 0h 0m 0.004s, Elapsed time = 0h 0m 0.004s, Peak memory usage = 89.594MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Tech-Mapping Phase 1: CPU time = 0h 0m 0.001s, Elapsed time = 0h 0m 0.001s, Peak memory usage = 89.594MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Tech-Mapping Phase 2: CPU time = 0h 0m 0.001s, Elapsed time = 0h 0m 0.001s, Peak memory usage = 89.594MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Tech-Mapping Phase 3: CPU time = 0h 0m 0.301s, Elapsed time = 0h 0m 0.301s, Peak memory usage = 115.359MB<br/>&nbsp;&nbsp;&nbsp;&nbsp;Tech-Mapping Phase 4: CPU time = 0h 0m 0.086s, Elapsed time = 0h 0m 0.086s, Peak memory usage = 115.480MB<br/>Generate output files:<br/>&nbsp;&nbsp;&nbsp;&nbsp;CPU time = 0h 0m 0.014s, Elapsed time = 0h 0m 0.014s, Peak memory usage = 115.480MB<br/></td>
+</tr>
+<tr>
+<td class="label">Total Time and Memory Usage</td>
+<td>CPU time = 0h 0m 0.866s, Elapsed time = 0h 0m 0.867s, Peak memory usage = 115.480MB</td>
+</tr>
+</table>
+<h1><a name="resource">Resource</a></h1>
+<h2><a name="usage">Resource Usage Summary</a></h2>
+<table class="summary_table">
+<tr>
+<td class="label"><b>Resource</b></td>
+<td><b>Usage</b></td>
+</tr>
+<tr>
+<td class="label"><b>I/O Port </b></td>
+<td>265</td>
+</tr>
+<tr>
+<td class="label"><b>I/O Buf </b></td>
+<td>265</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspIBUF</td>
+<td>133</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspOBUF</td>
+<td>132</td>
+</tr>
+<tr>
+<td class="label"><b>Register </b></td>
+<td>54</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspDFFPE</td>
+<td>6</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspDFFCE</td>
+<td>48</td>
+</tr>
+<tr>
+<td class="label"><b>LUT </b></td>
+<td>55</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspLUT2</td>
+<td>16</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspLUT3</td>
+<td>15</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspLUT4</td>
+<td>24</td>
+</tr>
+<tr>
+<td class="label"><b>ALU </b></td>
+<td>17</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspALU</td>
+<td>17</td>
+</tr>
+<tr>
+<td class="label"><b>INV </b></td>
+<td>2</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspINV</td>
+<td>2</td>
+</tr>
+<tr>
+<td class="label"><b>BSRAM </b></td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp&nbsp&nbspSDPB</td>
+<td>4</td>
+</tr>
+</table>
+<h2><a name="utilization">Resource Utilization Summary</a></h2>
+<table class="summary_table">
+<tr>
+<td class="label"><b>Resource</b></td>
+<td><b>Usage</b></td>
+<td><b>Utilization</b></td>
+</tr>
+<tr>
+<td class="label">Logic</td>
+<td>74(57 LUT, 17 ALU) / 138240</td>
+<td><1%</td>
+</tr>
+<tr>
+<td class="label">Register</td>
+<td>54 / 139140</td>
+<td><1%</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp--Register as Latch</td>
+<td>0 / 139140</td>
+<td>0%</td>
+</tr>
+<tr>
+<td class="label">&nbsp&nbsp--Register as FF</td>
+<td>54 / 139140</td>
+<td><1%</td>
+</tr>
+<tr>
+<td class="label">BSRAM</td>
+<td>4 / 340</td>
+<td>2%</td>
+</tr>
+</table>
+<h1><a name="timing">Timing</a></h1>
+<h2><a name="clock">Clock Summary:</a></h2>
+<table class="summary_table">
+<tr>
+<th>NO.</th>
+<th>Clock Name</th>
+<th>Type</th>
+<th>Period</th>
+<th>Frequency(MHz)</th>
+<th>Rise</th>
+<th>Fall</th>
+<th>Source</th>
+<th>Master</th>
+<th>Object</th>
+</tr>
+<tr>
+<td>1</td>
+<td>RdClk</td>
+<td>Base</td>
+<td>10.000</td>
+<td>100.000</td>
+<td>0.000</td>
+<td>5.000</td>
+<td> </td>
+<td> </td>
+<td>RdClk_ibuf/I </td>
+</tr>
+<tr>
+<td>2</td>
+<td>WrClk</td>
+<td>Base</td>
+<td>10.000</td>
+<td>100.000</td>
+<td>0.000</td>
+<td>5.000</td>
+<td> </td>
+<td> </td>
+<td>WrClk_ibuf/I </td>
+</tr>
+</table>
+<h2><a name="performance">Max Frequency Summary:</a></h2>
+<table class="summary_table">
+<tr>
+<th>NO.</th>
+<th>Clock Name</th>
+<th>Constraint</th>
+<th>Actual Fmax</th>
+<th>Logic Level</th>
+<th>Entity</th>
+</tr>
+<tr>
+<td>1</td>
+<td>RdClk</td>
+<td>100.000(MHz)</td>
+<td>208.082(MHz)</td>
+<td>7</td>
+<td>TOP</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WrClk</td>
+<td>100.000(MHz)</td>
+<td>213.722(MHz)</td>
+<td>7</td>
+<td>TOP</td>
+</tr>
+</table>
+<h2><a name="detail timing">Detail Timing Paths Information</a></h2>
+<h3>Path&nbsp1</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>5.194</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>5.091</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Equal.rq2_wptr_5_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Almost_Empty_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rq2_wptr_5_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>5</td>
+<td>fifo_inst/Equal.rq2_wptr_5_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wcount_r_2_s1/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wcount_r_2_s1/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wcount_r_0_s0/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wcount_r_0_s0/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/rcnt_sub_0_s/I0</td>
+</tr>
+<tr>
+<td>3.097</td>
+<td>0.487</td>
+<td>tINS</td>
+<td>RF</td>
+<td>1</td>
+<td>fifo_inst/rcnt_sub_0_s/COUT</td>
+</tr>
+<tr>
+<td>3.097</td>
+<td>0.000</td>
+<td>tNET</td>
+<td>FF</td>
+<td>2</td>
+<td>fifo_inst/rcnt_sub_1_s/CIN</td>
+</tr>
+<tr>
+<td>3.138</td>
+<td>0.041</td>
+<td>tINS</td>
+<td>FR</td>
+<td>1</td>
+<td>fifo_inst/rcnt_sub_1_s/COUT</td>
+</tr>
+<tr>
+<td>3.138</td>
+<td>0.000</td>
+<td>tNET</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/rcnt_sub_2_s/CIN</td>
+</tr>
+<tr>
+<td>3.179</td>
+<td>0.041</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rcnt_sub_2_s/COUT</td>
+</tr>
+<tr>
+<td>3.179</td>
+<td>0.000</td>
+<td>tNET</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/rcnt_sub_3_s/CIN</td>
+</tr>
+<tr>
+<td>3.378</td>
+<td>0.199</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rcnt_sub_3_s/SUM</td>
+</tr>
+<tr>
+<td>3.716</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/arempty_val_s1/I1</td>
+</tr>
+<tr>
+<td>4.180</td>
+<td>0.464</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/arempty_val_s1/F</td>
+</tr>
+<tr>
+<td>4.517</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/arempty_val_s0/I3</td>
+</tr>
+<tr>
+<td>4.754</td>
+<td>0.236</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/arempty_val_s0/F</td>
+</tr>
+<tr>
+<td>5.091</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Almost_Empty_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Almost_Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Almost_Empty_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>7</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 2.416, 50.818%; route: 2.025, 42.599%; tC2Q: 0.313, 6.583%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp2</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>5.251</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>5.034</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_4_s0/I0</td>
+</tr>
+<tr>
+<td>3.084</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_4_s0/F</td>
+</tr>
+<tr>
+<td>3.421</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/n565_s0/I0</td>
+</tr>
+<tr>
+<td>3.908</td>
+<td>0.487</td>
+<td>tINS</td>
+<td>RF</td>
+<td>1</td>
+<td>fifo_inst/n565_s0/COUT</td>
+</tr>
+<tr>
+<td>4.223</td>
+<td>0.315</td>
+<td>tNET</td>
+<td>FF</td>
+<td>1</td>
+<td>fifo_inst/rempty_val_s1/I0</td>
+</tr>
+<tr>
+<td>4.696</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>FR</td>
+<td>1</td>
+<td>fifo_inst/rempty_val_s1/F</td>
+</tr>
+<tr>
+<td>5.034</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>6</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 2.381, 50.697%; route: 2.003, 42.639%; tC2Q: 0.313, 6.664%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp3</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>5.321</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>4.964</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Equal.wq2_rptr_5_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Almost_Full_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wq2_rptr_5_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>5</td>
+<td>fifo_inst/Equal.wq2_rptr_5_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rcount_w_2_s1/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.rcount_w_2_s1/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rcount_w_0_s0/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rcount_w_0_s0/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/wcnt_sub_0_s/I1</td>
+</tr>
+<tr>
+<td>3.101</td>
+<td>0.491</td>
+<td>tINS</td>
+<td>RF</td>
+<td>1</td>
+<td>fifo_inst/wcnt_sub_0_s/COUT</td>
+</tr>
+<tr>
+<td>3.101</td>
+<td>0.000</td>
+<td>tNET</td>
+<td>FF</td>
+<td>2</td>
+<td>fifo_inst/wcnt_sub_1_s/CIN</td>
+</tr>
+<tr>
+<td>3.300</td>
+<td>0.199</td>
+<td>tINS</td>
+<td>FR</td>
+<td>1</td>
+<td>fifo_inst/wcnt_sub_1_s/SUM</td>
+</tr>
+<tr>
+<td>3.638</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/awfull_val_s1/I2</td>
+</tr>
+<tr>
+<td>4.053</td>
+<td>0.415</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/awfull_val_s1/F</td>
+</tr>
+<tr>
+<td>4.391</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/awfull_val_s0/I3</td>
+</tr>
+<tr>
+<td>4.627</td>
+<td>0.236</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/awfull_val_s0/F</td>
+</tr>
+<tr>
+<td>4.964</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Almost_Full_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Almost_Full_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Almost_Full_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>7</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 2.289, 49.469%; route: 2.025, 43.767%; tC2Q: 0.313, 6.764%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp4</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.062</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>4.223</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_3_s1/I1</td>
+</tr>
+<tr>
+<td>2.263</td>
+<td>0.464</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_3_s1/F</td>
+</tr>
+<tr>
+<td>2.601</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/wfull_val_s1/I0</td>
+</tr>
+<tr>
+<td>3.074</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/wfull_val_s1/F</td>
+</tr>
+<tr>
+<td>3.412</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/wfull_val_s0/I0</td>
+</tr>
+<tr>
+<td>3.885</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/wfull_val_s0/F</td>
+</tr>
+<tr>
+<td>4.223</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>5</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.885, 48.513%; route: 1.687, 43.432%; tC2Q: 0.313, 8.055%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp5</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.864</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.421</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wptr_5_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_4_s4/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wbinnext_4_s4/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_5_s2/I0</td>
+</tr>
+<tr>
+<td>3.084</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_5_s2/F</td>
+</tr>
+<tr>
+<td>3.421</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_5_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_5_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_5_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.421, 46.070%; route: 1.350, 43.781%; tC2Q: 0.313, 10.149%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp6</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.864</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.421</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.rptr_4_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_4_s0/I0</td>
+</tr>
+<tr>
+<td>3.084</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_4_s0/F</td>
+</tr>
+<tr>
+<td>3.421</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_4_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_4_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_4_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.421, 46.070%; route: 1.350, 43.781%; tC2Q: 0.313, 10.149%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp7</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.864</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.421</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/rbin_num_5_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_3_s1/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_5_s2/I0</td>
+</tr>
+<tr>
+<td>3.084</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/rbin_num_next_5_s2/F</td>
+</tr>
+<tr>
+<td>3.421</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_5_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_5_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/rbin_num_5_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.421, 46.070%; route: 1.350, 43.781%; tC2Q: 0.313, 10.149%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp8</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.874</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.412</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wbin_4_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_4_s4/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wbinnext_4_s4/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_4_s3/I1</td>
+</tr>
+<tr>
+<td>3.074</td>
+<td>0.464</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_4_s3/F</td>
+</tr>
+<tr>
+<td>3.412</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_4_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_4_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_4_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.411, 45.908%; route: 1.350, 43.912%; tC2Q: 0.313, 10.180%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp9</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.923</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.363</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wptr_4_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_4_s1/I2</td>
+</tr>
+<tr>
+<td>2.214</td>
+<td>0.415</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wgraynext_4_s1/F</td>
+</tr>
+<tr>
+<td>2.552</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_4_s0/I0</td>
+</tr>
+<tr>
+<td>3.025</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_4_s0/F</td>
+</tr>
+<tr>
+<td>3.363</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_4_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_4_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_4_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.362, 45.030%; route: 1.350, 44.625%; tC2Q: 0.313, 10.345%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp10</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>6.923</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>3.363</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wptr_2_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_3_s3/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.wbinnext_3_s3/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_2_s1/I2</td>
+</tr>
+<tr>
+<td>3.025</td>
+<td>0.415</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_2_s1/F</td>
+</tr>
+<tr>
+<td>3.363</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_2_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_2_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_2_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 1.362, 45.030%; route: 1.350, 44.625%; tC2Q: 0.313, 10.345%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp11</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Equal.wbin_0_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wbin_1_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_0_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>10</td>
+<td>fifo_inst/Equal.wbin_0_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_1_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wgraynext_1_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s3/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s3/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_1_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_1_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_1_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp12</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wbin_2_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_2_s3/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_2_s3/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_2_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_2_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_2_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp13</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wbin_3_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_3_s3/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.wbinnext_3_s3/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_3_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_3_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_3_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp14</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Equal.wbin_0_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wptr_1_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbin_0_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>10</td>
+<td>fifo_inst/Equal.wbin_0_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_1_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/Equal.wgraynext_1_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_1_s0/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_1_s0/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_1_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_1_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_1_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp15</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.rptr_1_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_1_s1/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_1_s1/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_1_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_1_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_1_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp16</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.rptr_2_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s0/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_2_s0/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_2_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_2_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_2_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp17</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.rptr_3_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_3_s2/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_3_s2/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_3_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_3_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_3_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp18</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/rbin_num_2_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_2_s3/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_2_s3/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_2_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_2_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/rbin_num_2_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp19</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/rbin_num_3_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_3_s4/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_3_s4/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_3_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_3_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/rbin_num_3_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp20</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.675</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.610</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/rbin_num_4_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>7</td>
+<td>fifo_inst/Equal.rgraynext_2_s2/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_4_s4/I0</td>
+</tr>
+<tr>
+<td>2.272</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_4_s4/F</td>
+</tr>
+<tr>
+<td>2.610</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_4_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_4_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/rbin_num_4_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.947, 41.674%; route: 1.012, 44.555%; tC2Q: 0.313, 13.771%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp21</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.685</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.601</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Full_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.wptr_3_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>WrClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Full_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Full_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>9</td>
+<td>fifo_inst/Equal.wbinnext_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_3_s2/I1</td>
+</tr>
+<tr>
+<td>2.263</td>
+<td>0.464</td>
+<td>tINS</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wgraynext_3_s2/F</td>
+</tr>
+<tr>
+<td>2.601</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_3_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>WrClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>WrClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>WrClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_3_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.wptr_3_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.938, 41.437%; route: 1.012, 44.736%; tC2Q: 0.313, 13.827%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp22</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>7.913</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>2.373</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.285</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.rptr_0_s0</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/rbin_num_next_1_s4/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>3</td>
+<td>fifo_inst/rbin_num_next_1_s4/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rgraynext_0_s1/I3</td>
+</tr>
+<tr>
+<td>2.035</td>
+<td>0.236</td>
+<td>tINS</td>
+<td>RR</td>
+<td>2</td>
+<td>fifo_inst/Equal.rgraynext_0_s1/F</td>
+</tr>
+<tr>
+<td>2.373</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_0_s0/D</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_0_s0/CLK</td>
+</tr>
+<tr>
+<td>10.285</td>
+<td>-0.052</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.rptr_0_s0</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>3</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.710, 34.874%; route: 1.012, 49.749%; tC2Q: 0.313, 15.377%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp23</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>8.464</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>1.799</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.263</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_3_s</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/n28_s0/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>4</td>
+<td>fifo_inst/n28_s0/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_3_s/CEB</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_3_s/CLKB</td>
+</tr>
+<tr>
+<td>10.263</td>
+<td>-0.075</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_3_s</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>2</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.474, 32.400%; route: 0.675, 46.186%; tC2Q: 0.313, 21.414%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp24</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>8.464</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>1.799</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.263</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_2_s</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/n28_s0/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>4</td>
+<td>fifo_inst/n28_s0/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_2_s/CEB</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_2_s/CLKB</td>
+</tr>
+<tr>
+<td>10.263</td>
+<td>-0.075</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_2_s</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>2</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.474, 32.400%; route: 0.675, 46.186%; tC2Q: 0.313, 21.414%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+<h3>Path&nbsp25</h3>
+<b>Path Summary:</b></br>
+<table class="summary_table">
+<tr>
+<td class="label">Slack</td>
+<td>8.464</td>
+</tr>
+<tr>
+<td class="label">Data Arrival Time</td>
+<td>1.799</td>
+</tr>
+<tr>
+<td class="label">Data Required Time</td>
+<td>10.263</td>
+</tr>
+<tr>
+<td class="label">From</td>
+<td>fifo_inst/Empty_s0</td>
+</tr>
+<tr>
+<td class="label">To</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_1_s</td>
+</tr>
+<tr>
+<td class="label">Launch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+<tr>
+<td class="label">Latch Clk</td>
+<td>RdClk[R]</td>
+</tr>
+</table>
+<b>Data Arrival Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>0.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>0.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Empty_s0/CLK</td>
+</tr>
+<tr>
+<td>0.650</td>
+<td>0.313</td>
+<td>tC2Q</td>
+<td>RR</td>
+<td>6</td>
+<td>fifo_inst/Empty_s0/Q</td>
+</tr>
+<tr>
+<td>0.988</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/n28_s0/I0</td>
+</tr>
+<tr>
+<td>1.461</td>
+<td>0.474</td>
+<td>tINS</td>
+<td>RR</td>
+<td>4</td>
+<td>fifo_inst/n28_s0/F</td>
+</tr>
+<tr>
+<td>1.799</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_1_s/CEB</td>
+</tr>
+</table>
+<b>Data Required Path:</b>
+<table class="summary_table">
+<tr>
+<th>AT</th>
+<th>DELAY</th>
+<th>TYPE</th>
+<th>RF</th>
+<th>FANOUT</th>
+<th>NODE</th>
+</tr>
+<tr>
+<td>10.000</td>
+<td>10.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>active clock edge time</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>RdClk</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tCL</td>
+<td>RR</td>
+<td>1</td>
+<td>RdClk_ibuf/I</td>
+</tr>
+<tr>
+<td>10.000</td>
+<td>0.000</td>
+<td>tINS</td>
+<td>RR</td>
+<td>31</td>
+<td>RdClk_ibuf/O</td>
+</tr>
+<tr>
+<td>10.337</td>
+<td>0.337</td>
+<td>tNET</td>
+<td>RR</td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_1_s/CLKB</td>
+</tr>
+<tr>
+<td>10.263</td>
+<td>-0.075</td>
+<td>tSu</td>
+<td> </td>
+<td>1</td>
+<td>fifo_inst/Equal.mem_Equal.mem_0_1_s</td>
+</tr>
+</table>
+<b>Path Statistics:</b>
+<table class="summary_table">
+<tr>
+<td class="label">Clock Skew:</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td class="label">Setup Relationship:</td>
+<td>10.000</td>
+</tr>
+<tr>
+<td class="label">Logic Level:</td>
+<td>2</td>
+</tr>
+<tr>
+<td class="label">Arrival Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+<tr>
+<td class="label">Arrival Data Path Delay:</td><td> cell: 0.474, 32.400%; route: 0.675, 46.186%; tC2Q: 0.313, 21.414%</td></tr>
+<tr>
+<td class="label">Required Clock Path Delay:</td><td> cell: 0.000, 0.000%; route: 0.337, 100.000%</td></tr>
+</table>
+<br/>
+</div><!-- content -->
+</div><!-- main_wrapper -->
+</body>
+</html>

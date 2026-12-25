@@ -34,26 +34,44 @@ is maintained in the companion repository:
 This demo is tested on Sipeed Tang MEGA 138K Pro
 (**GW5AST-LV138FPG676AC1/I0**, device version B).
 
+**Note:** This FPGA design targets the **rev. B** device. The project keeps
+rev. B for compatibility; if you are willing to port the design to **rev. C**
+yourself (change the target device, regenerate the vendor IP cores, and
+rebuild), you will usually obtain better timing performance.
+
 ## Directory structure
 
 ```
 | -- ae350_linux_demo
 |    |-- src                      --> RTL sources and constraints
 |    |-- impl                     --> project process configuration
+|    |-- ae350_linux_demo.fs.7z   --> prebuilt bitstream (zipped)
 |    `-- ae350_linux_demo.gprj    --> GOWIN project
+| -- ae350_customized_demo
+|    |-- src                      --> legacy minimal RTL sources and constraints
+|    |-- impl                     --> legacy project process configuration
+|    `-- ae350_customized_demo.gprj --> legacy GOWIN project
 | -- docs
 |    |-- quickstart.md            --> build/program and first boot
 |    `-- hardware.md              --> clocks, peripherals and board notes
 `-- readme.md
 ```
 
+The `ae350_customized_demo` directory is the **legacy minimal demo project**:
+it keeps the original AE350 board demo structure without the newer
+peripherals, includes the DDR bridge fixes from the September 2026
+development snapshot, and has its vendor IP cores updated to GOWIN
+V1.9.12.04. It contains the source project only; no prebuilt bitstream is
+included for the legacy project. Use `ae350_linux_demo` for the current Linux
+demo with SD, Ethernet, I2C, and other peripherals.
+
 ## Getting started
 
 Requirements:
 
-- GOWIN IDE V1.9.12.04 (64-bit, build 89079). The project configuration is
-  prepared for this version; some generated IP/constraint files retain
-  headers from earlier GOWIN tool versions.
+- GOWIN IDE V1.9.12.04 (64-bit, build 89079) — used for the prebuilt
+  bitstream and expected for the project flow. Some generated IP/constraint
+  files retain headers from earlier GOWIN tool versions.
 - Sipeed Tang MEGA 138K Pro board with a GW5AST-138 device.
 - A microSD/SD card prepared with the software image from
   [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
@@ -67,8 +85,10 @@ Requirements:
 How to use:
 
 - Open `ae350_linux_demo/ae350_linux_demo.gprj` in GOWIN IDE and run the
-  synthesis/place-and-route flow, then download the bitstream; or program an
-  already-built bitstream with GOWIN Programmer.
+  synthesis/place-and-route flow, then download the bitstream; or extract
+  `ae350_linux_demo/ae350_linux_demo.fs.7z` with 7-Zip and download
+  `ae350_linux_demo.fs` with GOWIN Programmer (program flash for persistent
+  boot, or SRAM for a temporary test).
 - For persistent/standalone boot, program the FPGA configuration flash.
   An SRAM-only download is volatile and is lost on a power-cycle (the board
   then reloads the external-flash image).

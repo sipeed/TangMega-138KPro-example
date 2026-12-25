@@ -29,7 +29,7 @@ Running technical mapping ...
 [75%] Tech-Mapping Phase 2 completed
 [80%] Tech-Mapping Phase 3 completed
 [90%] Tech-Mapping Phase 4 completed
-[95%] Generate netlist file "src/integer_division/temp/integer_division/integer_division.vg" completed
-Generate template file "src/integer_division/temp/integer_division/integer_division_tmp.v" completed
-[100%] Generate report file "src/integer_division/temp/integer_division/integer_division_syn.rpt.html" completed
+[95%] Generate netlist file "src\integer_division\temp\integer_division\integer_division.vg" completed
+Generate template file "src\integer_division\temp\integer_division\integer_division_tmp.v" completed
+[100%] Generate report file "src\integer_division\temp\integer_division\integer_division_syn.rpt.html" completed
 GowinSynthesis finish

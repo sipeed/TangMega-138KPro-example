@@ -1,35 +1,6 @@
-// ---------------------------------------------------------------------------
-// sd_dma_ddr_cdc_path — LiteSDCard DMA (Wishbone master) -> AE350 DDR memory,
-// with the clock-domain crossing handled correctly.
-//
-// Same arbitration topology as the `sd_dma_ddr_path`
-// (wb_ahb_master + ahb_mux2 + gw_ahb_ddr3_top), but the glue's Wishbone DMA
-// master enters through `wb_cdc_bridge` instead of being sampled directly by the
-// DDR-domain logic.  The bridge/arbiter/width-conversion all stay in the DDR
-// data-memory domain (clk_b = DDR_HCLK = 50 MHz); only the single-outstanding
-// Wishbone transaction and its response cross to/from the glue domain
-// (clk_a = EXTS_HCLK = 100 MHz).
-//
-// Clock/reset boundary:
-//   * clk_a / rst_n_a : glue + AE350 Extended AHB slave (EXTS_HCLK/EXTS_HRSTN).
-//   * clk_b / rst_n_b : AE350 A25 data-memory AHB + gw_ahb_ddr3_top
-//                       (DDR_HCLK/DDR_HRSTN).
-//
-// This module instantiates `wb_ahb_master` and `ahb_mux2` unchanged and adds
-// the `wb_cdc_bridge`.
-//
-// Hardening boundary. This wrapper is purely structural; it
-// introduces no logic and therefore no new hang path.  The DDR-side HRESP
-// error reaches the bridge as `m_err` (via ahb_mux2 p1_hresp ->
-// wb_ahb_master m_hresp -> wb_err), and `wb_cdc_bridge` treats a single-cycle
-// m_err as a terminal response exactly like m_ack, so a one-cycle ERROR cannot
-// deadlock the crossing.  Likewise, both resets are passed straight to the
-// bridge, where a B-only reset during an in-flight request triggers the bounded
-// A-side abort described in `wb_cdc_bridge.v`; no wrapper state can remain
-// parked.  Keeping both domains' resets here (rst_n_a = EXTS/glue,
-// rst_n_b = DDR) is what lets the bridge detect cross-domain reset skew.
-//
-// ---------------------------------------------------------------------------
+// sd_dma_ddr_cdc_path — LiteSDCard DMA (Wishbone master) to AE350 DDR
+// memory CDC path.
+
 `default_nettype none
 
 module sd_dma_ddr_cdc_path #(

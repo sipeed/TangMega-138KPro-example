@@ -4,8 +4,8 @@
 //Tue Nov 12 03:05:53 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/USB_DEVICE_CONTROLLER/data/usb_device_controller_top.v"
-//file1 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/USB_DEVICE_CONTROLLER/data/usb_device_controller.v"
+//file0 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\USB_DEVICE_CONTROLLER\data\usb_device_controller_top.v"
+//file1 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\USB_DEVICE_CONTROLLER\data\usb_device_controller.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

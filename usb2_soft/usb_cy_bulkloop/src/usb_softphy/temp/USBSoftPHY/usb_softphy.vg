@@ -4,8 +4,8 @@
 //Sun Nov 10 19:49:36 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/USBSoftPHY/data/usb_softphy_top.v"
-//file1 "C:/Gowin/Gowin_V1.9.10.03_x64/IDE/ipcore/USBSoftPHY/data/usb_softphy.vp"
+//file0 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\USBSoftPHY\data\usb_softphy_top.v"
+//file1 "C:\Gowin\Gowin_V1.9.10.03_x64\IDE\ipcore\USBSoftPHY\data\usb_softphy.vp"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

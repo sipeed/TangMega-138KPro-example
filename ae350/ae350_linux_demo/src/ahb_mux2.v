@@ -1,22 +1,5 @@
-// ---------------------------------------------------------------------------
 // ahb_mux2 — 2:1 AHB arbiter/mux in front of the AE350 customized DDR bridge.
-//
-// Port 0 is the AE350 A25 data-memory AHB master (the existing DDR_H* signals).
-// Port 1 is the fabric DMA master produced by wb_ahb_master (plus a level
-// request/grant handshake).  The mux presents a single AHB master to the
-// existing gw_ahb_ddr3_top slave port.
-//
-// Policy: the CPU port (0) has priority.  Port 1 is granted only when port 0
-// has no transfer in flight (HTRANS == IDLE) and the bridge is ready.  The
-// grant is held for the whole AHB transaction (address + data phase) as
-// signalled by p1_req, so a burst on either port is never cut mid-transfer.
-// Because the bridge serializes one beat at a time and the fabric DMA issues
-// single beats, a CPU burst merely delays (never corrupts) a DMA transfer.
-//
-// Bus protocol: the non-granted master sees HREADY=0, which makes it hold its
-// address/control, exactly as required by AMBA AHB.
-//
-// ---------------------------------------------------------------------------
+
 `default_nettype none
 
 module ahb_mux2 (
@@ -64,8 +47,6 @@ module ahb_mux2 (
 
     reg grant1;
 
-    // Port 0 is active while it presents a transfer or while the bridge is
-    // still finishing one.  Port 1 holds the bus for its whole transaction.
     wire p0_active = (p0_htrans != 2'b00);
 
     always @(posedge clk or negedge rst_n) begin

@@ -1,29 +1,11 @@
 // Copyright 2026 AE350 project contributors
 // SPDX-License-Identifier: Apache-2.0
-//
 // Deterministic, always-OKAY AXI4 null responder for the RXV SDHCI SDMA port.
 //
-// Purpose: allow the SDHCI (which advertises SDMA) to be instantiated for the
-// PIO-first path without a real DMA connection.  This block is not a memory,
-// is not a safety guarantee, and must not be used as one.  PIO must be
-// enforced in software; an SDMA card write can send POISON to the card.
-//
-// Behaviour:
-//   * Writes: all AW/W beats are accepted and discarded.  B is always OKAY.
-//   * Reads:  every beat returns the fixed poison word POISON (default
-//            32'hBAD0C0DE) with RRESP OKAY.  RLAST is asserted on the final
-//             beat of the requested AXI4 length.  The poison value is not
-//             card data and cannot be configured to look like it.
-//   * One write transaction and one read transaction may be outstanding at
-//     the same time (one per direction).  AW-before-W and W-before-AW are both
-//     accepted; within a direction the block is single-outstanding.
-//   * All state is reset deterministically; no output is X in simulation.
-//
-// This is deliberately a "data sink" rather than a zero-filled memory: a
-// zero-filled response is much easier for software to mistake for valid card
-// data.  It is not a safe DMA substitute.  Software must force PIO (SDHCI
-// quirk BROKEN_DMA / clear the SDMA capability) until a real DMA path is
-// integrated.
+// This block is NOT a memory and NOT a safety guarantee and must not be used as
+// one. PIO must be enforced in software (clear the SDMA capability / use a
+// BROKEN_DMA quirk); an SDMA card write can send the POISON word to the card.
+// Writes are accepted/discarded; reads return POISON with OKAY.
 
 `default_nettype wire
 
@@ -83,17 +65,11 @@ module axil_null_slave #(
     reg        rlast_r;
     reg [31:0] rdata_r;
 
-    // Address, size, burst, wdata and wstrb are intentionally ignored: this
-    // is a sink, not a memory.  `unused` matches Verilator's default unused
-    // suppression regexp.
     wire unused_inputs = &{1'b0,
                            s_axi_awaddr, s_axi_awlen, s_axi_awsize, s_axi_awburst,
                            s_axi_wdata, s_axi_wstrb,
                            s_axi_araddr, s_axi_arsize, s_axi_arburst};
 
-    // ------------------------------------------------------------------
-    // Write channel: collect one address and one complete W burst, then B.
-    // ------------------------------------------------------------------
     assign s_axi_awready = resetn && (wr_state == WR_COLLECT) && !aw_seen;
     assign s_axi_wready  = resetn && (wr_state == WR_COLLECT) && !w_last_seen;
     assign s_axi_bresp   = 2'b00;
@@ -137,9 +113,6 @@ module axil_null_slave #(
         end
     end
 
-    // ------------------------------------------------------------------
-    // Read channel: one AR, then a full R burst of poison data.
-    // ------------------------------------------------------------------
     assign s_axi_arready = resetn && (rd_state == 1'b0);
     assign s_axi_rdata   = rdata_r;
     assign s_axi_rresp   = 2'b00;

@@ -4,8 +4,8 @@
 //Thu Jan  4 10:17:08 2024
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.9.01_x64/IDE/ipcore/TENGETHERNETMAC/data/xgmac_wrapper.v"
-//file1 "C:/Gowin/Gowin_V1.9.9.01_x64/IDE/ipcore/TENGETHERNETMAC/data/xgmac.v"
+//file0 "C:\Gowin\Gowin_V1.9.9.01_x64\IDE\ipcore\TENGETHERNETMAC\data\xgmac_wrapper.v"
+//file1 "C:\Gowin\Gowin_V1.9.9.01_x64\IDE\ipcore\TENGETHERNETMAC\data\xgmac.v"
 `timescale 100 ps/100 ps
 `pragma protect begin_protected
 `pragma protect version="2.3"

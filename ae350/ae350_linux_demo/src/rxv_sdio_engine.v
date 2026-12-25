@@ -1,13 +1,6 @@
 // Copyright 2026 AE350 project contributors
 // SPDX-License-Identifier: Apache-2.0
-//
 // APB4 window 0xF8002000..0xF8002FFF -> RXV SDHCI control port.
-//
-// This block integrates the APB window bridge, the RXV SDHCI wrapper and the
-// PIO-only SDMA fault sink.
-// The APB input is already gated by the top-level 0xF8002 window decode; the
-// bridge still performs its own full-address window check and terminates an
-// out-of-window access locally.
 
 `default_nettype wire
 

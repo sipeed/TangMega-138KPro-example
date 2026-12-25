@@ -1,5 +1,5 @@
 // ext_ahb_sd_liteeth_mux — zero-wait req/data FSM for the shared
-// Extended-AHB window (LiteEth and SD hard-DMA FIFO endpoints).
+// Extended-AHB window.
 
 `default_nettype none
 
@@ -69,8 +69,6 @@ module ext_ahb_sd_liteeth_mux (
     wire done_cond = selected_ready ||
                      (selected_resp && !selected_resp_d);
     wire accept = addr_phase && !req_q;
-    // Register-only capture enable on the cur_* block; accept remains
-    // declared (unused) for reference.
     wire cap_en = ~req_q;
     wire capture = req_q && data_q && done_cond;
     wire drive = req_q || data_q;
