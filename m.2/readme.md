@@ -21,6 +21,9 @@ frames from a terminal.
 This demo is tested on Sipeed Tang MEGA 138K Pro
 (**GW5AST-LV138FP676AC1/I0** or **GW5AST-LV138FP676AES**).
 
+**Note:** This FPGA design targets the **rev. B** device and has been
+hardware-tested to be fully compatible with both **rev. B** and **rev. C**.
+
 ## Automatic rate switching
 
 The host starts at 6 Gbps and automatically steps down `6G -> 3G -> 1.5G`
