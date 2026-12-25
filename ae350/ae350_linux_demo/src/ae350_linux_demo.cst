@@ -1,0 +1,745 @@
+//Copyright (C)2014-2024 Gowin Semiconductor Corporation.
+//All rights reserved. 
+//File Title: Physical Constraints file
+//Tool Version: V1.9.10.03 (64-bit)
+//Part Number: GW5AST-LV138FPG676AC1/I0
+//Device: GW5AST-138
+//Device Version: B
+//Created Time: Tue 11 19 22:33:12 2024
+//Misc
+IO_LOC "KEY[3]" G16;
+IO_PORT "KEY[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "KEY[2]" G15;
+IO_PORT "KEY[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "KEY[1]" F15;
+IO_PORT "KEY[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "KEY[0]" K16;
+IO_PORT "KEY[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//LEDs
+IO_LOC "LED[2]" N23;
+IO_PORT "LED[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "LED[1]" N21;
+IO_PORT "LED[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "LED[0]" M25;
+IO_PORT "LED[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// LED[3:5] (repurposed PL diagnostic LED pads)
+IO_LOC "LED[5]" L20;
+IO_PORT "LED[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "LED[4]" J14;
+IO_PORT "LED[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "LED[3]" R26;
+IO_PORT "LED[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// PL-side TX-only debug UART; P15 is intentionally separate from CPU UART2.
+IO_LOC "PL_UART_TXD" P15;
+IO_PORT "PL_UART_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+
+//Flash A
+IO_LOC "FLASH_SPI_WPN" P14;
+IO_PORT "FLASH_SPI_WPN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_SPI_HOLDN" N14;
+IO_PORT "FLASH_SPI_HOLDN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_SPI_CLK" H13;
+IO_PORT "FLASH_SPI_CLK" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_SPI_MOSI" R14;
+IO_PORT "FLASH_SPI_MOSI" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_SPI_MISO" R15;
+IO_PORT "FLASH_SPI_MISO" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_SPI_CSN" P18;
+IO_PORT "FLASH_SPI_CSN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//Flash B
+//IO_LOC "FLASH_SPI_WPN" R22;
+//IO_PORT "FLASH_SPI_WPN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "FLASH_SPI_HOLDN" R20;
+//IO_PORT "FLASH_SPI_HOLDN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "FLASH_SPI_CLK" P20;
+//IO_PORT "FLASH_SPI_CLK" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "FLASH_SPI_MOSI" R21;
+//IO_PORT "FLASH_SPI_MOSI" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "FLASH_SPI_MISO" T22;
+//IO_PORT "FLASH_SPI_MISO" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "FLASH_SPI_CSN" L25;
+//IO_PORT "FLASH_SPI_CSN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+//SD card, native 4-bit, driven by the open LiteX LiteSDCard glue
+//(sd_litesdcard_glue, AE350 Extended APB slave window 0xF8000000 behind
+//the APB-to-Wishbone bridge).
+//BANK_VCCIO=3.3; the physical bank voltage is a board fact.
+IO_LOC "SD_CLK" D23;    // CLK
+IO_PORT "SD_CLK" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "SD_CMD" D24;    // CMD
+IO_PORT "SD_CMD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "SD_DAT0" H23;   // DAT0
+IO_PORT "SD_DAT0" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "SD_DAT1" J23;   // DAT1
+IO_PORT "SD_DAT1" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "SD_DAT2" A25;   // DAT2
+IO_PORT "SD_DAT2" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "SD_DAT3" B25;   // DAT3
+IO_PORT "SD_DAT3" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+//Card detect nDET (active low). Shared by SoC GPIO[31] and the PL observer
+//tap; board pull-up present. DRIVE=8 matches the peer SD pads; the GPIO
+//direction stays software-owned (input), so DRIVE only defines the pad
+//strength if the pad is ever driven.
+IO_LOC "SD_CD_N" J15;
+IO_PORT "SD_CD_N" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+
+//USB preventive guard. This design implements NO USB function; the pads are
+//only constrained and held safe (outputs 1'bz, inputs trapped, pull-up
+//enable 1'b0). Pin map follows the board USB pinout.
+IO_LOC "usb_dxp_io" M21,M22;
+IO_PORT "usb_dxp_io" IO_TYPE=LVPECL33E PULL_MODE=NONE DIFF_RESISTOR=OFF DRIVE=12 BANK_VCCIO=3.3 CTLE=MEDIUM;
+IO_LOC "usb_pullup_en_o" M19;
+IO_PORT "usb_pullup_en_o" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "usb_term_dp_io" T19;
+IO_PORT "usb_term_dp_io" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "usb_term_dn_io" U19;
+IO_PORT "usb_term_dn_io" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "usb_rxdp_i" U21,V21;
+IO_PORT "usb_rxdp_i" IO_TYPE=LVDS25 PULL_MODE=NONE DIFF_RESISTOR=OFF BANK_VCCIO=3.3 CTLE=MEDIUM;
+IO_LOC "usb_rxdn_i" T20,U20;
+IO_PORT "usb_rxdn_i" IO_TYPE=LVDS25 PULL_MODE=NONE DIFF_RESISTOR=OFF BANK_VCCIO=3.3 CTLE=MEDIUM;
+
+//DDR
+IO_LOC "DDR3_BANK[2]" K3;
+IO_PORT "DDR3_BANK[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_BANK[1]" L5;
+IO_PORT "DDR3_BANK[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_BANK[0]" M4;
+IO_PORT "DDR3_BANK[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[15]" M6;
+IO_PORT "DDR3_ADDR[15]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=12 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[14]" U5;
+IO_PORT "DDR3_ADDR[14]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=12 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[13]" U2;
+IO_PORT "DDR3_ADDR[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[12]" N3;
+IO_PORT "DDR3_ADDR[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[11]" P4;
+IO_PORT "DDR3_ADDR[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[10]" M1;
+IO_PORT "DDR3_ADDR[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[9]" T3;
+IO_PORT "DDR3_ADDR[9]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[8]" T4;
+IO_PORT "DDR3_ADDR[8]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[7]" U1;
+IO_PORT "DDR3_ADDR[7]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[6]" N4;
+IO_PORT "DDR3_ADDR[6]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[5]" T2;
+IO_PORT "DDR3_ADDR[5]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[4]" P1;
+IO_PORT "DDR3_ADDR[4]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[3]" N2;
+IO_PORT "DDR3_ADDR[3]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[2]" R2;
+IO_PORT "DDR3_ADDR[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[1]" R1;
+IO_PORT "DDR3_ADDR[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ADDR[0]" N1;
+IO_PORT "DDR3_ADDR[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ODT" J1;
+IO_PORT "DDR3_ODT" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CKE" L3;
+IO_PORT "DDR3_CKE" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_WE_N" J3;
+IO_PORT "DDR3_WE_N" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CAS_N" H1;
+IO_PORT "DDR3_CAS_N" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_RAS_N" H2;
+IO_PORT "DDR3_RAS_N" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CS_N" L4;
+IO_PORT "DDR3_CS_N" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_RESET_N" N8;
+IO_PORT "DDR3_RESET_N" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CK" M2,L2;
+IO_PORT "DDR3_CK" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[3]" A3;
+IO_PORT "DDR3_DM[3]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[2]" E3;
+IO_PORT "DDR3_DM[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[1]" H9;
+IO_PORT "DDR3_DM[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[0]" F4;
+IO_PORT "DDR3_DM[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[31]" D1;
+IO_PORT "DDR3_DQ[31]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[30]" G1;
+IO_PORT "DDR3_DQ[30]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[29]" E2;
+IO_PORT "DDR3_DQ[29]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[28]" F2;
+IO_PORT "DDR3_DQ[28]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[27]" C2;
+IO_PORT "DDR3_DQ[27]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[26]" G2;
+IO_PORT "DDR3_DQ[26]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[25]" A2;
+IO_PORT "DDR3_DQ[25]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[24]" E1;
+IO_PORT "DDR3_DQ[24]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[23]" D4;
+IO_PORT "DDR3_DQ[23]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[22]" A4;
+IO_PORT "DDR3_DQ[22]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[21]" D5;
+IO_PORT "DDR3_DQ[21]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[20]" D3;
+IO_PORT "DDR3_DQ[20]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[19]" E5;
+IO_PORT "DDR3_DQ[19]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[18]" B4;
+IO_PORT "DDR3_DQ[18]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[17]" F3;
+IO_PORT "DDR3_DQ[17]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[16]" C4;
+IO_PORT "DDR3_DQ[16]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[15]" F7;
+IO_PORT "DDR3_DQ[15]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[14]" G6;
+IO_PORT "DDR3_DQ[14]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[13]" F8;
+IO_PORT "DDR3_DQ[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[12]" D6;
+IO_PORT "DDR3_DQ[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[11]" G8;
+IO_PORT "DDR3_DQ[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[10]" H6;
+IO_PORT "DDR3_DQ[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[9]" H8;
+IO_PORT "DDR3_DQ[9]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[8]" E6;
+IO_PORT "DDR3_DQ[8]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[7]" K6;
+IO_PORT "DDR3_DQ[7]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[6]" K8;
+IO_PORT "DDR3_DQ[6]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[5]" J5;
+IO_PORT "DDR3_DQ[5]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[4]" K7;
+IO_PORT "DDR3_DQ[4]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[3]" G5;
+IO_PORT "DDR3_DQ[3]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[2]" L8;
+IO_PORT "DDR3_DQ[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[1]" J6;
+IO_PORT "DDR3_DQ[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[0]" G4;
+IO_PORT "DDR3_DQ[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[3]" C1,B1;
+IO_PORT "DDR3_DQS[3]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[2]" B5,A5;
+IO_PORT "DDR3_DQS[2]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[1]" H7,G7;
+IO_PORT "DDR3_DQS[1]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[0]" J4,H4;
+IO_PORT "DDR3_DQS[0]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+//IO_LOC "DDR3_INIT" N23;
+//IO_PORT "DDR3_INIT" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// UART2 mapping: TX = R23, RX = T25; R25/T23 are not used.
+IO_LOC "UART2_TXD" R23;
+IO_PORT "UART2_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "UART2_RXD" T25;
+IO_PORT "UART2_RXD" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+// UART1 (hardware UART1 at 0xF0200000, PLIC source 8): TX = U22
+// (pin_header[36]), RX = V22 (pin_header[37]).
+// V22 is also an oscillator/clock pin in some vendor examples; the board
+// jumper/oscillator net must be checked before hardware use.
+IO_LOC "UART1_TXD" U22;
+IO_PORT "UART1_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "UART1_RXD" V22;
+IO_PORT "UART1_RXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+//JTAG
+IO_LOC "TDI_IN" P23;
+IO_PORT "TDI_IN" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "TRST_IN" P21;
+IO_PORT "TRST_IN" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "TMS_IN" W21;
+IO_PORT "TMS_IN" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "TCK_IN" Y21;
+IO_PORT "TCK_IN" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "TDO_OUT" V16;
+IO_PORT "TDO_OUT" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//SYS
+// USR_RST (U4, board reset button): U4 bank is 1.5 V and the button is
+// pressed=1/idle=0; inverted to active-low RSTN in RTL.
+// G16 is KEY[3] (see the key entries above).
+IO_LOC "USR_RST" U4;
+IO_PORT "USR_RST" IO_TYPE=LVCMOS15 PULL_MODE=DOWN DRIVE=OFF BANK_VCCIO=1.5;
+// True nSRST input (U17), tied in parallel with the U4 board reset net.
+// U17 is IOR1 / 3.3 V; U4 is IOL1 / 1.5 V. The board tie and this weak
+// internal pull-up are intentional. The 3.3 V/1.5 V compatibility and the
+// board net's idle level are not verified by this design.
+IO_LOC "NSRST" U17;
+IO_PORT "NSRST" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=OFF BANK_VCCIO=3.3;
+IO_LOC "CLK" P16;
+IO_PORT "CLK" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+//////////////////////////////////////////////////////////////////////////////
+// BOARD PIN INVENTORY - Tang Mega 138K Pro, unused pins (commented out).
+//
+// Convention: entries below are INACTIVE. To enable a pin, uncomment BOTH
+// lines (IO_LOC + IO_PORT), add the matching port to the top module, and
+// re-check bank/VCCIO, header reuse, boot straps, and peripheral conflicts.
+//
+// Sources: board-wide pin file and the board pin descriptions noted per
+// section below. Pins already active above
+// are not repeated (DDR3_*, FLASH_SPI_*, SD_*, usb_*, UART2_*, JTAG,
+// USR_RST/CLK, LED/KEY/ready_led/done_led keep their active entries).
+//////////////////////////////////////////////////////////////////////////////
+
+// ---------------------------------------------------------------------------
+// LEDs (board-local) - board file `//LED[5:0]` + `//WS2812`.
+// USR_LED[0-5] = N23/N21/M25/L20/J14/R26 maps onto the six active pads:
+// LED[0..2] = M25/N21/N23 and LED[3..5] = R26/J14/L20. WS2812 (H16, on-board
+// addressable RGB data line) is `SPI_MOSI` (atcspi200 MOSI output;
+// SCLK/CS/MISO are not exported). PULL_MODE=DOWN defines the pad's off-state:
+// the RTL drives the pad low unless a transfer is active (the board also
+// carries a 5.1k pull-down). Configuration-window pulls are governed by
+// PUDC_B, not this attribute (UG704E).
+IO_LOC "SPI_MOSI" H16;
+IO_PORT "SPI_MOSI" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// Keys (board-local) - board file `//Input Key` + `//Input rst`.
+// All four board keys are active as KEY[3:0]:
+// KEY[0]=K16=key0, KEY[1]=F15=key1, KEY[2]=G15=key2, KEY[3]=G16=key3
+// (the former RSTN pad). U4=board `rst` (reset button) is active as USR_RST
+// in the SYS section below; its LVCMOS15/1.5 V bank is confirmed by the
+// board.
+
+// ---------------------------------------------------------------------------
+// PMOD0 - board file `//PMOD0`; all 8 pins. IO standard LVCMOS33/3.3 V.
+// PMOD0 pins are also the FPGA SSPI pins. Mapping:
+//   N18 = SSPI_SO (IO0),   R16 = SSPI_CLK (IO2),  R17 = SSPI_~WP (IO3),
+//   N17 = SSPI_SI (IO5),   L24 = SSPI_~CS (IO6),  T24 = SSPI_~HOLD (IO7);
+//   remaining PMOD0 pins with no SSPI function: N26, M26.
+// Proposed RTL8723BS / Digilent Pmod-SD use (adapter pinout still unverified):
+//   [7]=DAT3 [6]=DAT1 [5]=CMD [4]=DAT2 [3]=DAT0 [2]=CD [1]=CLK [0]=WP/spare.
+IO_LOC "pmod_0[7]" N18;
+IO_PORT "pmod_0[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[6]" M26;
+IO_PORT "pmod_0[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[5]" N26;
+IO_PORT "pmod_0[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[4]" N17;
+IO_PORT "pmod_0[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[3]" R16;
+IO_PORT "pmod_0[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[2]" L24;
+IO_PORT "pmod_0[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[1]" R17;
+IO_PORT "pmod_0[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "pmod_0[0]" T24;
+IO_PORT "pmod_0[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// PMOD1 - board file `//PMOD1`; all 8 pins free. Active as GPIO[20:13].
+IO_LOC "PMOD1[7]" C24;
+IO_PORT "PMOD1[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[6]" B24;
+IO_PORT "PMOD1[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[5]" E25;
+IO_PORT "PMOD1[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[4]" D25;
+IO_PORT "PMOD1[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[3]" L17;
+IO_PORT "PMOD1[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[2]" L18;
+IO_PORT "PMOD1[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[1]" H14;
+IO_PORT "PMOD1[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD1[0]" H15;
+IO_PORT "PMOD1[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// PMOD2 - board file `//PMOD2`; all 8 pins free. Active as GPIO[28:21].
+// GPIO28 (PMOD2[7]) is the board FAN.TAC input on T18; C21 is freed by the
+// C21->T18 trade.
+IO_LOC "PMOD2[7]" T18;
+IO_PORT "PMOD2[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[6]" B21;
+IO_PORT "PMOD2[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[5]" B20;
+IO_PORT "PMOD2[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[4]" A20;
+IO_PORT "PMOD2[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[3]" B19;
+IO_PORT "PMOD2[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[2]" A19;
+IO_PORT "PMOD2[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[1]" A17;
+IO_PORT "PMOD2[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "PMOD2[0]" A18;
+IO_PORT "PMOD2[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// 2x20P pin header pin_header[37:0] - board file `//Header`.
+// Active header pins (not repeated): [13] T25=UART2_RXD, [11] R23=UART2_TXD,
+// [8] P23=TDI_IN, [6] P21=TRST_IN, [5] Y21=TCK_IN, [4] W21=TMS_IN,
+// [1] V16=TDO_OUT. R25=[12] and T23=[10] must not be allocated (UART2 note).
+//IO_LOC "pin_header[37]" V22;
+//IO_PORT "pin_header[37]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[36]" U22;
+//IO_PORT "pin_header[36]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[35]" W19;
+//IO_PORT "pin_header[35]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[34]" V19;
+//IO_PORT "pin_header[34]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[33]" Y20;
+//IO_PORT "pin_header[33]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[32]" W20;
+//IO_PORT "pin_header[32]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[31]" V26;
+//IO_PORT "pin_header[31]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[30]" U26;
+//IO_PORT "pin_header[30]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[29]" W25;
+//IO_PORT "pin_header[29]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[28]" W26;
+//IO_PORT "pin_header[28]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[27]" M24;
+//IO_PORT "pin_header[27]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[26]" L22;
+//IO_PORT "pin_header[26]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[25]" Y25;
+//IO_PORT "pin_header[25]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[24]" Y26;
+//IO_PORT "pin_header[24]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[23]" AA24;
+//IO_PORT "pin_header[23]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[22]" AA25;
+//IO_PORT "pin_header[22]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[21]" AB26;
+//IO_PORT "pin_header[21]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[20]" AB25;
+//IO_PORT "pin_header[20]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[19]" U25;
+//IO_PORT "pin_header[19]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[18]" AC26;
+//IO_PORT "pin_header[18]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[17]" V23;
+//IO_PORT "pin_header[17]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[16]" U24;
+//IO_PORT "pin_header[16]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[15]" P25;
+//IO_PORT "pin_header[15]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[14]" W23;
+//IO_PORT "pin_header[14]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[12]" R25;
+//IO_PORT "pin_header[12]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[10]" T23;
+//IO_PORT "pin_header[10]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[9]" P24;
+//IO_PORT "pin_header[9]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[7]" U17;
+//IO_PORT "pin_header[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[3]" V17;
+//IO_PORT "pin_header[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[2]" U15;
+//IO_PORT "pin_header[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "pin_header[0]" U16;
+//IO_PORT "pin_header[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// I2C - ATCIIC100 bus pair + 3 select lines - board file `//CMOS`.
+// N19/P19/P26 are three AE350 GPIO select lines; camera examples drive
+// 3'b101. The bus pair (K25/K26 = board cmos_scl/cmos_sda) is active as the
+// ATCIIC100 pads. PULL_MODE=UP is kept from the board file on the bus pair;
+// the board file IO_PORT has no DRIVE field, so DRIVE=8 follows the demo-file
+// row convention. The SoC IOBUF drives open-drain style (OEN = output data),
+// so the pad is only driven low or high-Z; the internal pull-up plus the bus
+// external pull-ups hold the idle level high.
+IO_LOC "I2C_SCL" K25;
+IO_PORT "I2C_SCL" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "I2C_SDA" K26;
+IO_PORT "I2C_SDA" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+// I2C_SEL[2:0] = GPIO[12:10] (active).
+IO_LOC "I2C_SEL[0]" N19;
+IO_PORT "I2C_SEL[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "I2C_SEL[1]" P19;
+IO_PORT "I2C_SEL[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "I2C_SEL[2]" P26;
+IO_PORT "I2C_SEL[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// Fan - 4-pin connector.
+// Board net names FAN.TAC / FAN.PWM. T17 = FAN.PWM, driven by the PL
+// ADT7475 PWM. T18 = FAN.TAC; the GPIO28 pad (PMOD2[7]) is mapped from C21
+// to T18, freeing C21. The PL tach input taps the GPIO28 pad input; no
+// separate FAN_TAC top-level port is added. The fan tach is open-collector,
+// so the board pull-up/level check remains a residual risk; this trade does
+// not change the pad attributes.
+IO_LOC "CH2_PWM" T17;
+IO_PORT "CH2_PWM" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// LCD backlight - board pin (absent from the board file and all example
+// CSTs): board `LCD_BL` = F25 (3V3), driven by ATCPIT100 CH1_PWM.
+// CH1_PWMOE is intentionally not exported (see the SoC instance comment in
+// ae350_linux_demo.v).
+IO_LOC "CH1_PWM" F25;
+IO_PORT "CH1_PWM" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// Ready/Done status LEDs - board file.
+// Active-low; same pad attributes as the LED rows (ready_led = flash
+// activity latch; done_led = reset/on/breathing 3-state).
+IO_LOC "ready_led" V11;
+IO_PORT "ready_led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "done_led" W10;
+IO_PORT "done_led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// I2S_PA_EN - GPIO[29], pad H17. PULL_MODE=DOWN is the safe default
+// (amplifier disabled).
+IO_LOC "I2S_PA_EN" H17;
+IO_PORT "I2S_PA_EN" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// EEPROM_WP - GPIO[30] write-protect, pad V14. No board pull-up;
+// PULL_MODE=UP keeps the EEPROM write-protected by default.
+IO_LOC "EEPROM_WP" V14;
+IO_PORT "EEPROM_WP" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// HDMI - TMDS 0/1 - board file `//HDMI`; each entry is a
+// differential pair (2 package pins), LVDS25 per the board file. On-board
+// peripheral connector (group-B; not a free header).
+//IO_LOC "tmds_d_p_0[0]" AB24,AC24;
+//IO_PORT "tmds_d_p_0[0]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_d_p_0[1]" V24,W24;
+//IO_PORT "tmds_d_p_0[1]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_d_p_0[2]" AA22,AA23;
+//IO_PORT "tmds_d_p_0[2]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_clk_p_0" Y22,Y23;
+//IO_PORT "tmds_clk_p_0" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_d_p_1[0]" D19,C19;
+//IO_PORT "tmds_d_p_1[0]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_d_p_1[1]" M15,L15;
+//IO_PORT "tmds_d_p_1[1]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_d_p_1[2]" J25,J26;
+//IO_PORT "tmds_d_p_1[2]" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+//IO_LOC "tmds_clk_p_1" K20,J20;
+//IO_PORT "tmds_clk_p_1" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=6 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// LCD (RGB connector) - board file `//LCD`; 22 pins, group-B
+// on-board connector (not a free header).
+//IO_LOC "lcd_clk" H21;
+//IO_PORT "lcd_clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_hs" H22;
+//IO_PORT "lcd_hs" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_vs" A23;
+//IO_PORT "lcd_vs" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_en" A24;
+//IO_PORT "lcd_en" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[5]" J16;
+//IO_PORT "lcd_g[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[4]" K15;
+//IO_PORT "lcd_g[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[3]" F22;
+//IO_PORT "lcd_g[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[2]" G22;
+//IO_PORT "lcd_g[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[1]" G21;
+//IO_PORT "lcd_g[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_g[0]" G20;
+//IO_PORT "lcd_g[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[5]" F20;
+//IO_PORT "lcd_b[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[4]" G19;
+//IO_PORT "lcd_b[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[3]" F19;
+//IO_PORT "lcd_b[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[2]" F18;
+//IO_PORT "lcd_b[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[1]" M17;
+//IO_PORT "lcd_b[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_b[0]" M16;
+//IO_PORT "lcd_b[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[5]" H19;
+//IO_PORT "lcd_r[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[4]" J19;
+//IO_PORT "lcd_r[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[3]" G25;
+//IO_PORT "lcd_r[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[2]" H18;
+//IO_PORT "lcd_r[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[1]" J18;
+//IO_PORT "lcd_r[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "lcd_r[0]" K17;
+//IO_PORT "lcd_r[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// CMOS/camera data + control - board file `//CMOS`;
+// cmos_scl / cmos_sda / I2C_SEL[2:0] are listed in the I2C section above.
+// The cmos_db pins coincide with the commented pmod_camera alternates in
+// dvp_rgb; the camera connector is on-board (group-B).
+//IO_LOC "cmos_vsync" G17;
+//IO_PORT "cmos_vsync" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_href" E16;
+//IO_PORT "cmos_href" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_pclk" D20;
+//IO_PORT "cmos_pclk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_xclk" C17;
+//IO_PORT "cmos_xclk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_rst_n" F17;
+//IO_PORT "cmos_rst_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_pwdn" D16;
+//IO_PORT "cmos_pwdn" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[0]" D21;
+//IO_PORT "cmos_db[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[1]" A22;
+//IO_PORT "cmos_db[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[2]" B22;
+//IO_PORT "cmos_db[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[3]" E21;
+//IO_PORT "cmos_db[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[4]" E20;
+//IO_PORT "cmos_db[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[5]" D18;
+//IO_PORT "cmos_db[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[6]" C18;
+//IO_PORT "cmos_db[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "cmos_db[7]" B17;
+//IO_PORT "cmos_db[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// SFP - TX-disable control - board file `//SFP`; group-B
+// on-board SFP cage.
+//IO_LOC "sfp_tx_disable_ln1" M20;
+//IO_PORT "sfp_tx_disable_ln1" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "sfp_tx_disable_ln0" R18;
+//IO_PORT "sfp_tx_disable_ln0" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// Audio - codec HP pins - board file `//Audio SD`. The board
+// file's sd_mosi/sd_cs/sd_clk/sd_miso entries are the same pads as the
+// active SD_CLK/SD_CMD/SD_DAT0/SD_DAT3 above and are not repeated; HP_*
+// are free.
+//IO_LOC "HP_DIN" G24;
+//IO_PORT "HP_DIN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "HP_WS" F24;
+//IO_PORT "HP_WS" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+//IO_LOC "HP_BCK" E22;
+//IO_PORT "HP_BCK" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// PCIe / M.2 - RSTN: `M2_RSTN` = L23. Not present in the board-wide pin file
+// or any other constraint source; IO attributes LVCMOS33 / 3.3 V / DRIVE=8.
+//IO_LOC "M2_RSTN" L23;
+//IO_PORT "M2_RSTN" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// ---------------------------------------------------------------------------
+// DDR - board file `// DDR Pin`: all 67 entries / 72 pins are
+// already active above under the AE350 DDR3_* names (the board ddr_* names
+// are aliases, e.g. ddr_addr[0] N1 = DDR3_ADDR[0] N1). No commented copies
+// are listed to avoid same-pin conflicts.
+
+// ---------------------------------------------------------------------------
+// RGMII - the board file's `//RGMII` section is empty (no entries). The
+// carrier fabric's 16 RTL8211F pads are inserted at build time and are
+// intentionally neither active nor commented here: a commented pad line
+// would collide with the build-time pad insertion.
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_ctrl/ctrl_cs_r_0_s0" R52C142[2][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_ctrl/ctrl_cs_r_1_s0" R52C142[0][A];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_ctrl/ctrl_cs_r_3_s0" R52C142[3][A];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_ctrl/ctrl_cs_r_2_s0" R52C142[1][A];
+SET_PARAM "u_gw_ahb_ddr3_top/u_gw_ahb_ddr3/u_DDR3_Memory_Interface_Top/gw3_top/u_ddr_phy_top/u_dll"  CLKIN_SEL=CLKIN5;
+INS_LOC "u_gw_ahb_ddr3_top/u_gw_ahb_ddr3/u_DDR3_Memory_Interface_Top/gw3_top/u_ddr_phy_top/u_dll" DDRDLLM_BL;
+INS_LOC "u_gw_ahb_ddr3_top/u_gw_ahb_ddr3/u_DDR3_Memory_Interface_Top/gw3_top/u_ddr_phy_top/fclkdiv" LEFTSIDE[4];
+INS_LOC "u_Gowin_PLL_DDR3/u_pll/PLL_inst" PLL_L[0];
+
+// Critical for AE350 hard-macro internal reset release and boot-ROM fetch.
+INS_LOC "u_Gowin_PLL_AE350/u_pll/PLL_inst" PLL_R[0];
+
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_1_s0" R53C132[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_2_s0" R53C133[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_3_s0" R53C134[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_4_s0" R54C131[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_5_s0" R54C132[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_6_s0" R54C133[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_7_s0" R54C134[3][B];
+//INS_LOC "u_RiscV_AE350_SOC_Top/u_RiscV_AE350_SOC/u_riscv_ae350_flash_top/u_gwspiflash/u_spi_fifo/u_spi_rxfifo/gray_rd_ptr_0_s0" R53C131[3][B];
+
+// ---------------------------------------------------------------------------
+// SPI Flash B: second on-board SPI NOR on the shared atcspi200 master
+// through the fabric target MUX (src/spi_mux.v, cs1). Distinct FLASH_B_SPI_*
+// names: the commented FLASH_SPI_* group above is the boot Flash A alias and
+// must not be uncommented (duplicate top-level names / pin conflict). Pin map
+// follows that commented group. Bank VCCIO 3.3 V; CS/HOLD#/WP# pull up,
+// CLK/MOSI pull down (SPI mode 0 idle), MISO pulls up. H16 (WS2812) is
+// unchanged above.
+// ---------------------------------------------------------------------------
+IO_LOC "FLASH_B_SPI_CSN" L25;
+IO_PORT "FLASH_B_SPI_CSN" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_B_SPI_MISO" T22;
+IO_PORT "FLASH_B_SPI_MISO" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "FLASH_B_SPI_MOSI" R21;
+IO_PORT "FLASH_B_SPI_MOSI" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_B_SPI_CLK" P20;
+IO_PORT "FLASH_B_SPI_CLK" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_B_SPI_HOLDN" R20;
+IO_PORT "FLASH_B_SPI_HOLDN" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "FLASH_B_SPI_WPN" R22;
+IO_PORT "FLASH_B_SPI_WPN" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+
+// The AE350 SMU RTC input and the PL PCA9548 I2C target share one 10 MHz
+// PERIPH_CLK from PLL CLKOUT4. Keep that merged clock on ordinary local
+// routing (SUG935 A.8); CLKOUT5 is disabled.
+CLOCK_LOC "PERIPH_CLK" LOCAL_CLOCK;
+
+// Ethernet RTL8211F (RGMII) pads - LiteEth on AE350 Extended AHB window 0
+// (16 RGMII pads, all LVCMOS33).
+IO_LOC "ETH_PHY_CLK" E18;
+IO_PORT "ETH_PHY_CLK" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_PHY_RST_N" E17;
+IO_PORT "ETH_PHY_RST_N" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TXC" H24;
+IO_PORT "ETH_RGMII_TXC" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TX_CTL" J24;
+IO_PORT "ETH_RGMII_TX_CTL" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TXD[0]" K21;
+IO_PORT "ETH_RGMII_TXD[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TXD[1]" J21;
+IO_PORT "ETH_RGMII_TXD[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TXD[2]" L19;
+IO_PORT "ETH_RGMII_TXD[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_TXD[3]" K18;
+IO_PORT "ETH_RGMII_TXD[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RXC" C23;
+IO_PORT "ETH_RGMII_RXC" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RX_CTL" C22;
+IO_PORT "ETH_RGMII_RX_CTL" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RXD[0]" B26;
+IO_PORT "ETH_RGMII_RXD[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RXD[1]" C26;
+IO_PORT "ETH_RGMII_RXD[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RXD[2]" D26;
+IO_PORT "ETH_RGMII_RXD[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_RGMII_RXD[3]" E26;
+IO_PORT "ETH_RGMII_RXD[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "ETH_MDC" K23;
+IO_PORT "ETH_MDC" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ETH_MDIO" K22;
+IO_PORT "ETH_MDIO" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// RGMII RXC global clock. ETH_RGMII_RXC is on C23 = IOB49[B], not a
+// GCLK-capable pin; without this constraint PnR routes the ~300-load 125 MHz
+// clock on generic interconnect (PR1014) and the eth_rgmii_rxc domain fails
+// hold/setup/min-pulse-width from routing skew. SUG1541-1.0 §2.8 /
+// SUG1018-1.7 §2.7.
+CLOCK_LOC "ETH_RGMII_RXC_d" BUFG = CLK;
+
+// DDR data-memory AHB clock global clock. The 977-load AE350 data-memory AHB
+// clock (PLL_AE350/CLKOUT0 -> DDR_HCLK) must use the PRIMARY global-clock
+// class rather than generic routing. SUG1541-1.0 §2.8 (BUFG = tool-selected
+// global line), SUG113-1.3 §3.3.1 (high-fanout clocks belong global). The .04
+// synthesizer folds the protected SoC's assign DDR_HCLK = DDR_CLK alias and
+// keeps the top-level driver name DDR_CLK for the same physical net.
+CLOCK_LOC "DDR_CLK" BUFG = CLK;
+
+// Keep the whole APB fabric slice module together, near the SoC macro APB pins.
+GROUP l1_slice = {"u_apb_fabric_slice/*"};
+GRP_LOC l1_slice R[1:10]C[140:170];

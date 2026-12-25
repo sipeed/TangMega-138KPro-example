@@ -16,18 +16,14 @@ If you have any suggestions for these routines or find any bugs, please submit a
 
 ***
 
-### ae350_customized_demo
+### ae350
 
-Demo for FPGA Integrated SOC AE350
+RISC-V AE350 Linux hardware demo for the Tang Mega 138K Pro board: AE350 SoC, 1 GiB DDR3, 4-bit SD card with hard DMA, RGMII Ethernet, I2C fan controller and WS2812 support. RTL project is in [`ae350/ae350_linux_demo`](ae350/ae350_linux_demo/) and documentation is in [`ae350/readme.md`](ae350/readme.md).
 
-Status: Unreviewed
+Software (Linux kernel, bootloader, OpenSBI, rootfs and SD-card image): [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
 
 TODOs:
-
-- [x] Transplant GOWIN official ref_design
-- [x] Check and upload the new demo.
-- [ ] Add a demo for PS. (in progress)
-- [ ] Transplant RTOS for ae350.
+- [ ] Add a prebuilt bitstream to the `ae350_linux_demo` package.
 
 <br>
 

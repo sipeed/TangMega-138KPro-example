@@ -15,6 +15,13 @@ m.2/*/impl/pnr/
 m.2/*/impl/temp/
 m.2/*/*.gprj.user
 
+# GOWIN IDE generated ae350 outputs #
+#####################################
+ae350/*/impl/gwsynthesis/
+ae350/*/impl/pnr/
+ae350/*/impl/temp/
+ae350/*/*.gprj.user
+
 
 # Logs and databases #
 ######################

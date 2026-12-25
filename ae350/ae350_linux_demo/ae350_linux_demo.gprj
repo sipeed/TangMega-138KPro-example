@@ -1,0 +1,62 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138B" pn="GW5AST-LV138FPG676AC1/I0">gw5ast138b-007</Device>
+    <FileList>
+        <File path="src/ae350_linux_demo.v" type="file.verilog" enable="1"/>
+        <File path="src/apb_fabric_slice.v" type="file.verilog" enable="1"/>
+        <File path="src/pl_debug_uart.v" type="file.verilog" enable="1"/>
+        <File path="src/ahb_trace_monitor.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_litesdcard_glue.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_dmac_top.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_dmac_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_dma_ctrl.v" type="file.verilog" enable="1"/>
+        <File path="src/ext_ahb_sd_liteeth_mux.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_litesdcard_glue_dual.v" type="file.verilog" enable="1"/>
+        <File path="src/eth_liteeth_glue.v" type="file.verilog" enable="1"/>
+        <File path="src/apb_to_wb_bridge.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_eth125.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_eth125_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/wb_ahb_master.v" type="file.verilog" enable="1"/>
+        <File path="src/ahb_mux2.v" type="file.verilog" enable="1"/>
+        <File path="src/wb_cdc_bridge.v" type="file.verilog" enable="1"/>
+        <File path="src/sd_dma_ddr_cdc_path.v" type="file.verilog" enable="1"/>
+        <File path="src/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/ddr3_memory/ddr3_memory_interface/ddr3_memory_interface.v" type="file.verilog" enable="1"/>
+        <File path="src/ddr3_memory/gw_ahb_ddr3.v" type="file.verilog" enable="1"/>
+        <File path="src/ddr3_memory/b4_fault_injection.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ae350/gowin_pll_ae350.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ae350/gowin_pll_ae350_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ddr3/gowin_pll_ddr3.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll_ddr3/gowin_pll_ddr3_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/key_debounce.v" type="file.verilog" enable="1"/>
+        <File path="src/riscv_ae350_soc/riscv_ae350_soc.v" type="file.verilog" enable="1"/>
+        <File path="src/ae350_linux_demo.cst" type="file.cst" enable="1"/>
+        <File path="src/ae350_linux_demo.sdc" type="file.sdc" enable="1"/>
+        <File path="src/spi_mux.v" type="file.verilog" enable="1"/>
+        <File path="src/rxv_sdio_engine.v" type="file.verilog" enable="1"/>
+        <File path="src/rxv_apb_window.v" type="file.verilog" enable="1"/>
+        <File path="src/apb_async_bridge.v" type="file.verilog" enable="1"/>
+        <File path="src/apb_rxv_glue.v" type="file.verilog" enable="1"/>
+        <File path="src/apb_to_axil_hold.v" type="file.verilog" enable="1"/>
+        <File path="src/rxv_sdio_top.v" type="file.verilog" enable="1"/>
+        <File path="src/rxv_sdio_pads.v" type="file.verilog" enable="1"/>
+        <File path="src/axil_null_slave.v" type="file.verilog" enable="1"/>
+        <File path="src/SDHCI.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDHCIRegs.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDCmdEngine.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDDataEngine.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDDataFifo.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDClockGen.sv" type="file.verilog" enable="1"/>
+        <File path="src/SDHCIDMA.sv" type="file.verilog" enable="1"/>
+        <File path="src/BitSync.sv" type="file.verilog" enable="1"/>
+        <File path="src/RXVDFF.sv" type="file.verilog" enable="1"/>
+        <File path="src/RXVADFF.sv" type="file.verilog" enable="1"/>
+        <File path="src/apb_spi_master.v" type="file.verilog" enable="1"/>
+        <File path="src/spi_pad_owner.v" type="file.verilog" enable="1"/>
+        <File path="src/pl_i2c_top_tap.v" type="file.verilog" enable="1"/>
+        <File path="src/i2c_target_pca9548.v" type="file.verilog" enable="1"/>
+    </FileList>
+</Project>
