@@ -107,7 +107,10 @@ The service bitstream and the AE350 demos form a tooling pair:
 2. Use the reference host utility
    `usb2_soft/usb_sd_flash_bridge/host/soft_usb_bridge.py` to update the SD
    card over EP1 (for example the software image from
-   `Tang-Mega-138K-Linux`), inspect or update Flash B over EP2, or inspect
+   [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux);
+   temporary backup while primary-repo push access is unavailable:
+   [kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux),
+   a temporary address), inspect or update Flash B over EP2, or inspect
    Flash A over EP15.
 3. Switch back to the flash-resident AE350 image with PL JTAG op-1
    Reprogram (and reset/power-cycle the board if needed). Alternatively, load

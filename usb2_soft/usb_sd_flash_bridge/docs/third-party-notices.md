@@ -1,4 +1,11 @@
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)    [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC_BY--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+
 # Third-party notices
+
+This component notice complements the repository-level
+[`LICENSING.md`](../../../LICENSING.md),
+[`THIRD-PARTY-NOTICES.md`](../../../THIRD-PARTY-NOTICES.md) and
+[`LICENSES/`](../../../LICENSES/README.md).
 
 ## LiteSDCard
 

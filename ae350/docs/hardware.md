@@ -111,4 +111,13 @@ the AE350 Linux FPGA design.
 Linux kernel, U-Boot, OpenSBI, root filesystem and SD-card images are
 maintained separately in:
 
-- [https://github.com/sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Primary: [https://github.com/sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Temporary backup (while primary-repo push permission is unavailable):
+  [https://github.com/kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux)
+  — the backup address is temporary and will be retired once the primary
+  repository can be updated.
+
+See the repository-level [`LICENSING.md`](../../LICENSING.md),
+[`THIRD-PARTY-NOTICES.md`](../../THIRD-PARTY-NOTICES.md) and
+[`SOURCE-OFFER.md`](../../SOURCE-OFFER.md) for license and prebuilt-artifact
+provenance information.

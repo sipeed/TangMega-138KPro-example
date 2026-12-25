@@ -3,6 +3,14 @@
 This quick start shows how to build or program the AE350 Linux hardware demo
 on the Sipeed Tang MEGA 138K Pro board and bring up the CPU serial console.
 
+> **Temporary software backup:** the primary software repository is
+> [sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
+> While push permission to the primary repository is unavailable, a
+> temporary backup is hosted at
+> [kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux).
+> The backup address is temporary and will be retired once the primary
+> repository can be updated.
+
 ## Hardware and terminal
 
 - Sipeed Tang MEGA 138K Pro board (GW5AST-138, device version B).
@@ -64,7 +72,10 @@ The FPGA package contains the hardware design only. Use the software
 repository for the bootloader, Linux kernel, device tree, root filesystem
 and SD-card image:
 
-- [https://github.com/sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Primary: [https://github.com/sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Temporary backup (while primary-repo push permission is unavailable):
+  [https://github.com/kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux)
+  — the backup address is temporary.
 
 The validated software setup uses a GPT SD card with a FAT32 boot partition
 (partition 1) and an ext4 root partition (partition 2). Follow the

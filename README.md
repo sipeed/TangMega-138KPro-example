@@ -22,6 +22,14 @@ RISC-V AE350 Linux hardware demo for the Tang Mega 138K Pro board: AE350 SoC, 1 
 
 Software (Linux kernel, bootloader, OpenSBI, rootfs and SD-card image): [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
 
+> **Software repository note:** the primary repository is
+> [sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
+> While push permission to the primary repository is unavailable, a
+> **temporary backup** is hosted at
+> [kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux).
+> The backup address is temporary and will be retired once the primary
+> repository can be updated.
+
 <br>
 
 ***
@@ -164,6 +172,30 @@ TODOs:
 ### ws2812
 
 A demo to drive onboard ws2812, without reset key.
+
+<br>
+
+***
+
+## License and third-party notices
+
+Original hardware/RTL sources, scripts, project configuration and tools
+authored for this repository are provided under **Apache-2.0** (see
+[`LICENSE`](LICENSE)). Original documentation (`README.md` and the original
+Markdown guides) is provided under **CC-BY-SA-4.0**, matching the software
+companion repository convention.
+
+GOWIN vendor-generated/protected IP files, generated netlists and GOWIN
+manuals retain GOWIN's own terms; third-party components (for example RXV,
+LiteEth, LiteSDCard, SVO, OpenCores I2C, verilog-uart and the GPL-2.0 PCIe
+host driver) retain their respective licenses. See:
+
+- [`LICENSING.md`](LICENSING.md) — license scope map and GPL boundary
+- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — component/vendor
+  notices and compliance notes
+- [`SOURCE-OFFER.md`](SOURCE-OFFER.md) — source/rebuild map for prebuilt
+  bitstreams and demo binaries
+- [`LICENSES/`](LICENSES/README.md) — full license texts
 
 <br>
 

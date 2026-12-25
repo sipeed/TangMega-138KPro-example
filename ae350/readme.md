@@ -13,6 +13,12 @@ Software (Linux kernel, U-Boot, OpenSBI, root filesystem and SD-card image)
 is maintained in the companion repository:
 [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
 
+> **Temporary software backup:** while push permission to the primary
+> software repository is unavailable, a temporary backup is hosted at
+> [kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux).
+> This backup address is temporary and will be retired once the primary
+> repository can be updated.
+
 ## Main features
 
 - AE350 RISC-V SoC (A25 hard core) with an 800 MHz CPU core clock and
@@ -147,7 +153,10 @@ This design is currently a **demo**, not a complete production platform.
 Linux kernel, bootloader, OpenSBI, root filesystem and SD-card images for
 this hardware design live in:
 
-- [sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Primary: [sipeed/Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux)
+- Temporary backup (until primary-repo push access is available):
+  [kyonmiriam/Tang-Mega-138K-Linux](https://github.com/kyonmiriam/Tang-Mega-138K-Linux)
+  — this backup address is temporary.
 
 ## Development
 
@@ -161,6 +170,9 @@ For more details, see:
 - [docs/quickstart.md](docs/quickstart.md)
 - [docs/hardware.md](docs/hardware.md)
 - [docs/flash-multiboot.md](docs/flash-multiboot.md)
+- [NOTICE.md](NOTICE.md) and the repository-level
+  [`LICENSING.md`](../LICENSING.md), [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md),
+  [`SOURCE-OFFER.md`](../SOURCE-OFFER.md) and [`LICENSES/`](../LICENSES/README.md)
 
 ## Acknowledgements
 
