@@ -35,6 +35,99 @@ the AE350 Linux FPGA design.
 | Configuration JTAG | Onboard USB-C port marked JTAG\|UART (FPGA configuration JTAG; its UART channel is the PL diagnostic UART on P15) |
 | AE350 JTAG/nSRST | 2x20 header pins: TDI P23, TRST P21, TMS W21, TCK Y21, TDO V16, NSRST U17 (3.3 V) |
 
+## AE350 hard-core peripheral map
+
+This demo exercises almost all of the Gowin AE350 hard-core peripherals:
+both UARTs, 32-bit GPIO, PIT/PWM, RTC, WDT, I2C, SPI, DMAC, PLIC, SMU, the
+Flash XIP controller and the extended AHB/APB ports. The SoC configuration
+keeps the hard DDR3 controller disabled (`ENABLE_DDR3=false`) because this
+design uses the custom PL AHB-to-DDR3 bridge, and enables only PIT/PWM
+channels 1 and 2 (`PWM_CHANNEL_0/3=false`). The default Linux DTS also
+leaves the WDT and RTC nodes disabled pending clock/SMU-reset preconditions
+(see notes below). The ATFSDC010 SD host is not part of this Gowin AE350
+hard-core variant; the SD card uses the PL LiteSDCard glue with ATCDMAC300
+hard DMA (and an optional RXV SDHCI on PMOD0, disabled by default).
+
+| Hard-core block | Address / IRQ | Connected to / role in this demo |
+|---|---|---|
+| A25 CPU core + L1 caches + Sv32 MMU | 800 MHz `CORE_CLK`; reset fetch at XIP `0x80000000` | Runs from Flash A XIP and uses the 1 GiB DDR3 memory through the AHB-to-DDR3 bridge; interrupts via PLIC, timer via CLINT/PLMT |
+| UART1 | `0xF0200000`; PLIC source 8 | 2x20 header UART1: TX `U22` (`pin_header[36]`), RX `V22` (`pin_header[37]`), 3.3 V; non-console demo UART. CTS/DSR/DCD/RI inputs are tied high; modem outputs unused |
+| UART2 (Linux console; DTS `serial0` / `uart0`) | `0xF0300000`; PLIC source 9 | 2x20 header CPU console: TX `R23` (`pin_header[11]`), RX `T25` (`pin_header[13]`), 115200 8N1, no flow control; RTS/CTS/DTR/DSR/DCD/RI unused |
+| GPIO (`atcgpio100`, 32 lines) | `0xF0700000`; PLIC source 7 | 32 single-pad IOBUFs: LEDs, keys, PMOD1, PMOD2, I2S PA enable, EEPROM write-protect and SD card detect; GPIO10-12 pads are PL-driven I2C mux selects (see [GPIO map](#gpio-map)) |
+| PIT/PWM (`atcpit100`, 4 channels; CH1/CH2 enabled in IPC) | `0xF0400000`; PLIC source 3 | `PWM_CHANNEL_0/3=false` in the SoC IPC. Linux exposes a 3-channel `pwmchip` (`hwpwm 0/1/2` = SoC CH0/CH1/CH2). CH0 output not enabled in the SoC config; CH1 drives `CH1_PWM` (`F25`, board `LCD_BL` backlight, Linux `pwm-backlight`); CH2 SoC output is unconnected. The fan PWM on `CH2_PWM` (`T17`) is generated separately by the PL ADT7475 block |
+| WDT (`atcwdt200`) | `0xF0500000` | Internal hard watchdog (NMI); no external pin or board device. Enabled in the SoC IP, but Linux DTS node is disabled by default: enabling needs a measured `clock-frequency` for the WDT input clock and the SMU reset-vector path for software reset |
+| RTC (`atcrtc100`) | `0xF0600000`; PLIC sources 1/2 | Internal RTC/wakeup block; no external RTC device or battery connection. The fabric feeds `RTC_CLK` = 10 MHz `PERIPH_CLK` while the IP expects 32.768 kHz, so the Linux DTS node stays disabled pending a new clock source/bitstream |
+| I2C (`atciic100`) | `0xF0A00000`; PLIC source 6 | Board CMOS/camera I2C pair `K25` (`I2C_SCL`) / `K26` (`I2C_SDA`), shared with the PL I2C target/fan block through `pl_i2c_top_tap`. The PL virtual target presents PCA9548 muxes `0x70`/`0x71` and an ADT7475-compatible fan/thermal target at `0x2e`. The `I2C_SEL[2:0]` pads (GPIO10-12) are owned/driven by the PL virtual `0x70` mux target, not by SoC GPIO (see [GPIO map](#gpio-map)). Default Linux DTS enables the virtual ADT7475; the external EEPROM/TMP75 nodes are disabled |
+| SPI (`atcspi200`) | `0xF0F00000`; PLIC source **5** per vendor SDK (`IRQ_SPI_SOURCE`) | Shared PL SPI master through `spi_mux`: CS0 drives `SPI_MOSI` (`H16`) to the WS2812B data input (MOSI only; SCLK/CS/MISO not exported); CS1 drives Flash B (16 MiB W25Q128JV-class) on `L25` CSN / `P20` SCLK / `R21` MOSI / `T22` MISO / `R20` HOLDN / `R22` WPN. Target select at `0xF8000500` (0 = WS2812, 1 = Flash B). The current software DTS still carries a known stale `spi0 interrupts = <4 4>` conflict (source 4 is `IRQ_GP0_SOURCE`/LiteEth `EXT_INT[0]`); the driver is polled today, but reconcile the DTS before enabling SPI interrupts |
+| DMAC (`ATCDMAC300`) | `0xF0C00000`; PLIC source 10 | Enabled in `ae350-sd-dmac.dts`; SD card hard-DMA path with TX/RX handshake to the PL SD hard-DMA FIFO (`0xE8007000` TX / `0xE8007004` RX on the extended AHB window; DTS `dmas = <&dmac0 11>, <&dmac0 12>`). No other DMA client is connected |
+| SPI Flash XIP controller | AE350 boot-flash/XIP interface; XIP window `0x80000000..0x8FFFFFFF` | Flash A 16 MiB configuration/XIP flash on MSPI pins: `FLASH_SPI_CSN` `P18`, `CLK` `H13`, `MOSI` `R14`, `MISO` `R15`, `HOLDN` `N14`, `WPN` `P14`. Linux exposes read-only XIP MTD slots; MultiBoot layout is separate |
+| PLIC | `0xE4000000`; 71 sources | CPU interrupt controller for hard-core peripheral IRQs and PL external interrupts wired through `EXT_INT`: bit 0 = `eth_irq`, bit 8 = `sd_litesdcard_irq`, bit 9 = `rxv_irq` (remaining bits tied low) |
+| CLINT / PLMT | Machine timer `0xE6000000` | Machine timer provides the OS scheduler tick; the PLIC software-interrupt block at `0xE6400000` (`plicsw`) is commented out in the DTS. The software DTS uses `timebase-frequency = <100000000>`, with a TODO noting the PLMT input clock (100 MHz AHB/APB vs 10 MHz `RTC_CLK`) is not yet measured |
+| SMU | `0xF0100000` (OpenSBI AE350 SMU base) | Hard reset/power/wakeup management; `ENABLE_SMU=true` in the SoC IPC. `POR_RSTN`/`HW_RSTN` come from the board reset and DDR-init debounce; `RTC_CLK` comes from the 10 MHz `PERIPH_CLK`; OpenSBI uses the SMU SRST/poweroff hooks. No separate external device. (An older comment in the software DTS says SMU is disabled; that comment is stale — the fabric IPC enables it and OpenSBI accesses it) |
+| Extended AHB window | `0xE8000000..0xEFFFFFFF` | PL AHB mux shared by the SD hard-DMA FIFO (`+0x7000`) and LiteEth (`MAC +0x000`, `MDIO +0x800`, buffer `+0x1000`) |
+| Extended APB slave | `0xF8000000..0xFBFFFFFF` | PL APB fabric: RXV SDHCI at `0xF8002000..0xF8002FFF` (disabled in the default Linux flow); APB-to-Wishbone bridge for the LiteSDCard glue CSRs (`0xF8000000`/`100`/`200`/`300`/`400`); local PL registers at `0xF8000500` (SPI select), `0xF8000504` (DDR line control) and instrumentation mailboxes |
+| AE350 JTAG debug TAP | 2x20 header: `TCK` `Y21`, `TMS` `W21`, `TRST` `P21`, `TDI` `P23`, `TDO` `V16`, `NSRST` `U17` | CPU debug TAP and reset input; the onboard USB-C **JTAG\|UART** port is FPGA configuration JTAG plus PL diagnostic UART on `P15`, not the CPU JTAG or Linux console |
+
+Note: the software DTS contains a disabled `mmc@f0e00000` / `atfsdc010`
+node (PLIC source claimed as 18, which collides with the LiteSDCard IRQ).
+That node is a placeholder for a different vendor-variant bitstream and is
+**not** part of this Gowin AE350 hard-core peripheral set; it is not used
+here. The SD card uses PL LiteSDCard + ATCDMAC300 (and optional RXV on
+PMOD0).
+
+## GPIO map
+
+The AE350 `atcgpio100` block exposes 32 GPIO lines (`gpio-line-names` in the
+software DTS). Board allocation:
+
+| GPIO | Signal / DTS name | Board pad | Connection / notes |
+|---:|---|---|---|
+| 0 | `LED0` | `M25` | User LED 0, active-low |
+| 1 | `LED1` | `N21` | User LED 1, active-low |
+| 2 | `LED2` | `N23` | User LED 2, active-low |
+| 3 | `LED3` | `R26` | User LED 3, active-low |
+| 4 | `LED4` | `J14` | User LED 4, active-low |
+| 5 | `LED5` | `L20` | User LED 5, active-low |
+| 6 | `KEY0` | `K16` | Board key 0 input, active-low (`gpio-keys`) |
+| 7 | `KEY1` | `F15` | Board key 1 input, active-low |
+| 8 | `KEY2` | `G15` | Board key 2 input, active-low |
+| 9 | `KEY3` | `G16` | Board key 3 input, active-low; formerly the `RSTN` pad. The separate `USR_RST` (`U4`) is the board reset button |
+| 10 | `I2C_SEL0` | `N19` | Board I2C mux select bit 0. PL-owned pad: `pl_i2c_top_tap` unconditionally drives GPIO10-12 from the virtual PCA9548 `0x70` target (`pl_sel`, parked at channel 6 after reset); SoC GPIO10 output/OE is ignored. Linux changes the board mux via the virtual `0x70` mux, not via GPIO writes |
+| 11 | `I2C_SEL1` | `P19` | Board I2C mux select bit 1; PL-owned/unconditionally driven (same as GPIO10); not free SoC GPIO |
+| 12 | `I2C_SEL2` | `P26` | Board I2C mux select bit 2; PL-owned/unconditionally driven (same as GPIO10); not free SoC GPIO |
+| 13 | `PMOD1_0` | `H15` | PMOD1 pin 0, free 3.3 V GPIO |
+| 14 | `PMOD1_1` | `H14` | PMOD1 pin 1, free 3.3 V GPIO |
+| 15 | `PMOD1_2` | `L18` | PMOD1 pin 2, free 3.3 V GPIO |
+| 16 | `PMOD1_3` | `L17` | PMOD1 pin 3, free 3.3 V GPIO |
+| 17 | `PMOD1_4` | `D25` | PMOD1 pin 4, free 3.3 V GPIO |
+| 18 | `PMOD1_5` | `E25` | PMOD1 pin 5, free 3.3 V GPIO |
+| 19 | `PMOD1_6` | `B24` | PMOD1 pin 6, free 3.3 V GPIO |
+| 20 | `PMOD1_7` | `C24` | PMOD1 pin 7, free 3.3 V GPIO |
+| 21 | `PMOD2_0` | `A18` | PMOD2 pin 0, free 3.3 V GPIO |
+| 22 | `PMOD2_1` | `A17` | PMOD2 pin 1, free 3.3 V GPIO |
+| 23 | `PMOD2_2` | `A19` | PMOD2 pin 2, free 3.3 V GPIO |
+| 24 | `PMOD2_3` | `B19` | PMOD2 pin 3, free 3.3 V GPIO |
+| 25 | `PMOD2_4` | `A20` | PMOD2 pin 4, free 3.3 V GPIO |
+| 26 | `PMOD2_5` | `B20` | PMOD2 pin 5, free 3.3 V GPIO |
+| 27 | `PMOD2_6` | `B21` | PMOD2 pin 6, free 3.3 V GPIO |
+| 28 | `PMOD2_7` | `T18` | PMOD2 pin 7 pad, shared with `FAN.TAC` tachometer input. The PL ADT7475 fan controller taps this pad input; not a free GPIO when fan tach is used. Tach is open-collector; the board pull-up/input level on `T18` is unverified (CST `PULL_MODE=NONE`) and remains a residual hardware risk |
+| 29 | `I2S_PA_EN` | `H17` | Board I2S amplifier enable; default output-low/disabled (CST pull-down plus DTS GPIO hog). Active polarity is not verified from board schematics |
+| 30 | `EEPROM_WP` | `V14` | Board EEPROM write-protect; no board pull-up, CST `PULL_MODE=UP` keeps it write-protected by default; DTS `eeprom@50` is disabled |
+| 31 | `SD_CD_N` | `J15` | SD card detect (active-low, board pull-up); LiteSDCard `cd-gpios` and PL observer tap. GPIO31 is outside the driver's 16-line debounce mask, so it has no hardware debounce |
+
+Notes:
+
+- `LED[5:0]`, `KEY[3:0]`, `PMOD1`, `PMOD2`, `I2C_SCL/SDA`, `I2C_SEL`,
+  `I2S_PA_EN`, `EEPROM_WP` and `SD_CD_N` all use 3.3 V LVCMOS I/O.
+- The board status LEDs `ready_led` (`V11`) and `done_led` (`W10`) are
+  dedicated PL-driven pads, not AE350 GPIO lines.
+- **PMOD0 is not part of the AE350 GPIO map.** Its 8 pads are the optional
+  RXV SDHCI SD bus (3.3 V): `pmod_0[1]` `R17` = SD_CLK, `pmod_0[5]` `N26`
+  = CMD, `pmod_0[7]`/`[4]`/`[6]`/`[3]` = DAT3/DAT2/DAT1/DAT0 on
+  `N18`/`N17`/`M26`/`R16`, `pmod_0[2]` `L24` = CD, `pmod_0[0]` `T24` =
+  spare/WP. The adapter pinout is source-level unverified and RXV is
+  disabled in the default Linux boot flow.
+
 ## Address windows and local registers
 
 - The AE350 data-memory AHB master connects directly to the customized DDR3

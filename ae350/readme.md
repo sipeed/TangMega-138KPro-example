@@ -122,7 +122,11 @@ How to use:
 ## Hardware notes
 
 The board-level clocking, peripheral assignment, reset behavior and LED
-indications are summarized in [docs/hardware.md](docs/hardware.md).
+indications are summarized in [docs/hardware.md](docs/hardware.md). The
+design uses almost all AE350 hard-core peripherals (UART1/2, GPIO,
+PIT/PWM, RTC, WDT, I2C, SPI, DMAC, PLIC, SMU, Flash XIP and the extended
+AHB/APB ports); see the hard-core peripheral map and GPIO map in
+[docs/hardware.md](docs/hardware.md#ae350-hard-core-peripheral-map).
 
 - `ready_led` follows the flash-chip-select activity latch.
 - `done_led` is off during reset, on while the DDR3 controller is not yet
@@ -137,6 +141,10 @@ indications are summarized in [docs/hardware.md](docs/hardware.md).
 
 This design is currently a **demo**, not a complete production platform.
 
+- A port to **Tang Mega 138K** (`GW5AST-LV484PGAC1/I0`; verify the exact
+  PG484A part/device marking) is planned as future porting work. The
+  current validated target remains Tang MEGA 138K Pro; no non-Pro project,
+  constraints, IP, DTB or bitstream is included yet.
 - Future work may add DMA for peripherals such as Ethernet and WiFi, a SATA
   HBA, a USB host controller, HDMI output, and other peripherals.
 - The memory bandwidth of the GOWIN official reference example was very
