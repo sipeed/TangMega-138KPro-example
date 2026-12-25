@@ -5,9 +5,9 @@ UART-FIS mode on the Tang Mega 138K Pro board.
 
 ## Hardware and terminal
 
-- Install an M.2 B-key SATA SSD in the board's M.2 slot for the default
-  direct-attached setup. Port Multiplier tests require an external
-  PMP/backplane with suitable power.
+- Install an M.2 B-key SATA SSD directly in the board's M.2 slot, or connect
+  a SATA SSD/HDD via an M.2-to-SATA adapter board and SATA cable. Port
+  Multiplier tests require an external PMP/backplane with suitable power.
 - Connect the board to a PC with USB-C. Use the debug UART port on the side
   marked **JTAG|UART**.
 - Use the board debug UART at **115200 8N1**, no flow control, raw mode:
@@ -64,6 +64,75 @@ FIS (CRC/length/error marker) is printed as:
 ```text
 EEEEEEEE
 ```
+
+## Example use cases
+
+Enter UART-FIS mode with `F`, then send each FIS line followed by CR/LF.
+These examples were exercised with the attached scratch SSD. Replace it with
+your own test device; non-read FIS commands can overwrite data.
+
+### Confirm SATA identity (IDENTIFY DEVICE)
+
+```text
+2780EC00 00000040 00000000 00000000 00000000
+```
+
+The device replies with a PIO Setup line (`5F...`) followed by a Data FIS
+line (`46...`) carrying a 512-byte IDENTIFY payload after the 4-byte
+`46000000` header. Model is at payload bytes 54..93 and serial number at
+bytes 20..39 (ATA word-paired strings). On the tested WDC SSD the model
+decodes to `WDC WDS120G2G0B-00EPW0`; the serial number is read from the same
+payload.
+
+### Read LBA0 (READ SECTORS EXT)
+
+```text
+27802400 000000E0 00000000 01000000 00000000
+```
+
+READ SECTORS EXT (`0x24`), LBA 0, count 1. Expect a read PIO Setup
+(`5F...`, `D=1`) followed by one `46...` Data FIS line containing the
+512-byte sector payload after the 4-byte header. On a formatted disk LBA 0
+contains the MBR/boot sector.
+
+### Write LBA0 safely (WRITE SECTORS EXT + FLUSH CACHE)
+
+LBA 0 may contain partition/boot metadata. Use a scratch or backed-up disk:
+first read and save the exact 512-byte backup, write the test data, then
+write the backup back using the same sequence.
+
+1. Send WRITE SECTORS EXT (`0x34`), LBA 0, count 1:
+
+    ```text
+    27803400 000000E0 00000000 01000000 00000000
+    ```
+
+2. Wait for the write PIO Setup (`5F...`, `D=0`) before sending data.
+3. Send one Data FIS line: `46000000` followed by 128 payload dwords (512
+   bytes). For a test pattern of 512 bytes `0x5A`, send `46000000` followed
+   by 128 copies of `5A5A5A5A`.
+4. Wait for the Register D2H completion (`34...`; `ERR=0`, `DRDY=1`).
+5. Flush:
+
+    ```text
+    2780E700 00000040 00000000 00000000 00000000
+    ```
+
+6. Wait for the D2H completion, read LBA 0 back as above to verify, then
+   write the saved backup with the same sequence and flush again.
+
+### Read SMART data (SMART READ DATA)
+
+First check IDENTIFY words 82 and 85: bit 0 indicates SMART supported and
+SMART enabled. Send SMART READ DATA (command `B0h`, Features `D0h`):
+
+```text
+2780B0D0 004FC2A0 00000000 01000000 00000000
+```
+
+Expect a PIO Setup (`5F...`) followed by a `46...` Data FIS with the 512-byte
+SMART data payload. Validate the checksum: the sum of all 512 bytes modulo
+256 is `0`. The tested WDC SSD returned a valid SMART structure.
 
 ## Port Multiplier (PMP)
 

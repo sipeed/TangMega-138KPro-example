@@ -10,7 +10,8 @@ frames from a terminal.
 
 ## Main features
 
-- M.2 B-key SATA host on Q1 LN2/LN3 with automatic rate negotiation.
+- M.2 B-key SATA host on Q1 LN2/LN3 with automatic rate switching
+  (6 Gbps / 3 Gbps / 1.5 Gbps; see below).
 - Debug console over the onboard USB-UART at 115200 8N1.
 - Raw UART-FIS mode: send and receive SATA FIS frames as ASCII-HEX lines,
   including PM Port field addressing for Port Multiplier (PMP) devices.
@@ -19,6 +20,14 @@ frames from a terminal.
 
 This demo is tested on Sipeed Tang MEGA 138K Pro
 (**GW5AST-LV138FP676AC1/I0** or **GW5AST-LV138FP676AES**).
+
+## Automatic rate switching
+
+The host starts at 6 Gbps and automatically steps down `6G -> 3G -> 1.5G`
+using a host window/dwell ladder (60 ms window, 20 ms dwell). This is not the
+standard SATA spec HP6 behavior: because the Gowin SerDes clocking path is
+same-rate only, the design uses a same-rate rate-descent ladder instead. No
+SATA compliance claim is made for this behavior.
 
 ## SFP1 loopback variant
 
@@ -47,11 +56,24 @@ Requirements:
 - GOWIN IDE V1.9.12.04 (64-bit, build 89079) — the build-time version
   used for the project and the prebuilt bitstream.
 - Sipeed Tang MEGA 138K Pro board.
-- A M.2 B-key SATA SSD.
+- A compatible SATA SSD or HDD (examples tested on this board are listed below).
 - USB-C data cable for the debug UART on the side marked **JTAG|UART**.
 
+### Tested storage devices
+
+| Device | Type | Connection method | Link rate |
+|---|---|---|---|
+| WDC WDS120G2G0B-00EPW0 | M.2 SATA SSD | Direct M.2 B-key slot | 6 Gbps |
+| SM59XT3A-80-10000001 | M.2 2242 SATA SSD | Direct M.2 B-key slot | 3 Gbps |
+| SM2256AB-10-00821000 | SATA SSD | M.2-to-SATA adapter board + 70 cm SATA cable | 3 Gbps max (Gen1/Gen2) |
+| DIY_SM2256 | SATA SSD | M.2-to-SATA adapter board + 70 cm SATA cable | 1.5 Gbps |
+| WDC WD10SPSX-22A6WT0 | 2.5" SATA HDD | M.2-to-SATA adapter board + 70 cm SATA cable | 6 Gbps |
+| ST500LX012-1LM162-SSHD | 2.5" SATA SSHD | M.2-to-SATA adapter board + 70 cm SATA cable | 6 Gbps |
+| WDC WD10JPVX-08JC3T5 | 2.5" SATA HDD | M.2-to-SATA adapter board + 70 cm SATA cable | 3 Gbps |
+
 How to use:
-- Install the M.2 SATA SSD in the onboard M.2 slot.
+- Install the SATA SSD/HDD directly in the M.2 B-key slot, or via the
+  M.2-to-SATA adapter board and SATA cable.
 - Connect the board to your PC via the debug USB-C port.
 - Open `SOFT_SATA_HOST/SOFT_SATA_HOST.gprj` in GOWIN IDE, or unzip
   `SOFT_SATA_HOST/SOFT_SATA_HOST.fs.7z` and download the bitstream with
@@ -119,6 +141,7 @@ and [docs/quickstart.md](docs/quickstart.md#port-multiplier-pmp).
 ## Future plans
 
 - Add an AHB port and integrate the SATA host with the AE350 SoC (in progress).
+- Add ATAPI support.
 - Long-term: add SATA device (target) mode support.
 
 ## Development
@@ -130,3 +153,11 @@ UART-FIS engines live under `src/misc/uart`.
 For protocol details, see:
 - [docs/quickstart.md](docs/quickstart.md)
 - [docs/uart-console-protocol.md](docs/uart-console-protocol.md)
+
+## Acknowledgements
+
+Reference projects:
+
+- [WangXuan95/FPGA-SATA-HBA](https://github.com/WangXuan95/FPGA-SATA-HBA)
+- [Alex Forencich/verilog-uart](https://github.com/alexforencich/verilog-uart)
+- [ZiyangYE/verilog_5351](https://github.com/ZiyangYE/verilog_5351)
