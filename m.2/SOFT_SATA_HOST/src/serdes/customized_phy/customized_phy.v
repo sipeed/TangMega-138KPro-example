@@ -8,8 +8,8 @@
 //Fri Nov  6 02:03:13 2026
 
 //Source file index table:
-//file0 "C:/Gowin/Gowin_V1.9.12.04_x64/IDE/ipcore/SERDES_IP/IPlib/CUSTOMIZED/data/customized_phy_wrapper.v"
-//file1 "C:/Gowin/Gowin_V1.9.12.04_x64/IDE/ipcore/SERDES_IP/IPlib/CUSTOMIZED/data/customized_phy.v"
+//file0 "C:\Gowin\Gowin_V1.9.12.04_x64\IDE\ipcore\SERDES_IP\IPlib\CUSTOMIZED\data\customized_phy_wrapper.v"
+//file1 "C:\Gowin\Gowin_V1.9.12.04_x64\IDE\ipcore\SERDES_IP\IPlib\CUSTOMIZED\data\customized_phy.v"
 `timescale 100 ps/100 ps
 module Customized_PHY_Top (
   Q1_LANE2_PCS_RX_O_FABRIC_CLK,
