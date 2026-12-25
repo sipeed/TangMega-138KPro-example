@@ -34,10 +34,17 @@ Using the prebuilt bitstream:
    external flash programming for persistent boot, or SRAM download for a
    temporary test.
 
+For the legacy minimal demo, extract
+`ae350_customized_demo/ae350_customized_demo.fs.7z` and program
+`ae350_customized_demo.fs` in the same way (Flash A offset `0x000000` for
+slot 1, or SRAM for a temporary test). The legacy project has no SD card,
+Ethernet, I2C or other newer peripherals.
+
 Or build from source with GOWIN IDE:
 
-1. Open `ae350_linux_demo/ae350_linux_demo.gprj` in GOWIN IDE V1.9.12.04
-   (64-bit).
+1. Open `ae350_linux_demo/ae350_linux_demo.gprj` (or
+   `ae350_customized_demo/ae350_customized_demo.gprj` for the legacy demo)
+   in GOWIN IDE V1.9.12.04 (64-bit).
 2. Run synthesis and place-and-route to generate the bitstream.
 3. Program the bitstream into the FPGA configuration flash for persistent
    boot, or download it to SRAM for a temporary test.
@@ -45,6 +52,11 @@ Or build from source with GOWIN IDE:
 An **SRAM-only download is volatile**: it is lost on a power-cycle, and the
 board reloads the image stored in external flash. If you use an SRAM
 download for a quick test, do not power-cycle the board after loading.
+
+The Flash A slot layout, the two-image GOWIN MultiBoot setup (AE350 app in
+slot 1 at `0x000000`, SOFT_USB `usb_sd_flash_bridge` service image in slot 2
+at `0x800000`), and the USB payload-update path are described in
+[flash-multiboot.md](flash-multiboot.md).
 
 ## 2. Prepare the software SD card
 
@@ -111,4 +123,6 @@ and the Tang-Mega-138K-Linux documentation.
 - The WS2812 LED and Flash B share the atcspi200 SPI master; the normal
   WS2812 route is atcspi200 CS0.
 
-See [hardware.md](hardware.md) for clocks, peripherals and board details.
+See [hardware.md](hardware.md) for clocks, peripherals and board details,
+and [flash-multiboot.md](flash-multiboot.md) for Flash A layout, MultiBoot
+and the SOFT_USB service bitstream.

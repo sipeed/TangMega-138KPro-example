@@ -50,20 +50,21 @@ rebuild), you will usually obtain better timing performance.
 | -- ae350_customized_demo
 |    |-- src                      --> legacy minimal RTL sources and constraints
 |    |-- impl                     --> legacy project process configuration
+|    |-- ae350_customized_demo.fs.7z --> legacy prebuilt bitstream (zipped)
 |    `-- ae350_customized_demo.gprj --> legacy GOWIN project
 | -- docs
 |    |-- quickstart.md            --> build/program and first boot
-|    `-- hardware.md              --> clocks, peripherals and board notes
+|    |-- hardware.md              --> clocks, peripherals and board notes
+|    `-- flash-multiboot.md       --> Flash A layout, MultiBoot and SOFT_USB bridge
 `-- readme.md
 ```
 
 The `ae350_customized_demo` directory is the **legacy minimal demo project**:
 it keeps the original AE350 board demo structure without the newer
 peripherals, includes the DDR bridge fixes from the September 2026
-development snapshot, and has its vendor IP cores updated to GOWIN
-V1.9.12.04. It contains the source project only; no prebuilt bitstream is
-included for the legacy project. Use `ae350_linux_demo` for the current Linux
-demo with SD, Ethernet, I2C, and other peripherals.
+development snapshot, has its vendor IP cores updated to GOWIN V1.9.12.04,
+and includes a prebuilt bitstream. Use `ae350_linux_demo` for the current
+Linux demo with SD, Ethernet, I2C, and other peripherals.
 
 ## Getting started
 
@@ -89,9 +90,18 @@ How to use:
   `ae350_linux_demo/ae350_linux_demo.fs.7z` with 7-Zip and download
   `ae350_linux_demo.fs` with GOWIN Programmer (program flash for persistent
   boot, or SRAM for a temporary test).
+- The legacy minimal demo can be built from
+  `ae350_customized_demo/ae350_customized_demo.gprj`, or its prebuilt
+  bitstream can be extracted from
+  `ae350_customized_demo/ae350_customized_demo.fs.7z` and programmed the same
+  way.
 - For persistent/standalone boot, program the FPGA configuration flash.
   An SRAM-only download is volatile and is lost on a power-cycle (the board
   then reloads the external-flash image).
+- See [docs/flash-multiboot.md](docs/flash-multiboot.md) for the Flash A slot
+  layout, the two-image MultiBoot setup (AE350 application in slot 1,
+  SOFT_USB `usb_sd_flash_bridge` service bitstream in slot 2), and the
+  SOFT_USB payload-update tooling path.
 - Prepare the bootable SD card using the software and SD-image instructions
   in [Tang-Mega-138K-Linux](https://github.com/sipeed/Tang-Mega-138K-Linux).
 - Connect the CPU console UART2 (115200 8N1, no flow control) to the board
@@ -150,6 +160,7 @@ For more details, see:
 
 - [docs/quickstart.md](docs/quickstart.md)
 - [docs/hardware.md](docs/hardware.md)
+- [docs/flash-multiboot.md](docs/flash-multiboot.md)
 
 ## Acknowledgements
 

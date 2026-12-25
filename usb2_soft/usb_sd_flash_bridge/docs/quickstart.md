@@ -47,7 +47,9 @@ backend. This demo has been tested on both Windows (WinUSB) and Linux
    - If you burn the image into Flash A, burn it at `0x800000` (or change
      the MultiBoot / MSPI Jump options in the project to match your flash
      layout). Do not overwrite a configuration area you still need without
-     a backup and a JTAG recovery path.
+     a backup and a JTAG recovery path. See
+     [`ae350/docs/flash-multiboot.md`](../../../ae350/docs/flash-multiboot.md)
+     for the Flash A slot map and the AE350/SOFT_USB MultiBoot pairing.
 3. After the bitstream is loaded and the USB PHY is active, connect the
    USB-C cable to the **SOFT-USB** port. Disconnect that cable before
    loading any unrelated bitstream.

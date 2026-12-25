@@ -29,7 +29,7 @@ the AE350 Linux FPGA design.
 | PL diagnostic UART | TX-only `PL_UART_TXD` on P15, separate from CPU UART2; carries PL diagnostic/trace output, not the Linux console |
 | I2C fan/temperature | Virtual ADT7475-compatible target, PCA9548 mux control (0x70/0x71) and Gowin ADC temperature sensor; fan PWM/tach control |
 | SPI (atcspi200) | Shared master: CS0 drives the WS2812 RGB LED data on H16; CS1 accesses Flash B |
-| SPI Flash A | Boot flash / XIP flash connected to the AE350 SPI controller |
+| SPI Flash A | 16 MiB configuration flash (MSPI) shared by PL bitstream slots and AE350 PS software slots; see [flash-multiboot.md](flash-multiboot.md) |
 | RXV SDHCI | Optional SDHCI controller on PMOD0 (PIO path; disabled in the default Linux boot flow; PMOD0 adapter pinout is unverified) |
 | USB | Pins are parked in a safe state; no USB function is implemented |
 | Configuration JTAG | Onboard USB-C port marked JTAG\|UART (FPGA configuration JTAG; its UART channel is the PL diagnostic UART on P15) |
@@ -52,6 +52,25 @@ the AE350 Linux FPGA design.
   bridge-local PL-SPI register window is therefore unreachable in this top.
 - A local SPI target-select register at `0xF8000500` selects the atcspi200
   target: `0` = WS2812 (CS0), `1` = Flash B (CS1).
+
+## Flash A layout and MultiBoot
+
+- Flash A (`0x000000..0xFFFFFF`, 16 MiB) is partitioned into PL slot 1
+  (`0x000000..0x5FFFFF`, AE350 application bitstream), AE350 PS software
+  slot 1 (`0x600000..0x7FFFFF`), PL slot 2 (`0x800000..0xDFFFFF`, SOFT_USB
+  service bitstream), and AE350 PS tail slot (`0xE00000..0xFFFFFF`).
+- The AE350 demos and the SOFT_USB `usb_sd_flash_bridge` service bitstream
+  form a two-image MultiBoot pair: the slot-1 AE350 bitstreams point to
+  `0x800000`, and the slot-2 service bitstream points to `0x000000`.
+  PL JTAG op-1 Reprogram reconfigures from Flash A using these pointers and
+  has been observed to switch between the two flash-resident images;
+  op-2 SRAM download is volatile and does not modify flash.
+- The SOFT_USB service bitstream in
+  [`usb2_soft/usb_sd_flash_bridge`](../../usb2_soft/usb_sd_flash_bridge/)
+  exposes raw SD-card (EP1), Flash B (EP2), and Flash A (EP15) bridges over
+  USB for payload updates and inspection. See
+  [flash-multiboot.md](flash-multiboot.md) for the complete layout, safety
+  notes, and host-utility usage.
 
 ## Reset and status LEDs
 
